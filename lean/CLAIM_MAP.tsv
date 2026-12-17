@@ -1,0 +1,70 @@
+paper_claim	paper_lines	lean_declaration	scope_class	scope_notes
+Section 2 and Lemma 0(1): div T_M(B) = (1/4pi)(curl B) x B for div B = 0; force-free when also curl-free	170;193	SolarMHSVirial.sec2_divStress	PROVED	Pointwise, for B differentiable at the point.
+Lemma 0(1): the cutout potential field is divergence- and curl-free for z > 0, so div T_M(B_pot) = 0	193	SolarMHSVirial.lem0_1_cutout_potential	PROVED	For z > 0 and B_z integrable on U; this discharges the hypothesis hpot of the identity rows for the cutout field.
+Lemma 0(1): Poisson jump relation, B_pot,z tends to B_z on the interior of Sigma_0	193;218	SolarMHSVirial.lem0_1_jump	PROVED	The interior one-sided trace, at points of U where B_z is continuous, approached vertically; the identity rows' hypothesis hbt0 concerns the field extended to Sigma_0 by this trace.
+Lemma 0(2), Eq. (4): exterior-flux triangle inequality	195-198	SolarMHSVirial.lem0_2_triangle	PROVED	On any measure space, for square-integrable b and B_ext.
+Lemma 0(2): dipole-tail bound |B_ext| <= Phi_ext/(2 pi D^2)	199	SolarMHSVirial.lem0_2_dipole_tail	PROVED	
+Lemma 0(2): E_ext(Omega_B) <= Phi_ext^2 |Omega_B| / (32 pi^3 D^4)	199-202	SolarMHSVirial.lem0_2_ext_energy	PROVED	
+Lemma 0(2): quiet-Sun bound E_ext(Omega_B) <= (1/8pi) B_qs^2 |Omega_B| ln^2(2R/D)	203	SolarMHSVirial.lem0_2_quietSun	PROVED	Exterior flux at horizontal distance between D and 2R from every point of Omega_B (the printed tangent-plane setting).
+Lemma 0(3), Eq. (5): kernel G_x	205-212;677-683	SolarMHSVirial.lem0_3_Gx	PROVED	For z > 0.
+Lemma 0(3), Eq. (5): kernel G_y	205-212;684	SolarMHSVirial.lem0_3_Gy	PROVED	For z > 0.
+Lemma 0(3), Eq. (5): kernel G_z via d_u d_v arctan(uv/(zr)) = z/r^3	205-212;684-689	SolarMHSVirial.lem0_3_Gz	PROVED	For z > 0.
+Lemma 0(3): self-pixel G_x = G_y = 0 and G_z = 1 at z = 0+	213;689	SolarMHSVirial.lem0_3_self_pixel	PROVED	G_x = G_y = 0 for z > 0, and G_z tends to 1 as z tends to 0 from above.
+Lemma 0(3): Calderon-Zygmund self-cell slope term -(Delta y/pi) arsinh(Delta x/Delta y) d_x B_z	213;691-699	SolarMHSVirial.lem0_3_self_slope	PROVED	The pixel integral is absolutely convergent.
+Proof of Theorem 1: u j0(u) - 3 j1(u) = -u j2(u)	244	SolarMHSVirial.thm1_bessel_identity	PROVED	
+Proof of Theorem 1: radial ODE and its regular solution	240-242	SolarMHSVirial.thm1_ode	PROVED	The uniqueness of the regular solution is not proved.
+Proof of Theorem 1: Phi(R) = 0 fixes C; Phi'(R) = 0 iff j2(alpha R) = 0	242-245	SolarMHSVirial.thm1_boundary	PROVED	With nonzero amplitude c0, alpha > 0, R > 0 and j1(alpha R) != 0.
+Theorem 1, Eq. (6): cavity profile	246-249	SolarMHSVirial.thm1_eq6	PROVED	
+Theorem 1: first positive root u1 ~ 5.763459 of j2, with j1(u1) ~ -0.16555	158;246	SolarMHSVirial.thm1_first_root	PROVED	The root is located in (5.763459, 5.76346), the printed 14-digit value to six decimals, with j1(u1) in (-0.165555, -0.165545).
+Section 3.2: strain-rate entries of w = (-d_y psi, d_x psi, 0); traceless; div w = 0	259-267	SolarMHSVirial.sec32_strain	PROVED	For a stream function of class C^2.
+Proof of Theorem 2A: T_M(B_pot + b) = T_M(B_pot) + L_pot(b) + T_M(b)	293	SolarMHSVirial.thm2A_stress_split	PROVED	
+Proof of Theorem 2A: volume contractions with a symmetric traceless S	298	SolarMHSVirial.thm2A_contractions	PROVED	
+Proof of Theorem 2A: boundary terms on Sigma_0	298	SolarMHSVirial.thm2A_boundary_terms	PROVED	
+Theorem 2A(1), Eq. (7): pressure- and gravity-immune weak identity	270-276;292-299	SolarMHSVirial.thm2A_weak_identity	PROVED	For classical fields on the box: differentiable inside, stress flux continuous on the closed box, volume terms integrable. Lemma 0(1) enters as the hypotheses hpot and hbt0 (b_z = 0 on the closed face Sigma_0); lem0_1_cutout_potential proves hpot for the cutout field, and lem0_1_jump proves the interior limit that justifies prescribing this trace. The H^1 and L^2 generality of the text is not formalized.
+Theorem 2A(2): positive root of |I| <= C1 sqrt(E) + C2 E; positivity for I != 0	277-280;298	SolarMHSVirial.thm2A_root_bound	PROVED	Positivity needs C2 > 0.
+Theorem 2A(2), Eq. (8): closed-form quadratic lower bound	277-280;298	SolarMHSVirial.thm2A_closed_form	PROVED	From the weak identity (hypothesis hI); s is any pointwise bound on |v.Sv|/|v|^2 (s = the L-infinity operator norm of S_w).
+Theorem 2A(3), Eq. (9): 2.5D arcade bound from W_sh <= 2 sqrt(E_tor E_pol)	281-288;298	SolarMHSVirial.thm2A_arcade	PROVED	The deduction of (9) from E_pol >= E_pot > 0, W_sh <= 2 sqrt(E_tor E_pol) and E_free = E_pol + E_tor - E_pot.
+Theorem 2A(3): (1/4pi) int |B_y||B_pol| <= 2 sqrt(E_tor E_pol)	281;298	SolarMHSVirial.thm2A_arcade_cs	PROVED	
+Proof of Theorem 2B: completing the square	318-323	SolarMHSVirial.thm2B_complete_square	PROVED	
+Proof of Theorem 2B: pointwise completed-square bound	318-323	SolarMHSVirial.thm2B_pointwise	PROVED	
+Theorem 2B, Eq. (10): cutout energy E_free(Omega_B) >= J(w)	302-305;318-324	SolarMHSVirial.thm2B_bound	PROVED	From the weak identity (hypothesis hI), with I + 2S positive definite at every point and all displayed integrands integrable.
+Theorem 2B, Eq. (11): 4x4 LMI iff Schur-complement inequality	306-314;324	SolarMHSVirial.thm2B_schur_lmi	PROVED	With A positive definite, as the equivalence requires.
+Theorem 2B: concavity of J on C_Schur (pointwise integrand)	306;324	SolarMHSVirial.thm2B_concave	PROVED	Pointwise concavity of the integrand of J and convexity of the feasible set; the second-variation formula for strict concavity is not formalized.
+Eq. (11'): Weyl-Taylor cell bound	327-331	SolarMHSVirial.eq11p_weyl_taylor	PROVED	Eigenvalue and operator-norm bounds are stated as bounds on quadratic forms; S of class C^2.
+Proof of Theorem 2C: ||S||_op < 1 for traceless S with I + 2S > 0	342	SolarMHSVirial.thm2C_opnorm	PROVED	The pointwise bound is strict; its essential supremum over Omega_B is at most 1.
+Theorem 2C: steady-flow weak identity (Eq. (2) contracted)	176-179;342	SolarMHSVirial.thm2C_weak_identity	PROVED	For classical fields on the box, as in thm2A_weak_identity, with v_z = 0 on Sigma_0.
+Theorem 2C, Eq. (12): steady-flow bound	334-343	SolarMHSVirial.thm2C_flow_bound	PROVED	From the flow identity (hypothesis hI), with density rho >= 0.
+Theorem 3(1): Q - BB^T >= 0 and nonnegative objective	351;366;375	SolarMHSVirial.thm3_objective_nonneg	PROVED	
+Theorem 3(1): the pointwise physical lift Q = BB^T is LMI-feasible and its objective density equals |B - B_pot|^2	366;375	SolarMHSVirial.thm3_physical	PROVED	The infimum E_LB^Shor over fields is not defined in Lean; this row gives the pointwise lift and density equality.
+Theorem 3(1): zero gap iff rank-1 moment matrix	366;375	SolarMHSVirial.thm3_rank_one	PROVED	
+Theorem 3(1): example Q* = diag(1,0,0), B* = (1/2,0,0)	366	SolarMHSVirial.thm3_counterexample	PROVED	
+Theorem 3(2): pinned weak identity reproduces I(w)	367;375	SolarMHSVirial.thm3_pinned_identity	PROVED	For classical fields on the box with exact pinning on Sigma_0: (Q z)_H = B_obs,z B_obs,H and B_pot,z = B_obs,z.
+Proof of Theorem 3(2): pointwise weak-duality bound	375	SolarMHSVirial.thm3_dual_pointwise	PROVED	
+Theorem 3(2), Eq. (14): E_LB^Shor(K_MHS^free) >= J(w)	367-370;375	SolarMHSVirial.thm3_weak_duality	PROVED	For every LMI-feasible (B, Q) whose pinned weak identity holds (hypothesis hI).
+Theorem 3(2), Eq. (14): sup J >= E_LB^(C1,C2)(w) via scaled witnesses	369;375	SolarMHSVirial.thm3_J_ge_closedForm	PROVED	As a supremum over scaled witnesses t w, which also covers C1 = 0.
+Corollary 3A: T_M(BB^T + R) = T_M(B) - P_eff(R)	379	SolarMHSVirial.cor3A_split	PROVED	
+Corollary 3A: P_eff(R) PSD iff lambda_max(R) <= Tr(R)/2	379	SolarMHSVirial.cor3A_peff_psd	PROVED	
+Corollary 3A: rank-1 anisotropic R gives P_eff(R) not PSD	379	SolarMHSVirial.cor3A_peff_rank1	PROVED	
+Corollary 3A, Eq. (15): isotropic slack equals gas pressure	380-382	SolarMHSVirial.cor3A_isotropic	PROVED	
+Corollary 3A(1)(i): zero-gravity MHS equilibria are force-free feasible	385	SolarMHSVirial.cor3A_1i	PROVED	
+Proof of Corollary 3A(1)(ii): R_eps PSD with eigenvalues 0, c, 2c	391-399	SolarMHSVirial.cor3A_1ii_slack	PROVED	
+Proof of Corollary 3A(1)(ii): stress identities and objective density b^2 + 3c	399	SolarMHSVirial.cor3A_1ii_stress	PROVED	The algebraic stress shifts and the objective density; the pressure balance and its divergence are not formalized.
+Corollary 3A(1)(ii): the boundary-layer objective tends to 0	385;399	SolarMHSVirial.cor3A_1ii_collapse	PROVED	Convergence by dominated convergence, without an O(eps) rate.
+Corollary 3A(2): exact pinning forces zero isotropic slack	386	SolarMHSVirial.cor3A_2_pinning	PROVED	The slack is taken isotropic (R = 8 pi p_eff I) as a hypothesis.
+Corollary 3A(2): averaging noisy traces b +- a e	386	SolarMHSVirial.cor3A_2_noisy	PROVED	
+Theorem 4(1), Eq. (16): first-order noise expansion with explicit remainder	409-412	SolarMHSVirial.thm4_expansion	PROVED	
+Theorem 4(1)(i): zero mean of w_H over Sigma_0	415	SolarMHSVirial.thm4_zero_mean	PROVED	
+Theorem 4(1)(ii): Cauchy-Schwarz cross-covariance bound	416	SolarMHSVirial.thm4_cross_cov	PROVED	With bounds on the projected per-pixel correlations.
+Theorem 4(2): chi_r guard from Laurent-Massart Eq. (4.3)	419	SolarMHSVirial.thm4_guard	PROVED-GIVEN	The chi-square tail bound of Laurent and Massart (2000), Eq. (4.3), enters as the hypothesis hLM; for Gaussian inputs thm4_guard_gaussian proves the bound without it.
+Theorem 4(2): the chi_r threshold bound for r independent standard Gaussian variables, without the cited tail bound	419	SolarMHSVirial.thm4_guard_gaussian	PROVED	For the stated Gaussian model; that the whitened statistic is chi_r is not formalized.
+Theorem 4: printed constants ~0.00516, ~12%, ~3.7e-6, ~2.93	416;419;423	SolarMHSVirial.thm4_numerics	PROVED	Explicit numerical bounds, including 0.00516 < 1.00258^2 - 1 < 0.00517.
+Lemma 0(1): logarithmic edge singularity of B_pot,H at the edges of Sigma_0	193;218		NOT-FORMALIZED	Not formalized; the identity rows need only a stress flux continuous on the closed box.
+Theorem 1: the three-dimensional cavity field, its force balance, E_free(B2) = E_free(B1) + E_cav, the virial balance E_cav = -3 int delta p and the scaling E_cav ~ c0^2 R^7	225-251		NOT-FORMALIZED	Rests on axisymmetric vector calculus in spherical coordinates and integration by parts over a ball; not formalized here. The radial equation, its boundary conditions, the profile (6) and the root u1 are proved.
+Theorem 2A(3): the Kantorovich-Rubinstein step W_sh <= (1/4pi) int |B_y||B_pol| and the Theta(alpha^2/k^2) scaling	281-288;298		NOT-FORMALIZED	Rests on Kantorovich-Rubinstein duality and an integration by parts over the half-plane; not formalized here.
+Theorem 2B: strict concavity from the second variation	306;324		NOT-FORMALIZED	Not formalized in this release.
+Theorem 3: the infimum E_LB^Shor over fields, and the noisy hull tau > 0	355-370		NOT-FORMALIZED	The infimum is not defined in Lean; the first two inequalities of (14) follow from feasibility of physical fields (thm3_physical) and inclusion of the feasible sets.
+Theorem 4(2): Z_raw = ||Sigma_g^{+/2} g|| distributed as chi_r, and Std(chi_r(mu)) <= 1	419-423		NOT-FORMALIZED	Statistical model; not formalized here.
+Theorem 4(3): the split-checkerboard statistic Z_oos is N(0,1) in the limit	425		NOT-FORMALIZED	Statistical limit; not formalized here.
+Corollary 3A(2) and Section 4.2: discrete infeasibility witnesses and conic dual values	386;453-485		NOT-COUNTED	Outputs of computer runs.
+Sections 4 to 6: benchmark, control, active-region and reproducibility numbers	429-653		NOT-COUNTED	Outputs of computer runs.
+Open Questions 7.1-7.3 and Conjecture 7.4	658-670		NOT-COUNTED	Open problems; no claim.

@@ -1,0 +1,1019 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\raggedbottom
+\emergencystretch=1.5em
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,array,needspace,xurl}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Horizontal Shear Breaks the Force-Free Barrier in Solar Coronal Free Energy},
+  pdfauthor={Dave Goel}
+}
+
+\newtheoremstyle{named}{\topsep}{\topsep}{\itshape}{}{\bfseries}{.}{.5em}{\thmnote{#3}}
+\theoremstyle{named}
+\newtheorem*{namedthm}{}
+
+\theoremstyle{plain}
+\newtheorem{conjecture}{Conjecture}[section]
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pot}{\mathrm{pot}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\free}{\mathrm{free}}
+\newcommand{\obs}{\mathrm{obs}}
+\newcommand{\cav}{\mathrm{cav}}
+\newcommand{\amb}{\mathrm{amb}}
+\newcommand{\kin}{\mathrm{kin}}
+\newcommand{\magE}{\mathrm{mag}}
+\newcommand{\oos}{\mathrm{oos}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\LB}{\mathrm{LB}}
+\newcommand{\FF}{\mathrm{FF}}
+\newcommand{\MHS}{\mathrm{MHS}}
+\newcommand{\Shor}{\mathrm{Shor}}
+\newcommand{\Schur}{\mathrm{Schur}}
+\newcommand{\Aly}{\mathrm{Aly}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bJ}{\mathbf{J}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bT}{\mathbf{T}}
+\newcommand{\bL}{\mathbf{L}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bQ}{\mathbf{Q}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bP}{\mathbf{P}}
+\newcommand{\bA}{\mathbf{A}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bC}{\mathbf{C}}
+\newcommand{\bSigma}{\boldsymbol{\Sigma}}
+\newcommand{\beps}{\boldsymbol{\varepsilon}}
+\newcommand{\bc}{\mathbf{c}}
+\newcommand{\bg}{\mathbf{g}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bzhat}{\hat{\mathbf{z}}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title[Horizontal Shear Breaks the Force-Free Barrier]{Horizontal Shear Breaks the Force-Free Barrier in Solar Coronal Free Energy}
+
+\author{Dave Goel}
+
+\subjclass[2020]{Primary 85A30, 76W05; Secondary 90C22, 35Q35, 35R30.}
+\keywords{solar corona, free magnetic energy, magnetohydrostatic equilibrium, horizontal shear, Schur complement, Shor semidefinite relaxation, vector magnetograms.}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Measuring the free magnetic energy stored in the solar corona from photospheric vector magnetograms has been stalled for four decades. Unknown photospheric gas pressure and gravity push classical Chandrasekhar--Aly virial estimates below zero on raw data, while force-free extrapolations depend on ad hoc preprocessing and disagree by up to a factor of twelve. Here we develop a preprocessing-free convex theory of coronal free-energy lower bounds directly from the three-dimensional magnetohydrostatic equations. Detached spherical cavities show that photospheric data cannot bound coronal free energy from above without coronal priors, isolating lower bounds as the natural model-free observable. Horizontally divergence-free test fields cancel unknown gas pressure and gravity identically. This gives closed-form lower bounds, a tighter pointwise Schur-complement semidefinite program, and a boundary-pinned Maxwell-stress Shor relaxation whose isotropic slack matches thermal gas pressure. On four raw X-class active regions from \emph{Hinode} and \emph{SDO}/HMI, these bounds recover positive coronal energy reservoirs even where classical virial integrals turn negative. The main identities and lower bounds of this paper are formalized in Lean.\footnotemark
+\end{abstract}
+\footnotetext{For classical fields, the pressure- and gravity-immune identity and the lower bounds of Theorems 2A--2C, inequalities for the Shor hierarchy of Theorem 3 with selected parts of Corollary 3A and Lemma 0, the radial cavity profile of Theorem 1, and the noise expansion and the chi threshold bound for independent standard Gaussian noise of Theorem 4 are proved in Lean 4 and checked with lake comparator using nanoda 0.4.32. They follow from Lean's standard axioms. The three-dimensional cavity field of Theorem 1, the Kantorovich--Rubinstein step of Theorem 2A, the statistical limits of Theorem 4 and the numerical results are not formalized. Lean source: \url{https://github.com/david44hello/paper_solar-mhs-virial-free-energy/tree/v1/lean}}
+
+\section{Introduction}\label{sec:intro}
+
+Major solar flares and coronal mass ejections release $10^{31}\text{--}10^{33}\ \mathrm{erg}$ of stored coronal free magnetic energy,
+\[
+  E_{\free} \;=\; E_{\magE} - E_{\pot} \;=\; \frac{1}{8\pi}\iiint_{z>0} |\bB - \bB_{\pot}|^2 \dd V,
+\]
+where $\bB_{\pot}$ is the unique finite-energy potential field in the coronal half-space $\R^3_+ = \{z > 0\}$ matching the photospheric vertical field $B_z(x, y, 0)$~\cite{Aly84,WS21}. Direct Zeeman measurements of the optically thin corona remain rare, so active-region energy budgets must be inferred from two-dimensional photospheric vector magnetograms $\bB(x, y, 0) = (B_x, B_y, B_z)$ recorded by instruments such as \emph{Hinode}/SOT-SP~\cite{Tsu08} and the \emph{Solar Dynamics Observatory} Helioseismic and Magnetic Imager (\emph{SDO}/HMI)~\cite{Bob14,Hoe14}.
+
+Four decades of modeling have revealed two stubborn barriers to inferring $E_{\free}$ from $\bB(x, y, 0)$:
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_prior_vs_this_paper.pdf}
+\caption{\textbf{Raw-magnetogram coronal free energy on exact 3D MHS and two-observatory X-class active regions.}
+\textbf{(a)}~Prior methods: classical Chandrasekhar--Aly virial integrals on raw magnetograms (open purple diamonds) go negative (pale red) on both the non-force-free Low~(1991) 3D MHS field ($-120\%\,E_{\pot}$, or $-243\%$ of true $E_{\free}$) and raw post-flare \emph{Hinode} AR~10930 ($-0.8\%\,E_{\pot}$). The positive axis remains open (gray).
+\textbf{(b)}~This paper: on the same six cases and horizontal axis, zero-preprocessing convex bounds establish positive stored energy (solid green: continuum-positive Schur bound on Low~1991, and approximate linearized $5\sigma$-guarded cutout bounds $\tilde{E}_{\free}(\Omega_B)$ on active regions; hatched green: nominal Schur cutout bounds). Prior Aly diamonds remain plotted for comparison, and the gray band above each lower bound stays open by Theorem~1 (detached MHS cavities).}
+\label{fig:prior-vs-new}
+\end{figure}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Photospheric forcing and negative virial estimates.} Classical virial theory~\cite{Aly84,Aly89,Cha61,Low85} contracts the force-free equation $\nabla\cdot\bT_M(\bB) = \mathbf{0}$ with the position vector $\br = (x, y, z)$, producing the Chandrasekhar--Aly boundary integral $E_{\Aly} = \frac{1}{4\pi}\iint_{z=0}(x B_x + y B_y)B_z \dd x\dd y$. In the solar photosphere, the plasma beta $\beta = 8\pi p / B^2$ is of order unity~\cite{Gar01,Met95}. Nonzero Lorentz forces $\frac{1}{c}\bJ\times\bB = \nabla p + \rho g\bzhat$ and linearly growing edge weights corrupt $E_{\Aly}$. On forced photospheric data, virial integrals capture only $45\%$ of the true volume energy versus $86\%$ at chromospheric heights~\cite{Met08}, and $E_{\Aly} - E_{\pot}$ often drops below zero on raw magnetograms~\cite{Vas22,WM06}. Magnetohydrostatic (MHS) virial formulas~\cite{ZNW22,ZWI20} still contain the unobservable volume moments $\iiint p\dd V$ and $\iiint \rho g z\dd V$, because $\nabla\cdot\br = 3$ and $r_z = z \neq 0$.
+
+\item \emph{Preprocessing dependence and code spread in NLFFF modeling.} To fit raw forced magnetograms into a force-free boundary condition, three-dimensional nonlinear force-free field (NLFFF) optimization codes, Grad--Rubin solvers, MHD-relaxation codes, and physics-informed neural networks~\cite{Jar23,Jar24a,Jar24b,Sch06,WIS06} either smooth and alter the boundary field (``preprocessing'') or minimize non-convex PDE residuals. Multi-code benchmarks show wide disagreement on identical magnetograms~\cite{DeR09,DeR15}, with residual divergence errors creating unphysical mixed energies comparable to the solenoidal free energy ($|E_{\mathrm{mix}}|/E_{J,s} \approx 1.00\text{--}1.20$)~\cite{Tha19,Tha22}. On the 2006 December~13 X3.4 flare in NOAA AR~10930 (\emph{Hinode}/SOT-SP), published NLFFF energy drops span a $12.5\times$ range and even flip sign---from $\sim 3\times 10^{32}\ \mathrm{erg}$~\cite{Sch08} (matching the $3.6\times 10^{32}\ \mathrm{erg}$ MHD simulation of~\cite{Wan22}) down to $2.4\times 10^{31}\ \mathrm{erg}$~\cite{Guo08}, while~\cite{Jin10} found a post-flare free-energy increase. (Note that~\cite{TW08} modeled NOAA AR~10540, while contributing their AR~10930 solution inside~\cite{Sch08}.) On the 2011 February~15 X2.2 flare in NOAA AR~11158 (\emph{SDO}/HMI), pre-flare estimates vary by $3\text{--}4\times$ across extrapolation, forward-fitting, and connectivity methods~\cite{ASL14,Kaz15,Mal14,Sun12,TGL13,Wie12}. Helicity-based lower bounds~\cite{Ber88,Val16,Yea20,YH26} are mathematically clean but still require a full 3D coronal reconstruction to evaluate relative helicity, and Gaussian separation~\cite{Sch22} splits interior from coronal current sources without bounding coronal free energy.
+\end{enumerate}
+
+In this work we bypass both force-free preprocessing and non-convex 3D extrapolation (Figure~\ref{fig:prior-vs-new} and Table~\ref{tab:summary}). We develop an exact, globally convex, pressure- and gravity-immune hierarchy of lower bounds and discrete non-equilibrium certificates directly from the 3D nonlinear MHS momentum equation. Five main results form the core of the paper:
+
+\begin{table}[!t]
+\centering
+\caption{Summary of prior barriers in coronal free-energy inference and the convex, preprocessing-free results proved in this paper.}
+\label{tab:summary}
+{\footnotesize
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.36\textwidth} @{}}
+\toprule
+\textbf{Problem} & \textbf{Prior Literature} & \textbf{This Paper} \\
+\midrule
+Upper bounds on $E_{\free}$ from 2D $\bB|_{\Gamma_0}$ &
+No model-free proof of photospheric upper-bound blindness; flare drops often differenced directly &
+\textbf{Theorem~1:} Detached zero-surface-current spherical MHS cavities make $E_{\free}$ unbounded above at unconstrained $p_{\amb}$ \\
+\addlinespace[3pt]
+Eliminating unknown 3D pressure $p$ and gravity $\rho g$ &
+Classical Aly virial~\cite{Aly84,Cha61} turns negative on raw photospheric data; MHS virial~\cite{ZWI20} retains the volume moments $\iiint p\dd V$ and $\iiint \rho g z\dd V$ &
+\textbf{Theorems~2A--2C:} Test fields $\bw = (-\partial_y\psi,\partial_x\psi,0)$ annihilate $p$ and $\rho g$ identically; closed-form, $W_1$, and pointwise Schur SDP lower bounds \\
+\addlinespace[3pt]
+3D convex relaxation of $\nabla\cdot\bT_M(\bB) - \nabla p = \rho g\bzhat$ &
+Non-convex NLFFF optimization and PINNs~\cite{Jar23,Sch06,WIS06} disagree by $2\text{--}12\times$ across codes &
+\textbf{Theorem~3 \& Corollary~3A:} Boundary-pinned Shor SDP ($\bQ \succeq \bB\bB^\top$); isotropic slack $\equiv p_{\eff} \ge 0$; $95.2\%$ tightness in 2.5D FF + solver-free refutation witnesses \\
+\addlinespace[3pt]
+Raw magnetogram audit across space observatories &
+Ad hoc force-free preprocessing required before extrapolation; raw post-flare AR~10930 Aly is $-1.23\times 10^{31}\ \mathrm{erg}$ &
+\textbf{Theorem~4 \& Section~\ref{sec:solar}:} Zero-preprocessing cutout bounds across 4 X-class ARs (\emph{Hinode} \& \emph{SDO}/HMI), $0/300$ null exceedances, and far-limb diagnostic audit \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Finite-cutout decomposition and analytical rectangular-pixel Green's function (Lemma~0).} Restricting the half-space potential Green's function to a finite, flux-imbalanced cutout $\Sigma_0$ keeps $\bB_{\pot}^{\Sigma_0}$ exactly curl-free, divergence-free, and matched to $B_z$ on $\Sigma_0$. We prove an exact CGS exterior-flux triangle inequality linking cutout non-potential energy $\tilde{E}_{\free}(\Omega_B)$ to full half-space $E_{\free}$, and give closed-form elementary rectangular-pixel kernels $(G_x, G_y, G_z)$ at $z \ge 0$ with an analytical Calder\'on--Zygmund self-cell slope correction and zero softening parameters.
+\item \emph{Photospheric upper-bound blindness (Theorem~1).} While the Aly--Sturrock conjecture bounds the energy of simple open force-free fields~\cite{Aly91,Stu91}, adapting continuous, zero-surface-current Prendergast--Shafranov spherical MHS cavities ($j_2(\alpha R) = 0$, first root $u_1 \approx 5.763459$)~\cite{AA12,Pre56} proves that photospheric magnetograms cannot bound $E_{\free}$ from above without coronal pressure or height priors. Sharp lower bounds are therefore the exact model-free photospheric observables.
+\item \emph{Pressure- and gravity-immune horizontal-shear bounds and pointwise Schur SDP (Theorems~2A--2C).} Take any compactly supported, purely horizontal, horizontally divergence-free 3D test field $\bw = (-\partial_y\psi, \partial_x\psi, 0)$. Contracting the MHS equation (after subtracting $\nabla\cdot\bT_M(\bB_{\pot}^{\Sigma_0}) \equiv \mathbf{0}$) with $\bw$ cancels unknown 3D gas pressure $p(\br)$ and unknown 3D gravity $\rho(\br)g(z)$ identically, along with all lateral/top walls and quadratic boundary stresses. This produces a closed-form quadratic lower bound (reducing in 2.5D to a Wasserstein-$1$ optimal transport bound on $B_y B_z$), a tighter jointly convex $4\times 4$ pointwise Schur-complement semidefinite program (SDP), and a steady-flow kinetic-energy bound showing that coronal plasma flows enter at the $\lesssim 1\%$ level.
+\item \emph{3D Maxwell-stress Shor SDP relaxation and isotropic gas-pressure equivalence (Theorem~3 and Corollary~3A).} Lifting $\bQ(\br) \succeq \bB(\br)\bB(\br)^\top$ with a shifted nonnegative finite-box trace objective turns 3D NLFFF and positive-pressure MHS equilibria into a globally convex SDP dominating Theorem~2B in the continuum hierarchy. We prove that isotropic PSD slack $\bR = 8\pi p_{\eff}\bI_3$ is mathematically identical to positive gas pressure $p_{\eff} \ge 0$ penalized by $+3\iiint p_{\eff}\dd V$. Leaving the boundary stress unpinned allows an explicit $O(\epsilon)$ boundary layer that collapses the bound to zero; under exact rank-$1$ pinning $\bQ|_{\Sigma_0} = \bB_{\obs}\bB_{\obs}^\top$, any positive horizontal-shear witness $\cJ(\tilde{\bw}) > 0$ rules out this collapse, and pinning supplies both solver-free algebraic infeasibility witnesses and tight conic dual estimates on discrete boundary-value problems.
+\item \emph{First-order adjoint noise guards, controls, and two-observatory solar atlas (Theorem~4 and Section~\ref{sec:solar}).} We derive first-order adjoint $\sigma_{B_z} \to \bB_{\pot, H}$ noise propagation, approximate linearized subspace $\chi_r$ confidence guards, conservative noncentral excess statistics $Z_{\mathrm{excess}} := Z_{\mathrm{raw}} - \sqrt{K}$ (where $Z_{\mathrm{raw}}$ is the whitened Mahalanobis norm), and split-checkerboard out-of-sample diagnostics $Z_{\oos}$. We test these across $100$ independent-noise and $200$ correlated-noise potential controls ($0/300$ exceedances), real quiet-Sun HMI sub-cutouts, dual-host independent replications, and four X-class active regions across \emph{Hinode}/SOT-SP and \emph{SDO}/HMI SHARP with zero preprocessing.
+\end{enumerate}
+
+\section{Governing 3D Magnetohydrostatic Equations and Finite-Cutout Decomposition}\label{sec:governing}
+
+Let $\R^3_+ = \{(x, y, z) \in \R^3 : z > 0\}$ denote the coronal half-space above the photosphere $\Gamma_0 = \{z = 0\}$. Let $\Omega_B = \Sigma_0 \times (0, H) \subset \R^3_+$ be a finite 3D cutout over a rectangular magnetogram footprint $\Sigma_0 = [x_{\min}, x_{\max}] \times [y_{\min}, y_{\max}]$. Throughout this paper we use Gaussian CGS units, so magnetic energy density is $|\bB|^2 / (8\pi)\ \mathrm{erg\,cm^{-3}}$ and energies are in $\mathrm{erg}$.
+
+For any solenoidal field $\bB \in H^1_{\loc}(\R^3_+; \R^3) \cap L^2(\R^3_+; \R^3)$ ($\nabla\cdot\bB = 0$, $|\bB(\br)| = O(|\br|^{-2})$ as $|\br| \to \infty$), the symmetric Maxwell stress tensor is
+\[
+  \bT_M(\bB) \;:=\; \frac{1}{4\pi}\!\left(\bB\bB^\top - \frac{1}{2}|\bB|^2 \bI_3\right), \qquad \nabla\cdot\bT_M(\bB) \;=\; \frac{1}{4\pi}(\nabla\times\bB)\times\bB.
+\]
+General 3D nonlinear magnetohydrostatic (MHS) balance under arbitrary unknown gas pressure $p(x, y, z)$, density $\rho(x, y, z)$, and vertical gravity $-g(z)\bzhat$ takes the form
+\begin{equation}\label{eq:mhs}
+  \nabla\cdot\bigl(\bT_M(\bB) - p\,\bI_3\bigr) \;=\; \rho g(z)\,\bzhat, \qquad \nabla\cdot\bB \;=\; 0 \qquad \text{in }\R^3_+. \tag{1}
+\end{equation}
+Steady coronal flows $\bv(x, y, z)$ with $\nabla\cdot(\rho\bv) = 0$ and $v_z|_{\Gamma_0} = 0$ add a Reynolds-stress term:
+\begin{equation}\label{eq:mhd-flow}
+  \nabla\cdot\bigl(\bT_M(\bB) - \rho\bv\bv^\top - p\,\bI_3\bigr) \;=\; \rho g(z)\,\bzhat. \tag{2}
+\end{equation}
+
+The unique finite-energy half-space potential field matching $B_z|_{\Gamma_0}$ is $\bB_{\pot} = -\nabla\chi$, where
+\begin{equation}\label{eq:pot-green}
+  \chi(\br) \;=\; \frac{1}{2\pi}\iint_{\Gamma_0} \frac{B_z(x', y', 0)}{|\br - \br'|}\dd x'\dd y', \qquad
+  \bB_{\pot}(\br) \;=\; \frac{1}{2\pi}\iint_{\Gamma_0} B_z(x', y', 0)\,\frac{\br - \br'}{|\br - \br'|^3}\dd x'\dd y'. \tag{3}
+\end{equation}
+Splitting $\bB = \bB_{\pot} + \bb$ gives $\nabla\cdot\bb = 0$, $b_z|_{\Gamma_0} = 0$, orthogonality $\iiint_{\R^3_+} \bB_{\pot}\cdot\bb\dd V = \iint_{\Gamma_0} \chi b_z\dd S = 0$, and $E_{\free} = \frac{1}{8\pi}\iiint_{\R^3_+} |\bb|^2\dd V \ge 0$.
+
+On a finite magnetogram cutout $\Sigma_0$, define the \emph{cutout potential field} $\bB_{\pot}^{\Sigma_0}$ by restricting~\eqref{eq:pot-green} to $\Sigma_0$, and define the \emph{exterior potential field} $\bB_{\ext} := \bB_{\pot} - \bB_{\pot}^{\Sigma_0}$.
+
+\begin{namedthm}[Lemma 0 (Exact Finite-Cutout Decomposition, Exterior-Flux Bound, and Analytical Rectangular-Pixel Green's Function)]\label{lem:cutout}
+Set $\tilde{\bb} := \bB - \bB_{\pot}^{\Sigma_0} = \bb + \bB_{\ext}$ in $\Omega_B$, $\tilde{E}_{\free}(\Omega_B) := \frac{1}{8\pi}\iiint_{\Omega_B} |\tilde{\bb}|^2\dd V$, and $E_{\ext}(\Omega_B) := \frac{1}{8\pi}\iiint_{\Omega_B} |\bB_{\ext}|^2\dd V$.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Exact cutout properties and edge regularity.} In $\Omega_B$, $\nabla\cdot\bB_{\pot}^{\Sigma_0} = 0$, $\nabla\times\bB_{\pot}^{\Sigma_0} = \mathbf{0}$, and $\nabla\cdot\bT_M(\bB_{\pot}^{\Sigma_0}) \equiv \mathbf{0}$. At every Lebesgue point of $B_z$ in the interior of $\Sigma_0$ (hence almost everywhere on $\Sigma_0$), the boundary limit from above satisfies $B_{\pot, z}^{\Sigma_0}(x, y, 0^+) = B_z(x, y, 0)$. For fields $\bB$ whose trace on $\Sigma_0$ is the observed magnetogram (which we assume throughout; the interior regularity above does not by itself provide classical traces), this gives $\tilde{b}_z|_{\Sigma_0} = 0$ almost everywhere, even when the net cutout flux $\iint_{\Sigma_0} B_z\dd S$ is nonzero. (For piecewise-constant pixel data the limit at an interior jump between two pixel values is their average, so no classical pointwise trace is claimed there.) When $B_z$ is bounded on $\Sigma_0$ and regular near $\partial\Sigma_0$ (for instance H\"older continuous up to the edge) with $B_z|_{\partial\Sigma_0} \neq 0$, the horizontal cutout potential field $\bB_{\pot, H}^{\Sigma_0}$ has only a logarithmic $O(\ln(1/d))$ edge singularity at distance $d$ from $\partial\Sigma_0 \times \{0\}$. This singularity is square-integrable in $\Omega_B$ and is annihilated on $\partial\Sigma_0 \times \{0\}$ by the $O(d)$ vanishing of every test field $\bw \in \cW(\Omega_B)$, justifying integration by parts without requiring $B_z|_{\partial\Sigma_0} = 0$.
+
+\item \emph{Exterior-flux triangle inequality.} By Minkowski's inequality in $L^2(\Omega_B)$,
+\begin{equation}\label{eq:ext-tri}
+  \sqrt{E_{\free}} \;\ge\; \sqrt{E_{\free}(\Omega_B)} \;\ge\; \max\!\left(0,\; \sqrt{\tilde{E}_{\free}(\Omega_B)} - \sqrt{E_{\ext}(\Omega_B)}\right). \tag{4}
+\end{equation}
+If the photospheric flux outside $\Sigma_0$ has finite unsigned flux $\Phi_{\ext} := \iint_{\Gamma_0 \setminus \Sigma_0} |B_z|\dd S$ at distance at least $D$ from $\Omega_B$, then $|\bB_{\ext}(\br)| \le \Phi_{\ext}/(2\pi D^2)$ in $\Omega_B$ and
+\[
+  E_{\ext}(\Omega_B) \;\le\; \frac{\Phi_{\ext}^2\,|\Omega_B|}{32\pi^3 D^4} \qquad (\text{exact CGS units: }\mathrm{erg}).
+\]
+On a finite planar disk of radius $R_\odot$ with uniform quiet-Sun bound $|B_z|_{\Gamma_0\setminus\Sigma_0} \le B_{\mathrm{qs}}$ and $\Omega_B$ inset by collar distance $D > 0$ from $\partial\Sigma_0$ (so exterior flux sits at distance $r \in [D, 2R_\odot]$ from any point of $\Omega_B$ in a tangent-plane approximation to the visible solar hemisphere), $E_{\ext}(\Omega_B) \le \frac{1}{8\pi} B_{\mathrm{qs}}^2 |\Omega_B| \ln^2(2R_\odot / D)$. Note that a globally potential field ($E_{\free} = 0$) with unobserved exterior flux outside $\Sigma_0$ can produce nonzero cutout shear $\tilde{\bb}_H = \bB_{\ext, H}$ whenever $\nabla_H B_z$ is not collinear with $\bB_{\ext, H}$. Single-cutout lower bounds therefore bound $\tilde{E}_{\free}(\Omega_B)$ directly and bound full half-space $E_{\free}$ only after subtracting $\sqrt{E_{\ext}(\Omega_B)}$ via~\eqref{eq:ext-tri}.
+
+\item \emph{Softening-free analytical rectangular-pixel Green's function.} For piecewise-constant $B_z = B_{z, jk}$ on rectangular pixels $[x_j - \Delta x/2, x_j + \Delta x/2] \times [y_k - \Delta y/2, y_k + \Delta y/2]$, integrating~\eqref{eq:pot-green} analytically at cell center $(x, y, z)$ ($z > 0$, with values at $z = 0$ understood as limits $z \to 0^+$) with $u_1 = (x - x_j) - \Delta x/2$, $u_2 = (x - x_j) + \Delta x/2$, $v_1 = (y - y_k) - \Delta y/2$, $v_2 = (y - y_k) + \Delta y/2$ gives
+\begin{equation}\label{eq:rect-green}
+\begin{aligned}
+  G_x(u_1, u_2; v_1, v_2; z) &= \frac{1}{2\pi}\left[\operatorname{arcsinh}\!\frac{v}{\sqrt{u_1^2 + z^2}} - \operatorname{arcsinh}\!\frac{v}{\sqrt{u_2^2 + z^2}}\right]_{v_1}^{v_2}, \\
+  G_y(u_1, u_2; v_1, v_2; z) &= \frac{1}{2\pi}\left[\operatorname{arcsinh}\!\frac{u}{\sqrt{v_1^2 + z^2}} - \operatorname{arcsinh}\!\frac{u}{\sqrt{v_2^2 + z^2}}\right]_{u_1}^{u_2}, \\
+  G_z(u_1, u_2; v_1, v_2; z) &= \frac{1}{2\pi}\left[\arctan\!\frac{uv}{z\sqrt{u^2 + v^2 + z^2}}\right]_{u_1}^{u_2}\Bigg|_{v_1}^{v_2}.
+\end{aligned} \tag{5}
+\end{equation}
+These kernels are nonsingular at every pixel center for $z = 0^+$, with $G_x = G_y = 0$ and $G_z = 1$ on the self-pixel. Retaining the linear gradient $\nabla_H B_z$ across the self-pixel adds the analytical Calder\'on--Zygmund principal-value slope term $-\frac{\Delta y}{\pi}\operatorname{arcsinh}(\Delta x / \Delta y)\,\partial_x B_z$ to $B_{\pot, x}$ (and symmetrically to $B_{\pot, y}$), staying strictly linear in $B_z$ so the noise adjoint is preserved exactly.
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+Part~1 follows from harmonicity of $1/|\br - \br'|$ in $\R^3_+$, the Poisson jump relation $\lim_{z \to 0^+} G_z * B_z = B_z$ at every Lebesgue point of $B_z$ in $\operatorname{int}(\Sigma_0)$, and, for bounded data regular near $\partial\Sigma_0$, the $O(\ln(1/d))$ behavior of the single-layer boundary integral near $\partial\Sigma_0$. Part~2 follows from $\|\tilde{\bb}\|_{L^2(\Omega_B)} \le \|\bb\|_{L^2(\Omega_B)} + \|\bB_{\ext}\|_{L^2(\Omega_B)}$ together with the elementary dipole-tail bound on~\eqref{eq:pot-green}. The explicit elementary antiderivatives and Calder\'on--Zygmund self-cell slope calculation proving Part~3 are detailed in Appendix~\ref{app:green}.
+\end{proof}
+
+\section{Main Theoretical Results}\label{sec:theory}
+
+\subsection{Photospheric Upper-Bound Blindness (Theorem 1)}\label{subsec:thm1}
+
+\begin{namedthm}[Theorem 1 (Photospheric Upper-Bound Blindness via Detached Confined MHS Cavities)]\label{thm:blindness}
+Let $(\bB_1, p_1, \rho_1)$ be any finite-energy 3D MHS equilibrium in $\R^3_+$, with $\bB_1$ and $p_1$ continuous and $p_1 > 0$ throughout $\R^3_+$, with photospheric trace $\bB_0 = \bB_1|_{\Gamma_0}$, and such that $\bB_1 \equiv \mathbf{0}$ and $p_1 \ge p_{\amb} > 0$ on an open ball $B_R(\bx_c) \subset \R^3_+$ strictly above $\Gamma_0$ (for instance $\bB_0 \equiv \mathbf{0}$, or any finite-height MHS equilibrium supported in $0 \le z \le H_1$ under ambient coronal pressure $p_{\amb}$). For every nonzero cavity amplitude $c_0 \neq 0$ satisfying $\max_{B_R}(-\delta p) < p_{\amb}$, there exists a continuous, zero-surface-current 3D positive-pressure MHS equilibrium $(\bB_2, p_2, \rho_2)$ in $\R^3_+$ ($p_2 > 0$, $\rho_2 = \rho_1$) such that:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item $\bB_2(x, y, 0) \equiv \bB_1(x, y, 0) \equiv \bB_0(x, y)$ identically on the entire photosphere $\Gamma_0$ (and everywhere outside $B_R(\bx_c)$);
+\item $E_{\free}(\bB_2) = E_{\free}(\bB_1) + E_{\cav}$, where $E_{\cav} \propto c_0^2 R^7 > 0$ is bounded linearly by $p_{\amb} R^3$ at fixed ambient pressure (via the Chandrasekhar virial balance $E_{\cav} = -3\iiint_{B_R}\delta p\dd V$) and is unbounded above whenever $p_{\amb}$ is unconstrained.
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+We adapt the confined-bubble construction of Prendergast~\cite{Pre56} and Aly and Amari~\cite{AA12}. In spherical coordinates $(r, \theta, \varphi)$ centered at $\bx_c = (0, 0, z_c)$ inside $B_R(\bx_c) \subset \R^3_+$, take an axisymmetric flux function $\Psi(r, \theta) = \Phi(r)\sin^2\theta$ and set
+\[
+  \delta\bB \;=\; \frac{1}{r\sin\theta}\nabla\Psi \times \hat{\be}_\varphi + \frac{\alpha\Psi}{r\sin\theta}\hat{\be}_\varphi, \qquad \delta p \;=\; c_0\,\Psi \qquad (r < R),
+\]
+with $(\delta\bB, \delta p) \equiv (\mathbf{0}, 0)$ for $r \ge R$. Since $\Delta^*(\Phi\sin^2\theta) = (\Phi'' - \frac{2}{r^2}\Phi)\sin^2\theta$ and $\frac{1}{4\pi}(\nabla\times\delta\bB)\times\delta\bB = -\frac{\Delta^*\Psi + \alpha^2\Psi}{4\pi r^2\sin^2\theta}\nabla\Psi$, exact force balance $\frac{1}{4\pi}(\nabla\times\delta\bB)\times\delta\bB = \nabla(\delta p)$ reduces to
+\[
+  \Phi''(r) - \frac{2}{r^2}\Phi(r) + \alpha^2\Phi(r) \;=\; -4\pi c_0 r^2 \qquad (0 < r < R), \qquad \Phi(0) = 0.
+\]
+Its unique solution regular at $r = 0$ is $\Phi(r) = -\frac{4\pi c_0}{\alpha^2}r^2 + C r j_1(\alpha r)$, where $j_1(u) = \frac{\sin u}{u^2} - \frac{\cos u}{u}$. Imposing both $\Phi(R) = 0$ and $\Phi'(R) = 0$ keeps $\delta\bB \in H^1(\R^3_+) \cap C^0(\R^3_+)$ and $\delta p \in C^1(\R^3_+)$ with no surface current sheet on $r = R$. This fixes $C = \frac{4\pi c_0 R}{\alpha^2 j_1(\alpha R)}$ and forces
+\[
+  \alpha R\,j_0(\alpha R) - 3\,j_1(\alpha R) \;=\; -\alpha R\,j_2(\alpha R) \;=\; 0 \quad\Longleftrightarrow\quad j_2(\alpha R) = 0.
+\]
+Pick $\alpha R = u_1 \approx 5.76345919689455$, the first positive root of $j_2$ (where $j_1(u_1) \approx -0.16555 \neq 0$). Substituting $\alpha^2 = u_1^2 / R^2$ gives
+\begin{equation}\label{eq:prendergast}
+  \Phi(r) \;=\; \frac{4\pi c_0 R^4}{u_1^2}\!\left(\frac{r\,j_1(u_1 r/R)}{R\,j_1(u_1)} - \frac{r^2}{R^2}\right), \qquad r \in [0, R]. \tag{6}
+\end{equation}
+By the Chandrasekhar virial identity $\iiint_{B_R} \delta p\dd V = -\frac{1}{3} E_{\cav} < 0$, the pressure perturbation is diamagnetic ($\delta p \le 0$ in $B_R$, like real solar coronal cavities). Taking $\bB_2 = \bB_1 + \delta\bB$, $p_2 = p_1 + \delta p$ (continuous, equal to $p_1 > 0$ outside $B_R(\bx_c)$, and at least $p_{\amb} + \delta p > 0$ inside whenever $p_{\amb} > \max_{B_R}(-\delta p)$), and $\rho_2 = \rho_1$ gives an exact 3D MHS equilibrium matching $\bB_0$ on $\Gamma_0$ with added free energy $E_{\cav} = \frac{1}{8\pi}\iiint_{B_R} |\delta\bB|^2\dd V \propto c_0^2 R^7$, which is positive because $c_0 \neq 0$. At fixed $p_{\amb}$, $E_{\cav}$ is bounded by positivity $p_2 > 0$; with $p_{\amb}$ unconstrained, $E_{\cav}$ is arbitrarily large.
+\end{proof}
+
+\begin{remark}[Flare-drop differences]
+Because photospheric vector magnetograms cannot bound $E_{\free}$ from above without coronal priors, taking a difference of two lower bounds $E_{\LB}(t_1) - E_{\LB}(t_2)$ across a flare does not bound the sign or size of the true energy drop $E_{\free}(t_1) - E_{\free}(t_2)$. We therefore report pre-flare and post-flare lower bounds separately in Section~\ref{sec:solar}.
+\end{remark}
+
+\subsection{Pressure- and Gravity-Immune Horizontal-Shear Lower Bounds and Pointwise Schur Cone (Theorems 2A--2C)}\label{subsec:thm2}
+
+Introduce the space of compactly supported, purely horizontal, horizontally divergence-free 3D test vector fields on $\Omega_B$:
+\[
+  \cW(\Omega_B) \;:=\; \Bigl\{\bw(x, y, z) = (-\partial_y\psi,\; \partial_x\psi,\; 0) \;:\; \psi \in C^2(\overline{\Omega_B}),\;\; \psi = 0 \text{ and } \nabla\psi = \mathbf{0} \text{ on } \partial\Omega_B \setminus \Sigma_0\Bigr\}.
+\]
+Every $\bw \in \cW(\Omega_B)$ has a symmetric, identically traceless strain-rate tensor $\bS_w := \frac{1}{2}(\nabla\bw + \nabla\bw^\top)$ ($\Tr\bS_w = \nabla\cdot\bw \equiv 0$) with entries
+\[
+  S_{xx} = -\partial_{xy}\psi, \quad S_{yy} = \partial_{xy}\psi, \quad S_{zz} = 0, \quad
+  S_{xy} = \tfrac{1}{2}(\partial_{xx}\psi - \partial_{yy}\psi), \quad S_{xz} = -\tfrac{1}{2}\partial_{yz}\psi, \quad S_{yz} = \tfrac{1}{2}\partial_{xz}\psi.
+\]
+
+\begin{namedthm}[Theorem 2A (Exact Pressure- and Gravity-Immune Identity, Closed-Form Quadratic Bound, and 2.5D $W_1$ Reduction)]\label{thm:2a}
+Let $(\bB, p, \rho)$ solve~\eqref{eq:mhs} in $\Omega_B$ with arbitrary unknown 3D pressure $p \in H^1(\Omega_B)$ (no positivity, small-$\beta$, or barotropic assumption) and arbitrary unknown $\rho \in L^2(\Omega_B)$ and $g(z)$. Write $\bB = \bB_{\pot}^{\Sigma_0} + \tilde{\bb}$. Then for every $\bw \in \cW(\Omega_B)$:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Exact weak identity.} Both $p(\br)$ and $\rho(\br)g(z)$, all lateral and top boundary terms, and the quadratic boundary stress $\bT_M(\tilde{\bb})\bzhat$ drop out identically, leaving
+\begin{equation}\label{eq:weak-id}
+  \cI(\bw) \;:=\; \frac{1}{4\pi}\iint_{\Sigma_0} \bigl(\bw_H \cdot \tilde{\bb}_H\bigr) B_z\dd x\dd y
+  \;=\; -\iiint_{\Omega_B} \left(\frac{1}{2\pi}\,\tilde{\bb}^\top \bS_w \bB_{\pot}^{\Sigma_0} \;+\; \frac{1}{4\pi}\,\tilde{\bb}^\top \bS_w \tilde{\bb}\right)\dd V. \tag{7}
+\end{equation}
+\item \emph{Closed-form quadratic lower bound.} With $C_1(\bw) := \sqrt{\frac{2}{\pi}\iiint_{\Omega_B} |\bS_w \bB_{\pot}^{\Sigma_0}|^2\dd V}$ and $C_2(\bw) := 2\|\bS_w\|_{L^\infty_{\op}(\Omega_B)}$,
+\begin{equation}\label{eq:c1c2}
+  \tilde{E}_{\free}(\Omega_B) \;\ge\; E_{\LB}^{(C_1, C_2)}(\bw) \;:=\; \left(\frac{\sqrt{C_1(\bw)^2 + 4 C_2(\bw)|\cI(\bw)|} - C_1(\bw)}{2 C_2(\bw)}\right)^2 \;>\; 0 \quad \text{whenever }\cI(\bw) \neq 0. \tag{8}
+\end{equation}
+If $C_2(\bw) = 0$, then $\bS_w \equiv \mathbf{0}$ and~\eqref{eq:weak-id} gives $\cI(\bw) = 0$; in that case we set $E_{\LB}^{(C_1, C_2)}(\bw) := 0$.
+\item \emph{2.5D Wasserstein-$1$ optimal transport reduction.} Take a $y$-invariant 2.5D MHS arcade $\bB(x, z) = (B_x, B_y, B_z)$ in $\R \times \R_+$ with finite energy ($|\bB| \to 0$ as $|x|, z \to \infty$, so infinity terms drop out even without compact support for $v$) and zero net shear torque $\int B_y B_z\dd x = 0$. Setting $\bw = (0, v(x, z), 0)$ with $|\nabla_{x, z} v| \le 1$ and using Kantorovich--Rubinstein duality gives $W_{\mathrm{sh}} := \frac{1}{4\pi} W_1((B_y B_z)^+, (B_y B_z)^-) \le 2\sqrt{E_{\mathrm{tor}} E_{\mathrm{pol}}}$, so
+\begin{equation}\label{eq:w1-arcade}
+  E_{\free} \;\ge\; \begin{cases}
+    \dfrac{W_{\mathrm{sh}}^2}{4 E_{\pot}}, & W_{\mathrm{sh}} \le 2 E_{\pot}, \\[6pt]
+    W_{\mathrm{sh}} - E_{\pot}, & W_{\mathrm{sh}} \ge 2 E_{\pot}.
+  \end{cases} \tag{9}
+\end{equation}
+For linear force-free arcades as $\alpha \to 0$, this matches the exact $\Theta(\alpha^2 / k^2)$ scaling.
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+Subtract $\nabla\cdot\bT_M(\bB_{\pot}^{\Sigma_0}) \equiv \mathbf{0}$ (Lemma~0) from~\eqref{eq:mhs} to get $\nabla\cdot(\bL_{\pot}(\tilde{\bb}) + \bT_M(\tilde{\bb}) - p\bI_3) = \rho g(z)\bzhat$, where $\bL_{\pot}(\tilde{\bb}) := \frac{1}{4\pi}(\bB_{\pot}^{\Sigma_0}\tilde{\bb}^\top + \tilde{\bb}(\bB_{\pot}^{\Sigma_0})^\top - (\bB_{\pot}^{\Sigma_0}\cdot\tilde{\bb})\bI_3)$. Contract with $\bw \in \cW(\Omega_B)$ and integrate by parts over $\Omega_B$. The outward normal on $\Sigma_0$ is $-\bzhat$, $\bw = \mathbf{0}$ on $\partial\Omega_B \setminus \Sigma_0$, and $w_z \equiv 0$, $\nabla\cdot\bw \equiv 0$ everywhere:
+\[
+  -\iint_{\Sigma_0} \bw\cdot\bigl(\bL_{\pot}(\tilde{\bb}) + \bT_M(\tilde{\bb}) - p\bI_3\bigr)\bzhat\dd x\dd y
+  \;=\; \iiint_{\Omega_B}\Bigl[\bigl(\bL_{\pot}(\tilde{\bb}) + \bT_M(\tilde{\bb})\bigr):\bS_w - p(\nabla\cdot\bw) + \rho g w_z\Bigr]\dd V.
+\]
+On $\Sigma_0$, $w_z = 0$ kills $-p w_z$ and every isotropic trace. Because $\tilde{b}_z|_{\Sigma_0} = 0$ (Lemma~0), $\bw\cdot\bT_M(\tilde{\bb})\bzhat = 0$ and $\bw\cdot\bL_{\pot}(\tilde{\bb})\bzhat = \frac{1}{4\pi}(\bw_H \cdot \tilde{\bb}_H)B_z$. In the volume, $\Tr(\bS_w) = 0$ leaves $\bL_{\pot}:\bS_w = \frac{1}{2\pi}\tilde{\bb}^\top \bS_w \bB_{\pot}^{\Sigma_0}$ and $\bT_M(\tilde{\bb}):\bS_w = \frac{1}{4\pi}\tilde{\bb}^\top \bS_w \tilde{\bb}$, proving~\eqref{eq:weak-id}. Applying Cauchy--Schwarz ($\|\tilde{\bb}\|_{L^2} = \sqrt{8\pi\tilde{E}_{\free}}$) and the operator-norm bound gives $|\cI(\bw)| \le C_1\sqrt{\tilde{E}_{\free}} + C_2\tilde{E}_{\free}$, whose positive root is~\eqref{eq:c1c2}. In 2.5D, $\partial_x(B_x B_y) + \partial_z(B_z B_y) = 0$ integrates by parts over $\R \times \R_+$ to give $W_{\mathrm{sh}} \le \frac{1}{4\pi}\iint |B_y||\bB_{\mathrm{pol}}|\dd x\dd z \le 2\sqrt{E_{\mathrm{tor}} E_{\mathrm{pol}}}$; minimizing $E_{\mathrm{pol}} + W_{\mathrm{sh}}^2/(4 E_{\mathrm{pol}}) - E_{\pot}$ over $E_{\mathrm{pol}} \ge E_{\pot}$ yields~\eqref{eq:w1-arcade}.
+\end{proof}
+
+\begin{namedthm}[Theorem 2B (Jointly Convex Pointwise Schur-Complement Semidefinite Program)]\label{thm:2b}
+Define the convex feasible set $\cC_{\Schur} := \{\tilde{\bw} \in \cW(\Omega_B) : \bI_3 + 2\bS_{\tilde{w}}(\br) \succ 0 \;\;\forall\,\br \in \overline{\Omega_B}\}$. Since $\bS_{\tilde{w}}$ is continuous on the compact set $\overline{\Omega_B}$, every $\tilde{\bw} \in \cC_{\Schur}$ has a uniform margin $\bI_3 + 2\bS_{\tilde{w}} \succeq \delta\bI_3$ on $\overline{\Omega_B}$ for some $\delta = \delta(\tilde{\bw}) > 0$, so the integrand in~\eqref{eq:schur-j} is bounded. For every $\tilde{\bw} \in \cC_{\Schur}$,
+\begin{equation}\label{eq:schur-j}
+  \tilde{E}_{\free}(\Omega_B) \;\ge\; \cJ(\tilde{\bw}) \;:=\; \cI(\tilde{\bw}) \;-\; \frac{1}{2\pi}\iiint_{\Omega_B} \bigl(\bS_{\tilde{w}}\bB_{\pot}^{\Sigma_0}\bigr)^\top \bigl(\bI_3 + 2\bS_{\tilde{w}}\bigr)^{-1} \bigl(\bS_{\tilde{w}}\bB_{\pot}^{\Sigma_0}\bigr)\dd V. \tag{10}
+\end{equation}
+The functional $\cJ(\tilde{\bw})$ is concave on $\cC_{\Schur}$ (strictly concave at $\tilde{\bw}$ along any variation $\delta\tilde{\bw}$ with $\bS_{\delta\tilde{w}}(\bI_3 + 2\bS_{\tilde{w}})^{-1}\bB_{\pot}^{\Sigma_0} \not\equiv \mathbf{0}$). Maximizing $\cJ(\tilde{\bw})$ over $\cC_{\Schur}$ intersected with any finite-dimensional subspace $\operatorname{span}\{\psi_1, \dots, \psi_K\}$ is equivalent, with equal suprema (attainment is not asserted), to the globally convex SDP
+\begin{equation}\label{eq:schur-sdp}
+\begin{aligned}
+  \sup_{\tilde{\bw},\; t(\br) \ge 0}\;\; & \cI(\tilde{\bw}) - \frac{1}{2\pi}\iiint_{\Omega_B} t(\br)\dd V \\
+  \text{s.t.}\;\; & \bI_3 + 2\bS_{\tilde{w}}(\br) \succ 0 \quad\text{and}\quad
+  \begin{pmatrix}
+    \bI_3 + 2\bS_{\tilde{w}}(\br) & \bS_{\tilde{w}}(\br)\bB_{\pot}^{\Sigma_0}(\br) \\
+    (\bS_{\tilde{w}}(\br)\bB_{\pot}^{\Sigma_0}(\br))^\top & t(\br)
+  \end{pmatrix} \succeq 0 \quad \forall\,\br \in \overline{\Omega_B}.
+\end{aligned} \tag{11}
+\end{equation}
+\end{namedthm}
+
+\begin{proof}
+Add~\eqref{eq:weak-id} (at $\tilde{\bw}$) to $\tilde{E}_{\free}(\Omega_B) = \frac{1}{8\pi}\iiint_{\Omega_B} |\tilde{\bb}|^2\dd V$. Complete the square pointwise with $\bA := \bI_3 + 2\bS_{\tilde{w}} \succ 0$ and $\bq := 2\bS_{\tilde{w}}\bB_{\pot}^{\Sigma_0}$:
+\begin{align*}
+  \tilde{E}_{\free}(\Omega_B) - \cI(\tilde{\bw})
+  &\;=\; \frac{1}{8\pi}\iiint_{\Omega_B}\Bigl[(\tilde{\bb} + \bA^{-1}\bq)^\top \bA(\tilde{\bb} + \bA^{-1}\bq) - \bq^\top \bA^{-1}\bq\Bigr]\dd V \\
+  &\;\ge\; -\frac{1}{2\pi}\iiint_{\Omega_B} (\bS_{\tilde{w}}\bB_{\pot}^{\Sigma_0})^\top \bA^{-1}(\bS_{\tilde{w}}\bB_{\pot}^{\Sigma_0})\dd V,
+\end{align*}
+giving~\eqref{eq:schur-j}. By the Schur complement lemma, given the strict constraint $\bI_3 + 2\bS_{\tilde{w}}(\br) \succ 0$, $t(\br) \ge (\bS_{\tilde{w}}\bB_{\pot}^{\Sigma_0})^\top (\bI_3 + 2\bS_{\tilde{w}})^{-1} (\bS_{\tilde{w}}\bB_{\pot}^{\Sigma_0})$ is equivalent to the $4\times 4$ linear matrix inequality in~\eqref{eq:schur-sdp}, proving convexity. Differentiating twice gives $\delta^2(-\cJ) = \frac{1}{\pi}\iiint_{\Omega_B} (\bS_{\delta\tilde{w}}\bA^{-1}\bB_{\pot}^{\Sigma_0})^\top \bA^{-1}(\bS_{\delta\tilde{w}}\bA^{-1}\bB_{\pot}^{\Sigma_0})\dd V \ge 0$.
+\end{proof}
+
+\emph{Continuum positivity versus quadrature.} Bound~\eqref{eq:schur-j} demands $\bI_3 + 2\bS_{\tilde{w}}(\br) \succ 0$ everywhere in $\overline{\Omega_B}$, not only at grid points where high-wavenumber modes may overshoot between nodes. Given a finite expansion $\tilde{\bw} = \sum_{k=1}^K c_k \bw_k$, we prove $\gamma^*\tilde{\bw} \in \cC_{\Schur}$ directly. Evaluate $\bS_{\tilde{w}}(\br_i)$ and $\nabla\bS_{\tilde{w}}(\br_i)$ on a fine cell-centered mesh of half-widths $(h_x, h_y, h_z)$, together with global second-derivative bounds $H_{ab}^{\mathrm{glob}} \ge \sup_{\Omega_B}\|\partial_a\partial_b\bS_{\tilde{w}}\|_{\op}$. Weyl's inequality and Taylor's theorem on each cell $C_i$ give
+\begin{equation}\label{eq:weyl-taylor}
+  \inf_{\br \in C_i}\lambda_{\min}\bigl(\bI_3 + 2\gamma\bS_{\tilde{w}}(\br)\bigr)
+  \;\ge\; 1 + 2\gamma\left(\lambda_{\min}\bigl(\bS_{\tilde{w}}(\br_i)\bigr) - \sum_{a \in \{x, y, z\}} h_a \|\partial_a\bS_{\tilde{w}}(\br_i)\|_{\op} - \frac{1}{2}\sum_{a, b} h_a h_b H_{ab}^{\mathrm{glob}}\right). \tag{11$'$}
+\end{equation}
+Picking $\gamma^* \in (0, 1]$ so the right-hand side of~\eqref{eq:weyl-taylor} stays strictly positive across all (finitely many) cells, which cover $\overline{\Omega_B}$, certifies continuum feasibility $\gamma^*\tilde{\bw} \in \cC_{\Schur}$ with a uniform margin on $\overline{\Omega_B}$. Fine-grid quadrature then gives an approximate numerical value of the exact continuum bound $\cJ(\gamma^*\tilde{\bw})$, with explicit $1\times \to 2\times$ refinement shifts reported in Section~\ref{subsec:bench-green}. Compared with the global $L^\infty$ Cauchy--Schwarz splitting in Theorem~2A, Theorem~2B adapts the quadratic penalty pointwise to local $|\bB_{\pot}^{\Sigma_0}(\br)|$ and tightens bounds by $1.50\text{--}2.04\times$ across our benchmarks.
+
+\begin{namedthm}[Theorem 2C (Steady-Flow Kinetic-Energy Generalization)]\label{thm:2c}
+Under steady-flow MHD balance~\eqref{eq:mhd-flow} with $v_z|_{\Sigma_0} = 0$ and coronal kinetic energy $E_{\kin}(\Omega_B) := \frac{1}{2}\iiint_{\Omega_B}\rho|\bv|^2\dd V$, contracting~\eqref{eq:mhd-flow} with any $\tilde{\bw} \in \cC_{\Schur}$ gives
+\begin{equation}\label{eq:flow-bound}
+  \tilde{E}_{\free}(\Omega_B) + 2\|\bS_{\tilde{w}}\|_{L^\infty_{\op}}\,E_{\kin}(\Omega_B) \;\ge\; \cJ(\tilde{\bw}). \tag{12}
+\end{equation}
+\end{namedthm}
+
+\begin{proof}
+Integrate $-\bw\cdot\nabla\cdot(\rho\bv\bv^\top)$ over $\Omega_B$ using $\bw|_{\partial\Omega_B\setminus\Sigma_0} = \mathbf{0}$ and $v_z|_{\Sigma_0} = 0$. That adds $\iiint_{\Omega_B} \rho\bv^\top \bS_{\tilde{w}}\bv\dd V$, which is at most $2\|\bS_{\tilde{w}}\|_{L^\infty_{\op}} E_{\kin}(\Omega_B)$, to the right-hand side of~\eqref{eq:weak-id}, proving~\eqref{eq:flow-bound}. Now check the operator norm. The tensor $\bS_{\tilde{w}}$ is $3\times 3$ symmetric and traceless ($\lambda_1 + \lambda_2 + \lambda_3 = 0$), and the uniform margin $\bI_3 + 2\bS_{\tilde{w}} \succeq \delta\bI_3$ on $\overline{\Omega_B}$ (Theorem~2B) forces every eigenvalue $\lambda_i \ge -\frac{1}{2} + \frac{\delta}{2}$. Thus $\lambda_{\max}(\bS_{\tilde{w}}) = -(\lambda_1 + \lambda_2) \le 1 - \delta$ and $|\lambda_{\min}| < \frac{1}{2}$ pointwise, so $\|\bS_{\tilde{w}}\|_{L^\infty_{\op}} \le \max(1 - \delta, \frac{1}{2}) < 1$.
+\end{proof}
+
+As a result, $\tilde{E}_{\free}(\Omega_B) + 2 E_{\kin}(\Omega_B) \ge \cJ(\tilde{\bw})$ holds for every feasible witness. In active regions ($|\bB| \sim 10^3\ \mathrm{G}$, $n \sim 10^8\text{--}10^{10}\ \mathrm{cm^{-3}}$, $|\bv| \lesssim 1\text{--}50\ \mathrm{km\,s^{-1}}$), even extreme steady flows contribute $2 E_{\kin} \lesssim 5\times 10^{29}\ \mathrm{erg}$. That is $0.61\%$ of the $80^2$ guarded bound on AR~10930 and about $1.0\%$ on AR~11158; nominal flows contribute $0.002\%$.
+
+\subsection{3D Maxwell-Stress Shor SDP Relaxation and Isotropic Gas-Pressure Equivalence (Theorem 3 and Corollary 3A)}\label{subsec:thm3}
+
+To incorporate $\nabla\cdot\bB = 0$ and nonnegative plasma stratification ($p \ge 0$, $\rho \ge 0$) directly---forming a boundary-value Maxwell-stress counterpart to semidefinite auxiliary-function bounds in fluid PDEs~\cite{GF19}---we lift $\bQ(\br) = \bB(\br)\bB(\br)^\top$ through pointwise $4\times 4$ LMIs and minimize the shifted finite-box non-potential moment trace $\Tr(\tilde{\bQ})$, where
+\[
+  \tilde{\bQ} := \bQ - \bB_{\pot}^{\Sigma_0}\bB^\top - \bB(\bB_{\pot}^{\Sigma_0})^\top + \bB_{\pot}^{\Sigma_0}(\bB_{\pot}^{\Sigma_0})^\top \succeq \tilde{\bb}\tilde{\bb}^\top \succeq 0.
+\]
+
+\begin{namedthm}[Theorem 3 (Boundary-Pinned 3D Maxwell-Stress Shor SDP Relaxation and Hierarchy)]\label{thm:shor}
+For any symmetric $3\times 3$ matrix field $\bQ(\br)$, define the lifted Maxwell stress tensor $\bT_M(\bQ) := \frac{1}{4\pi}(\bQ - \frac{1}{2}\Tr(\bQ)\bI_3)$. Consider the globally convex SDP $\cP_{\Shor}^{\mathrm{pin}}(\bB_{\obs}, \tau; \cK_{p,\rho})$ on $\Omega_B$ with pinned photospheric boundary stress:
+\begin{equation}\label{eq:shor-sdp}
+\begin{aligned}
+  E_{\LB}^{\Shor}(\Omega_B) \;:=\; \inf_{\bB,\,\bQ,\,p,\,\rho} \quad & \frac{1}{8\pi}\iiint_{\Omega_B} \Bigl(\Tr(\bQ) - 2\bB_{\pot}^{\Sigma_0}\cdot\bB + |\bB_{\pot}^{\Sigma_0}|^2\Bigr)\dd V \\
+  \text{s.t.}\quad & \begin{pmatrix} \bQ(\br) & \bB(\br) \\ \bB(\br)^\top & 1 \end{pmatrix} \succeq 0 \qquad \forall\,\br \in \Omega_B, \\
+  & \nabla\cdot\bB = 0, \qquad \nabla\cdot\bigl(\bT_M(\bQ) - p\bI_3\bigr) = \rho g(z)\bzhat \qquad \text{in }\Omega_B, \\
+  & (p, \rho) \in \cK_{p,\rho}, \qquad \bigl(\bB|_{\Sigma_0},\, \bQ|_{\Sigma_0}\bigr) \in \cU_\tau(\bB_{\obs}),
+\end{aligned} \tag{13}
+\end{equation}
+where $\cK_{\FF} = \{(0, 0)\}$ (force-free), $\cK_{\MHS}^+ = \{0 \le p \le p_{\max}(z),\; 0 \le \rho \le \rho_{\max}(z)\}$ (positive-pressure stratified MHS), $\cK_{\MHS}^{\free} := \{(p, \rho) \in H^1(\Omega_B) \times L^2(\Omega_B)\}$ (unconstrained MHS), and $\cU_\tau(\bB_{\obs})$ enforces exact rank-$1$ photospheric pinning $\bB|_{\Sigma_0} = \bB_{\obs}$, $\bQ|_{\Sigma_0} = \bB_{\obs}\bB_{\obs}^\top$ at $\tau = 0$ (and for $\tau > 0$, the convex hull of $\{(\bB, \bB\bB^\top) : \|\bB - \bB_{\obs}\|_{\bSigma_{\obs}^{-1}} \le \tau\}$ so every admissible noisy trace remains feasible). Then:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Nonnegative lower bound and zero-gap rank condition.} The objective in~\eqref{eq:shor-sdp} is nonnegative on every finite box $\Omega_B$ and obeys $\tilde{E}_{\free}(\Omega_B) \ge E_{\LB}^{\Shor}(\Omega_B)$ for every physical equilibrium in $\cK_{p,\rho}$. Zero relaxation gap ($\bR = \bQ - \bB\bB^\top \equiv \mathbf{0}$) holds if and only if the augmented $4\times 4$ moment matrix $\bigl(\begin{smallmatrix}\bQ^* & \bB^* \\ (\bB^*)^\top & 1\end{smallmatrix}\bigr)$ has rank~$1$ almost everywhere. (Rank-$1$ $\bQ^*$ alone does not imply zero slack, e.g., $\bQ^* = \operatorname{diag}(1, 0, 0)$ and $\bB^* = (\frac{1}{2}, 0, 0)$.)
+\item \emph{Continuous monotone hierarchy under exact boundary stress pinning.} At $\tau = 0$, for every physical equilibrium in $\cK_{\MHS}^+$, because $(\bQ\bzhat)_H|_{\Sigma_0} = B_{\obs, z}\bB_{\obs, H}$ is pinned in~\eqref{eq:shor-sdp}, weak conic duality with momentum multiplier $\tilde{\bw} \in \cC_{\Schur}$ reproduces $\cI(\tilde{\bw})$ and $\cJ(\tilde{\bw})$ verbatim, giving
+\begin{equation}\label{eq:hierarchy}
+  \tilde{E}_{\free}(\Omega_B) \;\ge\; E_{\LB}^{\Shor}(\cK_{\MHS}^+) \;\ge\; E_{\LB}^{\Shor}(\cK_{\MHS}^{\free}) \;\ge\; \sup_{\tilde{\bw} \in \cC_{\Schur}} \cJ(\tilde{\bw}) \;\ge\; \sup_{\bw \in \cW} E_{\LB}^{(C_1, C_2)}(\bw) \;\ge\; 0. \tag{14}
+\end{equation}
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+For Part~1, every physical equilibrium has $\bQ = \bB\bB^\top$ and $\tilde{\bQ} = \tilde{\bb}\tilde{\bb}^\top$, so $\frac{1}{8\pi}\iiint_{\Omega_B}\Tr(\tilde{\bQ})\dd V = \tilde{E}_{\free}(\Omega_B)$. Since $\bQ \succeq \bB\bB^\top$ gives $\tilde{\bQ} = \bR + \tilde{\bb}\tilde{\bb}^\top \succeq 0$, the integrand is nonnegative, and $\bR = \mathbf{0}$ iff $\operatorname{rank}\bigl(\begin{smallmatrix}\bQ^* & \bB^* \\ (\bB^*)^\top & 1\end{smallmatrix}\bigr) = 1$. For Part~2, contracting $\nabla\cdot(\bT_M(\bQ) - \bT_M(\bB_{\pot}^{\Sigma_0}) - p\bI_3) = \rho g\bzhat$ with any $\tilde{\bw} \in \cC_{\Schur}$ uses pinned $(\bQ\bzhat)_H|_{\Sigma_0} = B_{\obs, z}\bB_{\obs, H}$ to recover $\cI(\tilde{\bw})$ on the boundary and $\frac{1}{8\pi}\iiint_{\Omega_B} \Tr((\bI_3 + 2\bS_{\tilde{w}})\bR)\dd V \ge 0$ in the interior, so $E_{\LB}^{\Shor}(\cK_{\MHS}^{\free}) \ge \cJ(\tilde{\bw})$. For the last inequality in~\eqref{eq:hierarchy}, take any $\bw \in \cW$. If $\cI(\bw) = 0$, then $E_{\LB}^{(C_1, C_2)}(\bw) = 0 = \cJ(\mathbf{0})$. Otherwise replace $\bw$ by $-\bw$ if necessary (this leaves $C_1$, $C_2$, and $E_{\LB}^{(C_1, C_2)}$ unchanged) so that $\cI(\bw) > 0$; then $C_2 > 0$, because $C_2 = 0$ would force $\bS_w \equiv \mathbf{0}$ and hence $\cI(\bw) = 0$ by~\eqref{eq:weak-id}. Let $x^* := \sqrt{E_{\LB}^{(C_1, C_2)}(\bw)}$ be the positive root of $C_2 x^2 + C_1 x = \cI(\bw)$. For $0 < t < \frac{1}{C_2} = \frac{1}{2\|\bS_w\|_{L^\infty_{\op}}}$ we have $\bI_3 + 2\bS_{t\bw} \succeq (1 - t C_2)\bI_3 \succ 0$ on $\overline{\Omega_B}$, so $t\bw \in \cC_{\Schur}$ and $\cJ(t\bw) \ge t\cI(\bw) - \frac{t^2 C_1^2}{4(1 - t C_2)}$. If $C_1 > 0$, the choice $t := \frac{2x^*}{C_1 + 2 C_2 x^*} < \frac{1}{C_2}$ gives $\cJ(t\bw) \ge (x^*)^2 = E_{\LB}^{(C_1, C_2)}(\bw)$. If $C_1 = 0$, then $\cJ(t\bw) \ge t\cI(\bw)$, and letting $t \uparrow \frac{1}{C_2}$ gives $\sup_{\tilde{\bw} \in \cC_{\Schur}}\cJ(\tilde{\bw}) \ge \cI(\bw)/C_2 = (x^*)^2$.
+\end{proof}
+
+\begin{namedthm}[Corollary 3A (Isotropic Shor--Gas-Pressure Equivalence and Boundary Stress Pinning)]\label{cor:shor-pressure}
+Set $\bQ = \bB\bB^\top + \bR$ for symmetric PSD slack $\bR(\br) \succeq 0$. Then $\bT_M(\bQ) = \bT_M(\bB) - \bP_{\eff}(\bR)$, with $\bP_{\eff}(\bR) := \frac{1}{4\pi}(\frac{1}{2}\Tr(\bR)\bI_3 - \bR)$ (PSD whenever $\lambda_{\max}(\bR) \le \frac{1}{2}\Tr(\bR)$, though not for general rank-$1$ anisotropic $\bR$). For isotropic slack $\bR(\br) = 8\pi p_{\eff}(\br)\bI_3 \succeq 0$ ($p_{\eff} \ge 0$), this shift equals a positive thermal gas pressure:
+\begin{equation}\label{eq:iso-slack}
+  \bT_M(\bQ) \;=\; \bT_M(\bB) - p_{\eff}\,\bI_3, \qquad \frac{1}{8\pi}\Tr(\bQ) \;=\; \frac{|\bB|^2}{8\pi} + 3\,p_{\eff}. \tag{15}
+\end{equation}
+As a consequence:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Boundary-layer collapse without boundary pinning.} If $\bQ|_{\Sigma_0}$ is left unpinned ($\bQ|_{\Sigma_0} \succeq \bB_{\obs}\bB_{\obs}^\top$), then (i) every zero-gravity positive-pressure MHS equilibrium $(\bB, p > 0, \rho = 0)$ becomes feasible for $\cK_{\FF}$ via $p_{\eff} = p$ (at trace cost $+3\iiint p\dd V$), and (ii) on any 2.5D periodic sheared arcade with photospheric trace $\bB_0 = (B_{x,\pot}, B_{y,0}(x), B_{z,\pot})$, an explicit $O(\epsilon)$ boundary layer collapses the unpinned MHS lower bound to zero: $E_{\LB}^{\Shor,\mathrm{unpinned}}(\cK_{\MHS}^{\free}) = 0$ unconditionally (and $E_{\LB}^{\Shor,\mathrm{unpinned}}(\cK_{\MHS}^+) = 0$ whenever the pressure cap accommodates the basal offset), violating~\eqref{eq:hierarchy}.
+\item \emph{Exact pinning ($\tau = 0$) versus noisy hull ($\tau > 0$) and discrete infeasibility.} Exact rank-$1$ pinning ($\tau = 0$) forces $\bR|_{\Sigma_0} = \mathbf{0}$ (hence $p_{\eff}|_{\Sigma_0} = 0$) and prevents boundary-layer collapse whenever a positive shear/virial witness $\cJ(\tilde{\bw}) > 0$ exists (by~\eqref{eq:hierarchy}). Pinning alone does not suffice: if $\bB_{\mathrm{pol}} \equiv \mathbf{0}$, the field $\bB_\epsilon = (0, f(z/\epsilon)B_{y,0}(x), 0)$ (with $f$ as in the proof below), $p = p_0 - |\bB_\epsilon|^2/(8\pi)$, $\rho = 0$, and $\bQ = \bB_\epsilon\bB_\epsilon^\top$ is exactly pinned at $\tau = 0$ and in exact MHS balance, with energy $O(\epsilon)$. Under noisy pinning ($\tau > 0$), $\cU_\tau$ retains every admissible noisy trace while allowing bounded $O(\tau^2)$ boundary slack (averaging $\bb \pm a\be_i$ gives $\bQ = \bb\bb^\top + a^2\be_i\be_i^\top$ with zero mean shift). On discretized boundary-value problems of~\eqref{eq:shor-sdp}, infeasibility of $\cK_{\FF}$ or energy-capped $\cK_{\MHS}^+$ is proved directly by solver-free algebraic weighted-sum witnesses and estimated tightly by conic dual solutions under standard constraint qualification (Section~\ref{subsec:shor-bench}).
+\end{enumerate}
+\end{namedthm}
+
+\begin{proof}
+Equation~\eqref{eq:iso-slack} follows directly by plugging $\bQ = \bB\bB^\top + 8\pi p_{\eff}\bI_3$ into $\bT_M(\bQ)$ and $\Tr(\bQ)$. To verify the unpinned boundary-layer collapse in Part~1(ii), take smooth $f(s)$ with $f(0) = 1$ and $f(s) = 0$ for $s \ge 1$. Set $b_{y,\epsilon}(x, z) := f(z/\epsilon)B_{y,0}(x)$, $\bB_\epsilon(x, z) := (B_{x,\pot}, b_{y,\epsilon}(x, z), B_{z,\pot})$ (which obeys $\nabla\cdot\bB_\epsilon \equiv 0$ and $\bB_\epsilon|_{\Sigma_0} = \bB_0$), and $c_\epsilon(x, z) := |\bB_{\mathrm{pol}}(x, z)|\,|b_{y,\epsilon}(x, z)| \ge 0$. Choose the PSD slack
+\[
+  \bR_\epsilon(x, z) \;:=\; \begin{pmatrix}
+    c_\epsilon & -B_{x,\pot}\,b_{y,\epsilon} & 0 \\
+    -B_{x,\pot}\,b_{y,\epsilon} & c_\epsilon & -B_{z,\pot}\,b_{y,\epsilon} \\
+    0 & -B_{z,\pot}\,b_{y,\epsilon} & c_\epsilon
+  \end{pmatrix} \;\succeq\; 0,
+\]
+whose eigenvalues are $0$, $c_\epsilon$, and $2c_\epsilon$. Then $\bQ_\epsilon := \bB_\epsilon\bB_\epsilon^\top + \bR_\epsilon$ cancels $Q_{xy} = Q_{yz} \equiv 0$, gives $T_{M, xz}(\bQ_\epsilon) = T_{M, xz}(\bB_{\mathrm{pol}})$, and yields $T_{M, xx}(\bQ_\epsilon) - T_{M, xx}(\bB_{\mathrm{pol}}) = T_{M, zz}(\bQ_\epsilon) - T_{M, zz}(\bB_{\mathrm{pol}}) = -\frac{b_{y,\epsilon}^2 + c_\epsilon}{8\pi}$. This is balanced exactly by $p_\epsilon(x, z) = p_0 - \frac{b_{y,\epsilon}^2 + c_\epsilon}{8\pi}$ (with $p_0 = 0$ in $\cK_{\MHS}^{\free}$, or $p_0 := \sup_{\Omega_B}\frac{b_{y,\epsilon}^2 + c_\epsilon}{8\pi}$ in $\cK_{\MHS}^+$ whenever $\inf_{\Omega_B} p_{\max}(z) \ge p_0$). Since $b_{y,\epsilon}$ and $c_\epsilon$ vanish for $z \ge \epsilon$, the shifted Shor objective is $\frac{1}{8\pi}\iint_{\Omega_B}(b_{y,\epsilon}^2 + 3c_\epsilon)\dd x\dd z = O(\epsilon) \to 0$ as $\epsilon \to 0$.
+\end{proof}
+
+\subsection{First-Order Adjoint Noise Propagation, Linearized Guards, and Split-Checkerboard Diagnostics (Theorem 4)}\label{subsec:thm4}
+
+Real vector magnetograms satisfy $\bB_{\obs} = (\bB_H^{\mathrm{true}} + \beps_H,\; B_z^{\mathrm{true}} + \varepsilon_z)$ with pixelwise noise variances $\sigma_{H, j}^2$ and $\sigma_{z, j}^2$ ($\sigma_H \approx 100\ \mathrm{G} \gg \sigma_z \approx 10\ \mathrm{G}$). Given a $K$-dimensional streamfunction basis $\{\bw_1, \dots, \bw_K\} \subset \cW(\Omega_B)$, write $\hat{g}_k := \cI(\bw_k)$ for the observed boundary inner products.
+
+\begin{namedthm}[Theorem 4 (First-Order Adjoint Noise Covariance, Approximate Linearized Subspace $\chi_r$ Guard, and Split-Checkerboard Diagnostic)]\label{thm:noise}
+\leavevmode
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{First-order adjoint covariance and cross-component correlation.} Writing $\tilde{\bb}_H = \bB_H - \bG_H B_z$ (where $\bG_H = (G_x, G_y)$ is the linear Green's operator of Lemma~0), the first-order Fr\'echet noise perturbation is
+\begin{equation}\label{eq:adjoint-noise}
+  \delta\hat{g}_k \;=\; \frac{\Delta A}{4\pi}\Bigl\langle \bw_{k, H} \odot B_z,\; \beps_H \Bigr\rangle \;+\; \frac{\Delta A}{4\pi}\Bigl\langle \bw_{k, H}\cdot\tilde{\bb}_H - \bG_H^\top(\bw_{k, H} \odot B_z),\; \varepsilon_z \Bigr\rangle \;+\; O(\beps_H\varepsilon_z + \varepsilon_z^2). \tag{16}
+\end{equation}
+Under pixelwise-independent $(\beps_H, \varepsilon_z)$, the linearized $K\times K$ covariance matrix is $\bSigma_g = \bJ_H\operatorname{diag}(\boldsymbol{\sigma}_H^2)\bJ_H^\top + \bJ_z\operatorname{diag}(\boldsymbol{\sigma}_z^2)\bJ_z^\top$, computed via one adjoint convolution $\bG_H^\top$ per basis mode. When pixelwise cross-component covariance $\bC_{Hz} = \E[\beps_H \varepsilon_z]$ is nonzero, two effects occur:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item Because every $\bw_k = (-\partial_y\psi_k, \partial_x\psi_k, 0)$ vanishes on $\partial\Sigma_0$, we have $\iint_{\Sigma_0}\bw_{k, H}\dd x\dd y \equiv \mathbf{0}$ identically. A spatially uniform covariance $\bC_{Hz} = \bc_0$ therefore cancels the continuum mean bias term: $\E[\iint_{\Sigma_0}(\bw_{k, H}\cdot\beps_H)\varepsilon_z\dd S] = \bc_0\cdot\iint_{\Sigma_0}\bw_{k, H}\dd S = 0$.
+\item The linearized variance still gains a cross-covariance term $\bJ_H\bC_{Hz}\bJ_z^\top + \bJ_z\bC_{Hz}^\top\bJ_H^\top$, omitted in the independent-noise matrix $\bSigma_g$. For any witness direction $\bc$ with horizontal variance $V_H(\bc) := \bc^\top \bJ_H\operatorname{diag}(\boldsymbol{\sigma}_H^2)\bJ_H^\top\bc$, longitudinal variance $V_z(\bc) := \bc^\top \bJ_z\operatorname{diag}(\boldsymbol{\sigma}_z^2)\bJ_z^\top\bc$, ratio $q_{\bc} := V_z(\bc)/V_H(\bc)$ (for $V_H(\bc) > 0$), and $\rho_{\bc}$ the correlation between the two projected errors $\bc^\top\bJ_H\beps_H$ and $\bc^\top\bJ_z\varepsilon_z$, Cauchy--Schwarz bounds the relative directional variance shift by $\frac{2|\rho_{\bc}|\sqrt{q_{\bc}}}{1 + q_{\bc}} \le |\rho_{\bc}| \le 1$. (If $V_H(\bc) = 0$ or $V_z(\bc) = 0$, the cross term vanishes. A bound on each pixelwise Cartesian correlation alone does not bound $|\rho_{\bc}|$; a bound valid for all directions is the operator norm of the whitened cross-covariance. When only $\varepsilon_x$ is correlated with $\varepsilon_z$, pixel by pixel with correlation at most $|\rho|$ in absolute value, and distinct pixels are independent, as in Section~\ref{subsec:controls}, then $|\rho_{\bc}| \le |\rho|$.) (At $\rho = -0.833$ and $\sigma_z = 10\ \mathrm{G}$, the trace ratio $1.00258^2 - 1 \approx 0.00516$ gives an aggregate trace bound of $\approx 12\%$ in variance, though individual directions can exceed the trace ratio and larger $\sigma_z$ raises $q_{\bc}$.) Claiming a calibrated correlated-noise guard thus requires including these cross-covariance terms (Open Question~7.3).
+\end{enumerate}
+
+\item \emph{Approximate linearized subspace $\chi_r$ guard and conservative $\sqrt{K}$ margin.} Suppose the vertical basis modes $f_m(z)$ share identical photospheric traces $f_m(0) = 1$. Then $\{\hat{g}_k\}_{k=1}^K$ spans an $r$-dimensional subspace with $r := \operatorname{rank}(\bSigma_g) \le N_{xy} \le K$ ($r = 9$ for $K = 18, N_z = 2$, and $r = 16$ for our $K = 48, N_z = 3$ \emph{Hinode} and \emph{SDO}/HMI runs). Work under the first-order linearized independent-noise Gaussian model with known $\bSigma_g$, dropping quadratic $O(\beps_H\varepsilon_z + \varepsilon_z^2)$ terms, plug-in covariance error, and the $O(\sigma_z / B_z)$ shift of $\bB_{\pot}^{\Sigma_0}$ inside the quadratic penalty of $\cJ$. Whitening with the Moore--Penrose pseudoinverse $\bSigma_g^{+/2}$ on $\operatorname{range}(\bSigma_g)$ defines the raw whitened statistic $Z_{\mathrm{raw}} := \sup_{\bc \notin \ker\bSigma_g} |\bc^\top\hat{\bg}|/\sqrt{\bc^\top\bSigma_g\bc}$. For $\hat{\bg} \in \operatorname{range}(\bSigma_g)$, which holds almost surely under the centered Gaussian null model, $Z_{\mathrm{raw}} = \|\bSigma_g^{+/2}\hat{\bg}\|_2 \sim \chi_r$ under the potential null $H_0$ ($\bg^{\mathrm{true}} = \mathbf{0}$). By Gaussian-Lipschitz concentration~\cite{LM00}, $\Prob(\chi_r \ge \sqrt{r} + z_\alpha) \le \exp(-z_\alpha^2/2)$, which is $\approx 3.7\times 10^{-6}$ at $z_\alpha = 5$. Because $\sqrt{K} \ge \sqrt{r}$, setting the threshold at $\sqrt{K} + z_\alpha$ in the signed guarded functional
+\[
+  I_{\eff}(\bc; z_\alpha) \;:=\; \max\!\Bigl(0,\;\; \bc^\top\hat{\bg} - (\sqrt{K} + z_\alpha)\sqrt{\bc^\top\bSigma_g\bc}\Bigr)
+\]
+and defining $Z_{\mathrm{excess}} := Z_{\mathrm{raw}} - \sqrt{K}$ (abbreviated $Z_{\mathrm{exc}}$ in Tables~\ref{tab:ar10930}--\ref{tab:quietsun}) adds extra margin (for $K = 48, r = 16$, subtracting $\sqrt{48} \approx 6.93$ instead of $\sqrt{16} = 4$ gives $\approx 2.93\sigma$ of cushion). Under $H_1$, a noncentral $\chi_r(\mu)$ variable satisfies $\operatorname{Std}(\chi_r(\mu)) \le 1$. Real magnetograms bring quadratic noise, plug-in covariance, cross-component covariances, and mild PSF/CEA interpolation correlations. We therefore treat these numbers as approximate linearized $5\sigma$ guards conditional on the independent-noise model, and test them directly via Monte Carlo controls and correlated-noise stress tests in Section~\ref{subsec:controls}.
+
+\item \emph{Split-checkerboard out-of-sample diagnostic.} Partition $\Sigma_0 = \Sigma_e \cup \Sigma_o$ into disjoint even and odd checkerboard pixels, fit $\hat{\bc}_e$ strictly on $\Sigma_e$, and evaluate $I_o(\hat{\bc}_e) = 2\cI_{\Sigma_o}(\bw(\hat{\bc}_e))$ strictly on $\Sigma_o$ to form $Z_{\oos} := I_o(\hat{\bc}_e)/\sigma_o(\hat{\bc}_e)$, defined whenever the held-out direction has positive variance $\sigma_o(\hat{\bc}_e) > 0$ (in particular $\hat{\bc}_e \neq \mathbf{0}$). In the transverse-noise-dominated limit $\sigma_z/\sigma_H \to 0$ with independent pixel noise, $\Sigma_e$ and $\Sigma_o$ are independent and $Z_{\oos} \sim \mathcal{N}(0, 1)$ under $H_0$. At finite $\sigma_z/\sigma_H \approx 0.1$ (and on real magnetograms with mild PSF or CEA interpolation coupling across neighbors), we treat $Z_{\oos}$ as an out-of-sample split-checkerboard diagnostic rather than an exact finite-sample $p$-value, auditing its null distribution under full-recompute Monte Carlo controls in Section~\ref{subsec:controls}.
+\end{enumerate}
+\end{namedthm}
+
+\section{Analytical Benchmarks, Shor Duality, and Negative Controls}\label{sec:benchmarks}
+
+We verified every theorem, Green's kernel, GPU Schur run, Weyl--Taylor check, finite-volume Shor SDP, and negative control across independent code bases and two machines with different BLAS/NumPy stacks (Section~\ref{sec:repro}).
+
+\subsection{Softening-Free Green's Function, Non-Force-Free MHS, and Continuum Witness Verification}\label{subsec:bench-green}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Rectangular-pixel Green's kernels.} The elementary $\operatorname{arcsinh}$ and $\arctan$ kernels~\eqref{eq:rect-green} agree with adaptive 2D numerical quadrature to machine precision ($0.00$ to $2.78\times 10^{-17}$). Including the analytical Calder\'on--Zygmund self-cell slope cuts buried-dipole $z = 0^+$ interior relative error by $10.9\times$ (from $1.13\times 10^{-1}$ to $1.04\times 10^{-2}$). On a $64\times 64$ grid, it also cuts the decomposed Low--Lou boundary-to-volume identity error by $4.0\times$ (from $22.6\%$ to $5.62\%$) with zero softening parameters.
+
+\item \emph{Exact non-force-free 3D Low~(1991) stratified MHS equilibrium ($\nabla_H p \neq \mathbf{0}$).} We tested~\eqref{eq:weak-id} by high-order Gauss--Legendre quadrature on an exact analytical 3D non-force-free Low~(1991) MHS equilibrium~\cite{Low91} ($a_0 = 0.85$, $\kappa = 0.9$, $\alpha = 0.6 k_\perp$, built from exact Bessel functions $J_\nu(s(z))$ with horizontal pressure gradient $|\nabla_H p|$ reaching $42.5\%$ of the magnetic-tension scale and nonzero gravity $\rho g$). Identity~\eqref{eq:weak-id} holds to relative error $8.025\times 10^{-15}$ ($I_{\mathrm{LHS}} = -7.954951288348638\times 10^{-2}$ versus $\mathrm{Vol}_{\mathrm{RHS}} = -7.954951288348702\times 10^{-2}$). A second independent analytical $\nabla_H p \neq \mathbf{0}$ equilibrium ($\beta_0 = 1256.6$, PDE residual $1.78\times 10^{-15}$) confirms~\eqref{eq:weak-id} to $6.970\times 10^{-15}$. On the Low~(1991) equilibrium ($E_{\free}^{\mathrm{true}} = 0.07070$ on the Gauss--Legendre domain, $0.07416$ on the uniform box, $E_{\pot} = 0.14329$), classical Aly virial returns $-0.17184$ ($-243\%$ of true $E_{\free}$, $-120\%$ of $E_{\pot}$). Our unified $K = 144$ continuum-positive Schur witness ($\gamma^* = 1.0000$, zero rescaling needed) recovers $0.01911$ ($25.8\%$ of the uniform-box true $E_{\free}$, $27.0\%$ of Gauss--Legendre $0.07070$, $1.50\times$ tighter than closed-form $(C_1, C_2)$ at $0.01272$), matching unconstrained 144-mode GPU nodal L-BFGS ($0.01919$, $25.9\%$, $\lambda_{\min}^{\mathrm{node}} = 0.3844$, $1.51\times$ over the same $(C_1, C_2)$ baseline).
+
+\item \emph{Exact tilted 3D Low and Lou~(1990) $P_{1,1}$ NLFFF benchmark ($\Phi = 45^\circ$, $a^2 = 17.148462328611$)~\cite{LL90}.} On the unified $K = 144$ witness certified by~\eqref{eq:weyl-taylor}, the $1\times$ nodal evaluation gives $0.03934$ ($42.1\%$ of cutout $0.09348$, $30.9\%$ of half-space $0.12712$), $2\times$ quadrature gives $0.04154$ ($+5.60\%$ shift), and the continuum-positive witness ($\gamma^* = 0.7955$, $\inf_{\Omega_B}\lambda_{\min} \ge +0.0100$) evaluates to $0.03801$ ($40.7\%$ of cutout, $29.9\%$ of half-space, $96.6\%$ of $1\times$ nodal; $1.86\times$ tighter than $(C_1, C_2)$ at $0.02040$). Unconstrained 144-mode GPU nodal L-BFGS ($\lambda_{\min}^{\mathrm{node}} = 0.1432$, not passed through~\eqref{eq:weyl-taylor}) reaches $0.04163$ ($44.5\%$ cutout, $32.7\%$ half-space, $2.04\times$ over the same $(C_1, C_2)$ baseline).
+
+\item \emph{Weyl--Taylor certification and grid refinement.} On each continuum-certified witness below,~\eqref{eq:weyl-taylor} is checked with global first- and second-derivative ($O(k_{\max}^4)$) bounds over $220\times 220\times 160 = 7.74\times 10^6$ cells. The $K = 48$ witnesses are also checked on $240\times 240\times 160 = 9.22\times 10^6$ cells ($K = 48$ Low--Lou changes $+9.10\%$ from $1\times$ to $2\times$, with $\gamma^* = 0.8756 \implies 0.03761$; no empirical Hessian proxy is used). Since the $2\times$ run rebuilds $\bB_{\pot}^{\Sigma_0}$ on the finer boundary mesh, every $1\times \to 2\times$ difference combines grid and reference-field refinement:
+\begin{itemize}[leftmargin=*]
+\item \emph{Tilted Low--Lou $P_{1,1}$ ($K = 144$):} Both $64\times 64\times 36$ ($1\times$) and $128\times 128\times 72$ ($2\times$) grids share $[-2.5, 2.5]^2 \times [0, 3.5]$ while rebuilding $\bB_{\pot}^{\Sigma_0}$ from $128^2$ analytical boundary samples, shifting $E_{\mathrm{disc}}(1\times) = 0.03934 \to E(2\times) = 0.04154$ ($+5.60\%$); $\gamma^* = 0.7955$ gives $0.03801$ ($96.6\%$ of $E_{\mathrm{disc}}$).
+\item \emph{Low~(1991) Non-FF MHS ($K = 144$):} Both $48\times 48\times 32$ and $96\times 96\times 64$ passes share the physical box and exact analytical potential field, giving a $+0.68\%$ shift ($0.01898 \to 0.01911$) with $\gamma^* = 1.0000$ ($\inf_{\Omega_B}\lambda_{\min} \ge +0.0793$, no rescaling).
+\item \emph{Raw Hinode AR~10930 ($80^2\times 24 \to 160^2\times 48$, $K = 48$ ridge-swept witness):} Matching Table~\ref{tab:ar10930}'s $80^2$ values ($1.397$ and $1.207\times 10^{32}\ \mathrm{erg}$) within $0.5\%/0.2\%$, both the primary check and the $240\times 240\times 160$-cell cross-check evaluate identical $K = 48$ witness fits ($E_{1\times} = 1.3898\times 10^{32}$ Pre / $1.2042\times 10^{32}$ Post, agreeing to 11 digits) on the $160\times 160\times 48$ volume grid against $\bB_{\pot}^{\Sigma_0}$ rebuilt from $B_{z, 160}$ ($\Delta x_2 = \frac{1}{2}\Delta x_1$, so $160$ pixel centers span $79.5\Delta x_1$ versus $79\Delta x_1$ on $80^2$). Holding the witness derivative length scale fixed at $L_x = 79\Delta x_1$ (primary check) gives $E_{2\times} = 1.3885\times 10^{32}\ \mathrm{erg}$ ($-0.09\%$) Pre and $1.2042\times 10^{32}\ \mathrm{erg}$ ($-0.004\%$) Post; Weyl--Taylor certification ($\inf_{\Omega_B}\lambda_{\min} \ge +0.0100$) yields $1.271\times 10^{32}\ \mathrm{erg}$ ($\gamma^* = 0.7849$, $91.5\%$ of $E_{\mathrm{disc}}$) Pre-X3.4 and $1.202\times 10^{32}\ \mathrm{erg}$ ($\gamma^* = 0.9741$, $99.8\%$ of $E_{\mathrm{disc}}$) Post-X3.4. Rescaling the basis box to $L_{x, 2} = 79.5\Delta x_1$ ($+0.63\%$ wider, slightly weakening $\bS_w \propto L^{-2}$) shifts $E_{2\times}$ to $1.4140\times 10^{32}\ \mathrm{erg}$ ($+1.74\%$) Pre and $1.2270\times 10^{32}\ \mathrm{erg}$ ($+1.89\%$) Post, yielding $1.303$ and $1.226\times 10^{32}\ \mathrm{erg}$ at $\gamma^* = 0.8059$ and $0.9889$. Holding both the $80^2$ source pixels and original box fixed while refining volume quadrature alone gives an intermediate $\sim 0.9\text{--}1.0\%$ shift.
+\item \emph{Raw Hinode AR~10930 unified $K = 48, 144, 256$ basis study:} Running~\eqref{eq:weyl-taylor} across all $12$ ridge-swept witnesses ($K \in \{48, 144, 256\} \times \{\text{trig}, \text{Cheb}\} \times \{\text{Pre}, \text{Post}\}$) on a fixed $220\times 220\times 160$ grid shows a clear trade-off. At smooth $K = 48$, Weyl--Taylor keeps $91.8\%$ (trig $1.382 \to 1.269\times 10^{32}$) and $89.5\%$ (Cheb $0.673 \to 0.603\times 10^{32}$) Pre, and $99.9\%$ (trig $1.196 \to 1.195\times 10^{32}$) and $89.6\%$ (Cheb $0.916 \to 0.821\times 10^{32}$) Post. At $K = 144, 256$, the global second-derivative remainder $H_{ab}^{\mathrm{glob}} \propto k_{\max}^4$ grows rapidly ($1.61\text{--}8.87$ at fixed cell size), damping $\gamma^*$ to $0.21$ (trig $K = 256$: $1.400 \to 0.389\times 10^{32}$ Pre, $1.339 \to 0.375\times 10^{32}$ Post) and $0.65 / 0.10$ (Cheb $K = 256$: $1.240 \to 0.947\times 10^{32}$ Pre, $1.128 \to 0.179\times 10^{32}$ Post). At fixed verification resolution, smooth $K = 48$ witnesses therefore produce the sharpest continuum-certified bounds ($1.271$ and $1.202\times 10^{32}\ \mathrm{erg}$), while certifying higher-wavenumber GPU nodal witnesses without heavy $\gamma^*$ damping requires finer cells or cell-local Hessian bounds. (We note that~\eqref{eq:weyl-taylor} covers the benchmarks and $80^2$ AR~10930 witnesses above; the $320^2$ AR~10930, GPU nodal $K = 256$, and \emph{SDO}/HMI runs enforce nodal positivity $\lambda_{\min} > 0$ on their optimization grids, and all numerical energy values are quadrature approximations of the continuum bounds.)
+\end{itemize}
+
+\item \emph{Detached Prendergast--Shafranov cavity (Theorem~1).} We verified $u_1 = 5.763459196895$, $|\Phi(R)| = 0$, $|\Phi'(R)| = 3.360\times 10^{-16}$ ($R = 1$) and $2.688\times 10^{-15}$ ($R = 2$), Chandrasekhar virial balance $E_{\cav} = -3\iiint \delta p\dd V$ to relative error $0$ at both $R = 1$ ($E_{\cav} = 1.9015741880$) and $R = 2$ ($E_{\cav} = 243.4014960637$), and exact scaling $E_{\cav}(2)/E_{\cav}(1) = 128.000000000000$ across both compute hosts.
+\end{enumerate}
+
+\subsection{Telescoping 2.5D Finite-Volume Shor SDP Hierarchy and Infeasibility Certificates}\label{subsec:shor-bench}
+
+To test Theorem~3 and Corollary~3A with exact discrete Gauss conservation, we discretize~\eqref{eq:shor-sdp} on a periodic 2.5D telescoping finite-volume grid ($16\times 10 = 160$ pointwise $4\times 4$ LMIs at $H = 4.0$, $\Delta z = 0.4$, plus a doubled-height $16\times 20 = 320$-LMI tall box at $H = 8.0$ keeping $\Delta z = 0.4$ fixed so $E_{\free}^{\mathrm{true}}$ increases monotonically with height) with shifted nonnegative lifting $\tilde{\bQ} \succeq \tilde{\bb}\tilde{\bb}^\top$ (equivalently $\bR := \tilde{\bQ} - \tilde{\bb}\tilde{\bb}^\top \succeq 0$), exact rank-$1$ photospheric pinning $\bQ|_{z=0} = \bB_{\obs}\bB_{\obs}^\top$, and fixed reference top boundary traction.
+
+We separate two levels of infeasibility evidence for every fixed-top 2.5D discrete boundary-value problem (Table~\ref{tab:shor} and Figure~\ref{fig:hierarchy}):
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Solver-free algebraic infeasibility witnesses.} Built solely from closed-form weighted sums of fixed boundary fluxes (telescoping vertical flux balance in $z$ for Case~2 FF and Case~2 tall-box FF, telescoping $y$-momentum flux balance for Case~3B, and the explicit smooth weight $w(x, z) = \sin(2kx)(1 - z/H)^2$ paired with the shifted free-energy cap for Case~3A), these require no SDP solver and prove a strictly positive $\ell_\infty$ momentum-residual floor by algebra alone.
+\item \emph{Numerical Clarabel conic dual solutions.} Every Clarabel solve returns status ``optimal'', with dual PSD minimum eigenvalues $\ge 0$ to solver tolerance ($+4.41\times 10^{-14}$ to $+3.35\times 10^{-12}$), dual scalar multipliers $\ge 0$ ($+1.01\times 10^{-12}$ to $+1.46\times 10^{-10}$), momentum normalization residual $|\|\boldsymbol{\lambda}_{\mathrm{mom}}\|_1 - 1| \le 2.27\times 10^{-8}$, primal--dual gap $1.09\times 10^{-9}\text{--}1.28\times 10^{-8}$, and canonical stationarity residuals $\sim 10^{-11}\text{--}5.2\times 10^{-10}$ (against the MHS-feasible solver floor of $3.60\times 10^{-11}$).
+\end{enumerate}
+
+\begin{table}[!tbp]
+\centering
+\caption{Periodic 2.5D fixed-top finite-volume Shor SDP hierarchy, solver-free algebraic infeasibility witnesses, and Clarabel conic dual solutions. Starred ($*$) Shor MHS values are solved on a coarse $16\times 10$ finite-volume grid, whereas Theorem~2A/2B values are evaluated in the continuum.}
+\label{tab:shor}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} r r r >{\raggedleft\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.23\textwidth} @{}}
+\toprule
+\textbf{2.5D FV BVP Case} & \textbf{True $E_{\free}$} & \textbf{2A / 2B} & \textbf{Shor (MHS/FF)} & \textbf{Alg.\ LB} & \textbf{Clarabel Dual (gap)} \\
+\midrule
+\textbf{Case 1:} Sheared FF ($\alpha = 0.7k$) & $0.01950$ & $45.9/58.9\%$ & $54.0\%^*/\mathbf{95.2\%}$ & $0$ (feas.) & optimal, feasible ($<10^{-9}$) \\
+\addlinespace[2pt]
+\textbf{Case 2 ($H{=}4$):} Low~(1991) MHS & $0.05707$ & $15.7/20.1\%$ & $17.9\%^*/\mathbf{INF.}$ & \textbf{FF $\ge 2.41\times 10^{-3}$} & opt.: FF $2.4063\times 10^{-3}$ (gap $1.09\times 10^{-9}$); MHS $3.60\times 10^{-11}$ \\
+\addlinespace[2pt]
+\textbf{Case 2 Tall ($H{=}8$):} Low~(1991) & $0.05712$ & --- & Feas./\textbf{INF.} & \textbf{FF $\ge 1.20\times 10^{-3}$} & opt.: FF $1.2032\times 10^{-3}$ (gap $1.35\times 10^{-9}$) \\
+\addlinespace[2pt]
+\textbf{Case 3A:} $10\times$ over-sheared ($\le 1.5 E_{\pot}$) & --- & --- & \textbf{INF.}/\textbf{INF.} & \textbf{MHS $\ge 5.61\times 10^{-2}$} & opt.: MHS $3.6286\times 10^{-1}$ (gap $1.28\times 10^{-8}$, $\lambda_{\mathrm{cap}}=2.699$) \\
+\addlinespace[2pt]
+\textbf{Case 3B:} Unbal.\ shear ($\le 50 E_{\pot}$) & --- & --- & \textbf{INF.}/\textbf{INF.} & \textbf{MHS $\ge 4.97\times 10^{-3}$} & opt.: MHS $4.9736\times 10^{-3}$ (gap $9.51\times 10^{-9}$, $\lambda_{\mathrm{cap}}=1.32\times 10^{-9}$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Four features of Table~\ref{tab:shor} clarify the mechanism. First, pinning force-free equilibrium lifts Case~1 tightness from $58.9\%$ (continuum pointwise Schur) to $95.2\%$ of true $E_{\free}$. Second, in $y$-invariant 2.5D, $\bw = (0, \partial_x\psi, 0)$ probes only $B_y B_z$. Low~(1991) shares identical $B_y(x, 0)$ and $B_z(x, 0)$ (and identical $E_{\pot} = 0.047474$) with Case~1, while differing strongly in photospheric $B_x(x, 0)$ ($\max|\bB_{\mathrm{bot}}(\mathrm{C2}) - \bB_{\mathrm{bot}}(\mathrm{C1})| = 0.5418$, $32\times$ larger than the top-lid difference $0.0168$). Doubling the box height at fixed $\Delta z = 0.4$ ($H = 8, N_z = 20$) keeps the solver-free FF infeasibility floor positive ($1.2032\times 10^{-3}$), confirming photosphere-driven refutation of force-free balance. Third, each witness refutes the periodic 2.5D fixed-top discrete BVP rather than excluding unconstrained 3D continuations. Fourth, an independent zero-shared-code test of Corollary~3A on a high-$\beta$ MHS field ($E_{\free}^{\mathrm{true}} = 0.1060$) directly confirmed the isotropic Shor-slack penalty $+3\iiint p_{\eff}\dd V$: MHS Shor gave $0.0391 \le E_{\free}^{\mathrm{true}}$, whereas pinned-boundary FF Shor with unconstrained interior slack rose to $0.1495 > E_{\free}^{\mathrm{true}}$ ($+41\%$, agreeing across both compute hosts to $6.7\times 10^{-15}$).
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_theory_hierarchy.pdf}
+\caption{\textbf{Zero-preprocessing convex hierarchy and boundary-pinned 2.5D finite-volume Shor SDP separation.}
+\textbf{(a)}~Recovered fraction of true $E_{\free}$ across four exact benchmarks separated by dimension: the 2.5D force-free arcade ($\alpha = 0.7k$), the 2.5D Low~(1991) MHS finite-volume benchmark (Table~\ref{tab:shor}, Case~2, where starred Shor MHS bars come from the $16\times 10$ finite-volume grid), the 3D tilted Low--Lou $P_{1,1}$ NLFFF (half-space), and the 3D non-force-free Low~(1991) MHS equilibrium ($\nabla_H p \neq \mathbf{0}$, where classical Aly virial drops to $-243\%$). Full 3D Shor SDPs on 3D equilibria remain open (Open Question~7.1).
+\textbf{(b)}~Clarabel conic dual minimum momentum residuals (bars) alongside exact solver-free algebraic witness floors (white diamonds) separating MHS-feasible ($3.60\times 10^{-11}$ solver floor) from force-free-refuted and non-equilibrium regimes by $7\text{--}10$ orders of magnitude.}
+\label{fig:hierarchy}
+\end{figure}
+
+\subsection{Independent-Noise (100-Trial) Null Control and Correlated-Noise (200-Trial) Stress Test}\label{subsec:controls}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Independent-noise null control ($100$ trials).} Across $100$ Monte Carlo realizations of a pure potential active region ($B_{\mathrm{peak}} = 2000\ \mathrm{G}$, $E_{\free}^{\mathrm{true}} = 0$) with independent pixelwise Gaussian noise ($\sigma_H = 100\ \mathrm{G}$, $\sigma_z = 10\ \mathrm{G}$, $K = 18$ modes, boundary covariance rank $r = 9$), propagating $\sigma_z$ through the exact adjoint $\bG_H^\top$ increases boundary standard errors by $+0.258\%$ (factor $1.00258$). Both statistics gave $0/100$ exceedances ($95\%$ Clopper--Pearson one-sided upper bound $3.0\%$): $Z_{\mathrm{excess}}$ (evaluated conservatively with $\sqrt{K} = \sqrt{18} > \sqrt{9}$) had median $-2.13$ and maximum $-0.90$ ($0/100$ above $3\sigma$ or $4\sigma$); split-checkerboard $Z_{\oos}$ (with full finite-$\sigma_z$ Green's-function recomputation) had mean $+0.053$, standard deviation $0.943$, and maximum $+2.82$ ($0/100$ above $3\sigma$ or $4\sigma$).
+
+\item \emph{Correlated-noise robustness stress test ($200$ trials across $4$ scenarios).} To probe how the unmodified independent-noise pipeline (scoring every draw with independent-noise $\bSigma_g$ at $\sigma_z = 10\ \mathrm{G}$ on the synthetic $K = 18$, $r = 9$ benchmark, omitting off-diagonal $\bC_{Hz}$ terms) reacts to cross-component correlations matching those seen in \emph{SDO}/HMI quiet Sun ($+0.39$ and $-0.833$), we ran $50$ full-recompute potential trials ($B_{\mathrm{peak}} = 2000\ \mathrm{G}$, $\sigma_H = 100\ \mathrm{G}$) per scenario:
+\begin{itemize}[leftmargin=*]
+\item Spatially uniform $\operatorname{corr}(\varepsilon_z, \varepsilon_x) = +0.39$ ($\sigma_z = 10\ \mathrm{G}$): $Z_{\mathrm{excess}}$ max $-1.16$; $Z_{\oos}$ mean $-0.144$, std $1.046$, max $+2.71$ ($0/50$ at $>4\sigma, >5\sigma$).
+\item Spatially uniform $\operatorname{corr}(\varepsilon_z, \varepsilon_x) = -0.833$ ($\sigma_z = 10\ \mathrm{G}$): $Z_{\mathrm{excess}}$ max $-0.82$; $Z_{\oos}$ mean $+0.016$, std $0.843$, max $+2.04$ ($0/50$ at $>4\sigma, >5\sigma$).
+\item Spatially modulated limb-gradient correlation (injected $\sigma_z = 35\ \mathrm{G}$, scored with misspecified $\sigma_z = 10\ \mathrm{G}$): $Z_{\mathrm{excess}}$ max $+0.27$; $Z_{\oos}$ mean $+0.048$, std $1.071$, max $+2.49$ ($0/50$ at $>4\sigma, >5\sigma$).
+\item Spatially stepped $-0.833$ weak-field correlation (injected $\sigma_z = 45\ \mathrm{G}$, scored with misspecified $\sigma_z = 10\ \mathrm{G}$): $Z_{\mathrm{excess}}$ max $+0.25$; $Z_{\oos}$ mean $-0.038$, std $1.284$, max $+2.40$ ($0/50$ at $>4\sigma, >5\sigma$).
+\end{itemize}
+All $200$ stress-test trials produced $0/200$ exceedances at $>4\sigma$ and $>5\sigma$ ($95\%$ Clopper--Pearson upper bound $1.5\%$). This is a robustness stress test (testing both variance and correlation misspecification in scenarios~3 and~4), not a formal correlated-noise calibration proof: uniform cross-component correlation cancels only the continuum mean bias ($\iint_{\Sigma_0}\bw_H\dd S = \mathbf{0}$), while omitting cross-covariance terms perturbs directional standard deviations up to the Cauchy--Schwarz bound of Theorem~4(1) and widens $\operatorname{Std}(Z_{\oos})$ to $1.28$ under severe stepped noise.
+\end{enumerate}
+
+\section{Zero-Preprocessing Two-Observatory Solar Active-Region Audit}\label{sec:solar}
+
+We audited four historic X-class eruptive active regions across two space observatories without force-free preprocessing: official public \emph{Hinode}/SOT-SP vector magnetograms of NOAA AR~10930~\cite{Sch26} and NASA \emph{SDO}/HMI SHARP CEA 720s vector magnetograms with official pixelwise error maps ($B_x = B_\phi$, $B_y = -B_\theta$, $B_z = B_r$) for NOAA AR~11158, AR~12192, and AR~12673~\cite{Bob14,Hoe14}. Every Schur lower bound in this section directly bounds the cutout non-potential energy $\tilde{E}_{\free}(\Omega_B)$ (with unobserved exterior-flux energy $E_{\ext}(\Omega_B)$ unsubtracted, linked to full half-space $E_{\free}$ via Lemma~0, Eq.~\eqref{eq:ext-tri}). Every guarded figure is an approximate first-order linearized $5\sigma$ guard paired with the split-checkerboard diagnostic $Z_{\oos}$ (Theorem~4), conditional on the independent-noise model.
+
+\subsection{\emph{Hinode}/SOT-SP NOAA AR 10930 (2006 December 13 X3.4 Flare)}\label{subsec:ar10930}
+
+Table~\ref{tab:ar10930} compares raw un-preprocessed magnetograms with Wiegelmann-preprocessed ones across three spatial grids ($80^2$, $160^2$, and $320^2$; native pixel scale $396\times 459\ \mathrm{km}$, FOV $126.7\ \mathrm{Mm}$, flux imbalance $-29.3\%$ Pre and $-30.6\%$ Post). We assign conservative per-pixel noise ($\sigma_H = 100\ \mathrm{G}$, $\sigma_z = 10\ \mathrm{G}$, $K = 48$ modes). As the grid refines from $80^2$ to $320^2$, the nominal bound shifts down by $4.9\text{--}5.3\%$ relative to $80^2$. The linearized $5\sigma$-guarded bound rises at the same time, because fixed per-pixel $\sigma_H = 100\ \mathrm{G}$ averages over $4\times$--$16\times$ more pixels and reduces $\bSigma_g$.
+
+\begin{table}[!tbp]
+\centering
+\caption{Resolution stability and raw-versus-preprocessed comparison on \emph{Hinode}/SOT-SP NOAA AR~10930 (2006 December~13 X3.4 flare).}
+\label{tab:ar10930}
+{\scriptsize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{} l l r r r r r r @{}}
+\toprule
+\textbf{Epoch (Grid)} & \textbf{Input} & \textbf{\shortstack{$E_{\pot}$\\($10^{33}$)}} & \textbf{\shortstack{Aly $E_{\free}$\\($10^{32}$, $\%E_{\pot}$)}} & \textbf{\shortstack{Nom.\ Schur\\($10^{32}$, $\%E_{\pot}$)}} & \textbf{\shortstack{$5\sigma$ LB\\($10^{32}$)}} & \textbf{\shortstack{$Z_{\mathrm{exc}}$\\($\sigma$)}} & \textbf{\shortstack{$Z_{\oos}$\\($\sigma$)}} \\
+\midrule
+Pre-X3.4 ($80^2$) & RAW & $1.549$ & $+2.78$ ($+18.0\%$) & $1.397$ ($9.02\%$) & $0.841$ & $33.8$ & $43.9$ \\
+Pre-X3.4 ($160^2$) & RAW & $1.558$ & $+2.75$ ($+17.6\%$) & $1.362$ ($8.74\%$) & $1.055$ & $71.4$ & $84.8$ \\
+Pre-X3.4 ($320^2$) & RAW & $1.561$ & $+2.72$ ($+17.4\%$) & $\mathbf{1.328}$ ($8.51\%$) & $\mathbf{1.166}$ & $\mathbf{142.2}$ & $\mathbf{164.0}$ \\
+Pre-X3.4 ($320^2$) & Preproc & $1.561$ & $+5.75$ ($+36.8\%$) & $1.509$ ($9.66\%$) & $1.356$ & $178.0$ & $179.6$ \\
+\midrule
+Post-X3.4 ($80^2$) & RAW & $1.535$ & $\mathbf{-0.084}$ ($-0.5\%$, neg.) & $1.207$ ($7.86\%$) & $0.744$ & $36.2$ & $47.7$ \\
+Post-X3.4 ($160^2$) & RAW & $1.544$ & $\mathbf{-0.111}$ ($-0.7\%$, neg.) & $1.171$ ($7.58\%$) & $0.912$ & $75.6$ & $89.3$ \\
+Post-X3.4 ($320^2$) & RAW & $1.548$ & $\mathbf{-0.123}$ ($-0.8\%$, neg.) & $\mathbf{1.143}$ ($7.38\%$) & $\mathbf{1.006}$ & $\mathbf{150.3}$ & $\mathbf{177.0}$ \\
+Post-X3.4 ($320^2$) & Preproc & $1.548$ & $+2.10$ ($+13.6\%$) & $1.236$ ($7.99\%$) & $1.096$ & $162.8$ & $195.6$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Three findings stand out (Figure~\ref{fig:ar10930}):
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Classical Aly sign-flip versus preprocessing stability.} Under the softening-free potential energy, classical Aly virial on raw post-X3.4 AR~10930 turns negative ($-8.40\times 10^{30}\ \mathrm{erg}$ at $80^2$ and $-1.23\times 10^{31}\ \mathrm{erg}$ at $320^2$), jumping to $+2.10\times 10^{32}\ \mathrm{erg}$ only after Wiegelmann preprocessing---a sign reversal and $>2.2\times 10^{32}\ \mathrm{erg}$ preprocessing swing. Our zero-preprocessing Schur cutout lower bound moves by only $8\text{--}14\%$ between raw and preprocessed inputs and shifts smoothly by $4.9\%$ (Pre) and $5.3\%$ (Post) from $80^2 \to 320^2$ relative to $80^2$ ($2.5\%$ from $160^2 \to 320^2$). It yields approximate linearized $5\sigma$-guarded cutout bounds of $\tilde{E}_{\free}(\Omega_B) \ge 1.166\times 10^{32}\ \mathrm{erg}$ ($Z_{\oos} = 164.0\sigma$) Pre-X3.4 and $\ge 1.006\times 10^{32}\ \mathrm{erg}$ ($Z_{\oos} = 177.0\sigma$) Post-X3.4. As shown in Section~\ref{subsec:bench-green}, the unified $K = 48$ Weyl--Taylor continuum-positive witness on raw $80^2$ AR~10930 gives fine-grid nominal bounds of $1.271\times 10^{32}\ \mathrm{erg}$ Pre ($-0.09\%$ at fixed witness scale $L_x = 79\Delta x_1$, $+1.74\%$ rescaled to $79.5\Delta x_1$) and $1.202\times 10^{32}\ \mathrm{erg}$ Post ($-0.004\%$ fixed scale, $+1.89\%$ rescaled).
+
+\item \emph{Nodal basis comparison versus fixed-grid continuum certification.} Running unconstrained float64 GPU Schur optimization (enforcing nodal $\lambda_{\min} > 0$ on the optimization grid, without~\eqref{eq:weyl-taylor} rescaling) on raw $80^2$ AR~10930 across Trigonometric ($\sin^2$) and Chebyshev-weighted polynomial ($(1 - t^2)^2 T_p(t)$) bases narrows the nodal inter-basis gap from $27\%$ ($K = 48$) to $5.2\%$ ($K = 256$) Pre-X3.4 ($1.730\times 10^{32}$ vs.\ $1.641\times 10^{32}\ \mathrm{erg}$) and from $19\%$ to $7.2\%$ ($K = 256$) Post-X3.4 ($1.504\times 10^{32}$ vs.\ $1.397\times 10^{32}\ \mathrm{erg}$). Because unconstrained nodal fits can benefit from inter-node overshoot, this confirms nodal basis agreement rather than basis-independence of continuum-certified bounds (Section~\ref{subsec:bench-green}). Both the continuum-certified $K = 48$ bounds and the nodal $K = 256$ bounds sit cleanly inside the $O(10^{32}\ \mathrm{erg})$ reservoir scale found in NLFFF and MHD studies~\cite{RH10,Sch08,Wan22} without preprocessing.
+
+\item \emph{Stability under $180^\circ$ azimuth flips, nested-FOV cropping, and steady flows (Figure~\ref{fig:controls}(b)).} On raw Pre-X3.4 AR~10930 ($80^2$, baseline linearized $5\sigma$-guarded LB $8.41\times 10^{31}\ \mathrm{erg}$ at $N_z = 24$), randomly flipping $50\%$ of weak-field transverse pixels moves the guarded bound by only $+1.4\%$ ($B_t < 150\ \mathrm{G}$, $79.8\%$ of pixels), $+4.0\%$ ($B_t < 300\ \mathrm{G}$, $84.4\%$), and $+9.4\%$ ($B_t < 500\ \mathrm{G}$, $87.3\%$). Even a worst-case coherent $100\%$ flip of all $B_t < 300\ \mathrm{G}$ pixels stays within $+11.5\%$ ($Z_{\oos} = 46.1\sigma$). Cropping the FOV from $100\% \to 85\% \to 70\%$ ($N_z = 20$, where the $100\%$ baseline is $8.35\times 10^{31}\ \mathrm{erg}$) keeps the guarded Schur cutout LB within $8.35 \to 8.21 \to 7.32\times 10^{31}\ \mathrm{erg}$ ($Z_{\oos} = 43.9 \to 56.1\sigma$), whereas classical Aly drifts by $+38\%$. (Cropping sensitivity probes edge stability rather than bounding exterior flux $E_{\ext}(\Omega_B)$.) Extreme steady coronal flows ($n = 10^{10}\ \mathrm{cm^{-3}}$, $v = 50\ \mathrm{km\,s^{-1}}$ over $V = 1.22\times 10^{30}\ \mathrm{cm^3}$) give $2 E_{\kin} = 5.10\times 10^{29}\ \mathrm{erg}$ ($0.61\%$ of the $80^2$ guarded bound; nominal flows give $2.04\times 10^{27}\ \mathrm{erg} = 0.002\%$).
+\end{enumerate}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig3_ar10930_raw_vs_schur.pdf}
+\caption{\textbf{\emph{Hinode}/SOT-SP NOAA AR~10930 raw magnetogram, PIL shear, and Aly sign-flip versus stable Schur bounds.}
+\textbf{(a)}~Raw un-preprocessed vertical field $B_z$ before the 2006 December~13 X3.4 flare.
+\textbf{(b)}~Observable non-potential shear $|\tilde{\bb}_H| = |\bB_H - \bB_{\pot, H}^{\Sigma_0}|$ concentrated along the polarity inversion line (cyan contour $B_z = 0$).
+\textbf{(c)}~Classical Aly virial energy versus zero-preprocessing Schur cutout lower bounds across $80^2$ and $320^2$ grids, showing the classical Aly sign reversal ($-1.23\times 10^{31}\ \mathrm{erg}$) on raw post-flare data.}
+\label{fig:ar10930}
+\end{figure}
+
+\subsection{NASA \emph{SDO}/HMI SHARP Three-Superflare Atlas}\label{subsec:hmi}
+
+Table~\ref{tab:hmi} extends the zero-preprocessing audit to three Solar Cycle~24 X-class active regions observed by NASA \emph{SDO}/HMI (SHARP CEA series, official pixelwise error maps, $K = 48, N_z = 22$; Figure~\ref{fig:hmi}). All guarded bounds and $Z_{\oos}$ values in Table~\ref{tab:hmi} are conditional on the independent-noise model of Theorem~4.
+
+\begin{table}[!tbp]
+\centering
+\caption{Zero-preprocessing \emph{SDO}/HMI SHARP superflare atlas across NOAA AR~11158 (X2.2), AR~12192 (X3.1), and AR~12673 (X9.3).}
+\label{tab:hmi}
+{\scriptsize\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} l l r r r r r r @{}}
+\toprule
+\textbf{Active Region} & \textbf{Epoch (UTC)} & \textbf{\shortstack{$E_{\pot}$\\($10^{32}$)}} & \textbf{\shortstack{Aly $E_{\free}$\\($10^{32}$, $\%E_{\pot}$)}} & \textbf{\shortstack{Nom.\ Schur\\($10^{32}$, $\%E_{\pot}$)}} & \textbf{\shortstack{$5\sigma$ LB\\($10^{32}$)}} & \textbf{\shortstack{$Z_{\mathrm{exc}}$\\($\sigma$)}} & \textbf{\shortstack{$Z_{\oos}$\\($\sigma$)}} \\
+\midrule
+NOAA AR 11158 (X2.2) & Pre (2011-02-15) & $8.958$ & $+3.08$ ($+34.4\%$) & $0.637$ ($7.11\%$) & $\mathbf{0.488}$ & $74.7$ & $\mathbf{71.1}$ \\
+NOAA AR 11158 (X2.2) & Post (2011-02-15) & $9.117$ & $+2.43$ ($+26.7\%$) & $0.552$ ($6.05\%$) & $\mathbf{0.404}$ & $65.8$ & $\mathbf{60.1}$ \\
+NOAA AR 12192 (X3.1) & Pre (2014-10-24) & $165.5$ & $+44.0$ ($+26.6\%$) & $19.56$ ($11.81\%$) & $\mathbf{12.98}$ & $49.2$ & $\mathbf{76.3}$ \\
+NOAA AR 12192 (X3.1) & Post (2014-10-24) & $166.6$ & $+48.1$ ($+28.9\%$) & $22.14$ ($13.29\%$) & $\mathbf{12.04}$ & $32.4$ & $\mathbf{59.6}$ \\
+NOAA AR 12673 (X9.3) & Pre (2017-09-06) & $16.81$ & $+8.10$ ($+48.2\%$) & $\mathbf{5.140}$ ($30.58\%$) & $\mathbf{2.073}$ & $18.6$ & $\mathbf{31.0}$ \\
+NOAA AR 12673 (X9.3) & Post (2017-09-06) & $17.33$ & $+3.33$ ($+19.2\%$) & $4.833$ ($27.88\%$) & $\mathbf{1.026}$ & $5.2$ & $\mathbf{12.6}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Across all six moderate-longitude frames spanning two orders of magnitude in energy ($10^{32}\text{--}10^{34}\ \mathrm{erg}$), the zero-preprocessing Schur bound recovers positive cutout energy $\tilde{E}_{\free}(\Omega_B)$ ($Z_{\oos} = 12.6\text{--}76.3\sigma$, $E_{\ext}(\Omega_B)$ unsubtracted). On NOAA AR~11158 (X2.2), the pre-flare linearized $5\sigma$-guarded cutout bound is $\ge 4.88\times 10^{31}\ \mathrm{erg}$ ($6.37\times 10^{31}\ \mathrm{erg}$ nominal), below the $1.0\text{--}2.9\times 10^{32}\ \mathrm{erg}$ NLFFF range of~\cite{ASL14,Kaz15,Sun12}. On NOAA AR~12192 (X3.1), the largest sunspot group of Cycle~24, it reaches $\tilde{E}_{\free}(\Omega_B) \ge 1.30\times 10^{33}\ \mathrm{erg}$ ($1.96\times 10^{33}\ \mathrm{erg}$ nominal, $11.8\%\,E_{\pot}$). On NOAA AR~12673 (X9.3), strong PIL shear ($|\tilde{\bb}_H| > 2000\ \mathrm{G}$, Figure~\ref{fig:hmi}(b)) yields $5.14\times 10^{32}\ \mathrm{erg}$ nominal ($30.6\%\,E_{\pot}$) and $2.07\times 10^{32}\ \mathrm{erg}$ guarded ($Z_{\oos} = 31.0\sigma$) before the flare.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig4_sdo_hmi_atlas.pdf}
+\caption{\textbf{NASA \emph{SDO}/HMI AR~12673 pre-X9.3 shear map and two-observatory zero-preprocessing superflare atlas.}
+\textbf{(a)--(b)}~Raw \emph{SDO}/HMI SHARP vertical field $B_r$ and non-potential shear $|\tilde{\bb}_H|$ immediately before the 2017 September~6 X9.3 flare.
+\textbf{(c)}~Classical Aly virial versus nominal and approximate $5\sigma$-guarded Schur cutout lower bounds (normalized to $E_{\pot}$) across all eight raw active-region snapshots from \emph{Hinode}/SOT-SP and \emph{SDO}/HMI.}
+\label{fig:hmi}
+\end{figure}
+
+\subsection{Quiet-Sun Cross-Correlation Audit, Real Quiet-Sun Sub-Cutouts, and Far-Limb Warning}\label{subsec:quietsun}
+
+To test quiet-Sun systematics directly on real observations across every snapshot in Tables~\ref{tab:ar10930} and~\ref{tab:hmi}---plus an early emergence snapshot of AR~11158 on 2011-02-11 at the far eastern limb ($51^\circ\mathrm{E}$, $E_{\pot} = 4.61\times 10^{31}\ \mathrm{erg}$)---we measure in unified right-handed coordinates ($B_z = B_r$, $B_x = B_\phi$): (i) the quiet-Sun ($|B_z| < 100\ \mathrm{G}$) area fraction, observed cross-component correlation $\operatorname{corr}(B_z, B_x)$, and mean product $\langle B_z B_x \rangle$ across all nine snapshots; (ii) rectangular active-region core-box re-runs ($|B_z| \ge 200\ \mathrm{G}$ bounding box plus a $4$-pixel collar at $N_z = 22$) across all seven \emph{SDO}/HMI snapshots; and (iii) real quiet-Sun-only border sub-cutouts extracted from the HMI FITS files themselves (Table~\ref{tab:quietsun}).
+
+\begin{table}[!tbp]
+\centering
+\caption{Quiet-Sun cross-correlation audit and rectangular active-region core-box (4-pixel collar) re-runs across all nine \emph{Hinode} and \emph{SDO}/HMI snapshots.}
+\label{tab:quietsun}
+{\scriptsize\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{} l r r r r r r r @{}}
+\toprule
+\textbf{Magnetogram Snapshot} & \textbf{\shortstack{QS\\Frac}} & \textbf{\shortstack{$\mathrm{corr}$\\$(B_z,B_x)$}} & \textbf{\shortstack{$\langle B_z B_x\rangle$\\($\mathrm{G}^2$)}} & \textbf{\shortstack{Core\\Area}} & \textbf{\shortstack{Core Nom.\ LB\\($10^{32}$, $\%E_{\pot}$)}} & \textbf{\shortstack{Core $5\sigma$\\($10^{32}$)}} & \textbf{\shortstack{Core\\$Z_{\oos}$}} \\
+\midrule
+Hinode AR 10930 Pre-X3.4 (RAW) & $72.7\%$ & $\mathbf{-0.017}$ & $-51.8$ & --- & \multicolumn{3}{c}{\emph{(see Table~\ref{tab:ar10930})}} \\
+Hinode AR 10930 Post-X3.4 (RAW) & $73.1\%$ & $\mathbf{-0.009}$ & $-28.9$ & --- & \multicolumn{3}{c}{\emph{(see Table~\ref{tab:ar10930})}} \\
+HMI AR 11158 Pre-X2.2 (2011-02-15) & $86.6\%$ & $+0.246$ & $+607.7$ & $82.3\%$ & $0.803$ ($8.98\%$) & $\mathbf{0.650}$ & $\mathbf{84.3}$ \\
+HMI AR 11158 Post-X2.2 (2011-02-15) & $86.5\%$ & $+0.272$ & $+686.8$ & $73.4\%$ & $0.509$ ($5.60\%$) & $\mathbf{0.373}$ & $\mathbf{74.4}$ \\
+HMI AR 12192 Pre-X3.1 (2014-10-24) & $75.4\%$ & $+0.222$ & $+916.2$ & $97.5\%$ & $19.49$ ($11.78\%$) & $\mathbf{12.93}$ & $\mathbf{54.6}$ \\
+HMI AR 12192 Post-X3.1 (2014-10-24) & $75.6\%$ & $+0.245$ & $+1015.8$ & $96.9\%$ & $21.76$ ($13.07\%$) & $\mathbf{11.77}$ & $\mathbf{60.2}$ \\
+HMI AR 12673 Pre-X9.3 (2017-09-06) & $74.7\%$ & $+0.390$ & $+1837.6$ & $100.0\%$ & $5.140$ ($30.58\%$) & $\mathbf{2.073}$ & $\mathbf{31.0}$ \\
+HMI AR 12673 Post-X9.3 (2017-09-06) & $74.0\%$ & $+0.377$ & $+1858.5$ & $100.0\%$ & $4.833$ ($27.88\%$) & $\mathbf{1.026}$ & $\mathbf{12.6}$ \\
+HMI AR 11158 Far-Limb $51^\circ\mathrm{E}$ & $93.1\%$ & $\mathbf{-0.833}$ & $\mathbf{-1936.9}$ & $68.7\%$ & $0.331$ ($73.28\%$) & $0.260$ & $61.1$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Three empirical findings emerge from Table~\ref{tab:quietsun} and our quiet-Sun border controls:
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item \emph{Real quiet-Sun-only HMI sub-cutouts return null guarded bounds.} Running the exact $K = 48, N_z = 22$ pipeline on weak-field border strips cut directly from real HMI FITS magnetograms gives:
+\begin{itemize}[leftmargin=*]
+\item AR~11158 (2011-02-15) quiet-Sun bottom strip ($97.3\%$ quiet Sun, $p_{99}|B_z| = 186\ \mathrm{G}$, observed $\operatorname{corr}(B_z, B_x) = +0.433$): linearized $5\sigma$-guarded Schur LB $= 0.00\ \mathrm{erg}$, $Z_{\mathrm{excess}} = -1.9$, $Z_{\oos} = +1.4$ (clean null despite $+0.433$ correlation, matching the $0/200$ stress test).
+\item AR~11158 far-limb $51^\circ\mathrm{E}$ (2011-02-11) quiet-Sun bottom strip ($99.5\%$ quiet Sun, $p_{99}|B_z| = 82\ \mathrm{G}$, observed $\operatorname{corr}(B_z, B_x) = -0.949$): linearized $5\sigma$-guarded Schur LB $= 0.00\ \mathrm{erg}$, $Z_{\mathrm{excess}} = +0.9$, $Z_{\oos} = +3.2$ ($0.00\ \mathrm{erg}$ guarded despite strong $-0.949$ correlation, with a modest positive $Z_{\oos}$).
+\item AR~12192 (2014-10-24) top border strip ($91.9\%$ quiet Sun, $p_{99}|B_z| = 269\ \mathrm{G}$, directly adjacent to the $1.66\times 10^{34}\ \mathrm{erg}$ giant sunspot group): $E_{\pot} = 9.13\times 10^{31}\ \mathrm{erg}$, guarded LB $= 2.73\times 10^{30}\ \mathrm{erg}$ ($0.2\%$ of the AR~12192 core bound $1.29\times 10^{33}\ \mathrm{erg}$, $Z_{\oos} = 20.9$). Because exterior flux from the adjacent active region produces $\tilde{E}_{\free}(\Omega_B) > 0$ even for a potential corona (Lemma~0), this moat strip is not a noise-only null.
+\end{itemize}
+
+\item \emph{Core-box cropping on active regions.} Where quiet-Sun borders exist (AR~11158 cropped to $82.3\%/73.4\%$ and AR~12192 trimmed by $2.5\%/3.1\%$), strong positive cutout bounds stay intact. On AR~12673, active flux fills the full SHARP patch so the $4$-pixel-collar box is $100.0\%$ uncropped and reproduces Table~\ref{tab:hmi}.
+
+\item \emph{Diagnostic far-limb warning (AR~11158 at $51^\circ\mathrm{E}$).} On the full $51^\circ\mathrm{E}$ snapshot ($93.1\%$ quiet Sun around a weak emerging bipole, $E_{\pot} = 4.61\times 10^{31}\ \mathrm{erg}$), classical Aly virial drops to $-216.9\%$ ($-1.00\times 10^{32}\ \mathrm{erg}$), while the unmasked Schur bound climbs to $5.89\times 10^{31}\ \mathrm{erg}$ ($127.7\%\,E_{\pot}$, $Z_{\oos} = 62.8\sigma$). Trimming to a rectangular $4$-pixel-collar core box ($68.7\%$ of FOV) lowers this only to $3.31\times 10^{31}\ \mathrm{erg}$ ($73.3\%\,E_{\pot}$, $Z_{\oos} = 61.1\sigma$). Our synthetic correlated-noise runs in Section~\ref{subsec:controls} did not reproduce this inflation ($0/50$ exceedances), so attributing the $51^\circ\mathrm{E}$ jump specifically to inhomogeneous Stokes-$(Q, U)$ projection remains a hypothesis rather than a settled mechanism. Even aside from that, one far-limb frame and six moderate-longitude frames cannot establish a sharp longitude cutoff, and observed $\operatorname{corr}(B_z, B_x)$ mixes solar network fields with error covariance. We therefore treat the $51^\circ\mathrm{E}$ frame as a diagnostic warning: rectangular cropping alone does not suppress far-limb inflation, pointing to non-rectangular pixel masks and full $3\times 3$ correlated Stokes error covariance near the limb (Open Question~7.3).
+\end{enumerate}
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig5_controls_robustness.pdf}
+\caption{\textbf{Split-checkerboard controls and AR~10930 stability.}
+\textbf{(a)}~$Z_{\oos}$ on $100$ independent-noise controls ($\max 2.8\sigma$), $200$ correlated-noise trials ($\max 2.7\sigma$), one \emph{SDO}/HMI quiet-Sun strip ($+1.4\sigma$), and five raw X-class active-region snapshots ($31.0\text{--}177.0\sigma$).
+\textbf{(b)}~Raw AR~10930 linearized $5\sigma$-guarded Schur cutout bound under $100\%$ weak-field $180^\circ$ flips and $85\%$ or $70\%$ nested-FOV crops.}
+\label{fig:controls}
+\end{figure}
+
+\section{Independent Verification and Reproducibility}\label{sec:repro}
+
+We checked every derivation (Lemma~0, Theorems~1--4, Corollary~3A) line by line for symbolic and dimensional consistency before running the final computations. Core analytical tests and raw \emph{Hinode} AR~10930 observables---Theorems~1, 2A, and~3 (Corollary~3A) plus $80^2$ AR~10930---were replicated in a separate zero-shared-code script using a Chebyshev-weighted polynomial basis, fresh magnetogram downloads verified against published checksums, and two distinct Linux machines with different NumPy/BLAS libraries:
+\begin{itemize}[leftmargin=*]
+\item On Theorem~1, the Prendergast--Shafranov cavity virial balance matched to zero relative error at $R = 1$ ($E_{\cav} = 1.9015741880$) and $R = 2$ ($E_{\cav} = 243.4014960637$, exact ratio $128.000000000000$) on both machines.
+\item On Theorem~3, the shifted-trace Shor SDP (with pinned boundary stress and Corollary~3A isotropic slack penalty) matched across both hosts to relative difference $6.7\times 10^{-15}$.
+\item On exact non-force-free $\nabla_H p \neq \mathbf{0}$ 3D MHS equilibria, weak-form identity~\eqref{eq:weak-id} held to $8.03\times 10^{-15}$ (Low~1991 equilibrium) and $6.97\times 10^{-15}$ (independent equilibrium).
+\item On raw \emph{Hinode}/SOT-SP AR~10930, both machines agreed to $13$ digits ($E_{\pot}^{\mathrm{pre}} = 1.548530844277\times 10^{33}\ \mathrm{erg}$, $E_{\Aly}^{\mathrm{post}} - E_{\pot}^{\mathrm{post}} = -8.402457653922\times 10^{30}\ \mathrm{erg}$, and strictly $\Sigma_e$-only signed $Z_{\oos}^{\mathrm{pre}} = +34.078440$, $Z_{\oos}^{\mathrm{post}} = +35.925099$ in the $80^2$ Chebyshev basis).
+\end{itemize}
+All analysis scripts, independent verification code, numerical outputs, data download instructions, figure-generation code, and cryptographic checksums are deposited in a companion replay archive with the Zenodo record of this preprint.
+
+\section{Discussion}\label{sec:discussion}
+
+Horizontal-shear test fields remove unknown gas pressure and gravity identically from the 3D MHS equations, and the boundary-pinned Shor SDP brings in $\nabla\cdot\bB = 0$ and nonnegative stratification. The resulting lower bounds run directly on raw vector magnetograms without preprocessing and hold for any 3D MHS equilibrium up to the exterior-flux and steady-flow terms of Lemma~0 and Theorem~2C. Continuum witness positivity from Weyl--Taylor bounds stays separate from grid refinement ($0.004\text{--}1.89\%$ on AR~10930 and $0.68\text{--}5.60\%$ on analytical tests), while active-region values are backed by linearized $5\sigma$ guards, split-checkerboard checks, $0/300$ potential-field exceedances, and real quiet-Sun controls. Four open problems follow.
+
+\needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 7.1 (Exact gap between continuum pointwise Schur cones and full 3D Shor SDP relaxations on nonlinear force-free flux ropes).}\par\nopagebreak\noindent
+In our 2.5D arcade benchmark, pinning force-free equilibrium inside the Shor SDP lifted bound tightness from $58.9\%$ (continuum pointwise Schur) to $95.2\%$ of true $E_{\free}$, whereas on 3D tilted Low--Lou NLFFF our unified $K = 144$ continuum-positive Schur witness achieved $40.7\%$ of cutout ($29.9\%$ of half-space) free energy ($44.5\%$ cutout / $32.7\%$ half-space under unconstrained GPU nodal L-BFGS). Scaling full 3D staggered finite-volume Shor SDPs ($O(10^5)$ pointwise $4\times 4$ LMIs via first-order operator splitting or GPU-accelerated primal-dual hybrid gradient methods) to active-region resolution---and measuring the exact asymptotic gap among $\sup_{\tilde{\bw}}\cJ(\tilde{\bw})$, $E_{\LB}^{\Shor}(\cK_{\MHS}^+)$, and true $E_{\free}$ on realistic 3D twisted flux ropes (such as Titov--D\'emoulin and radiative-MHD flux-emergence equilibria)---remains open.
+
+\needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 7.2 (Joint multi-height photospheric--chromospheric convex lower bounds).}\par\nopagebreak\noindent
+Our single-height photospheric formulation treats $z > 0$ as unobserved. With multi-height vector magnetograms emerging from \emph{DKIST}, \emph{Solar Orbiter}/PHI, and chromospheric Ca~\textsc{ii} / He~\textsc{i} diagnostics~\cite{Jar24a}, incorporating a second measured vector boundary plane at chromospheric height $z = z_{\mathrm{ch}}$ inside the finite-volume Shor SDP~\eqref{eq:shor-sdp} or piecewise-smooth horizontal test fields $\bw(x, y, z)$ should bypass the thin high-$\beta$ photosphere-to-chromosphere transition layer and sharpen both $E_{\LB}$ and discrete non-equilibrium witnesses.
+
+\needspace{5\baselineskip}\par\medskip\noindent\textbf{Open Question 7.3 (Correlated Stokes-$(Q, U)$ error propagation for far-limb magnetograms).}\par\nopagebreak\noindent
+Uniform cross-component noise correlation cancels the continuum mean bias in $\cI(\bw)$, matching our $0/200$ stress test and null guarded bounds on real AR~11158 quiet-Sun strips. It does not, however, cancel the linearized cross-covariance variance $\bJ_H\bC_{Hz}\bJ_z^\top + \bJ_z\bC_{Hz}^\top\bJ_H^\top$, and our AR~11158 $51^\circ\mathrm{E}$ check (Table~\ref{tab:quietsun}) showed inflation even inside rectangular $4$-pixel-collar boxes. Can Theorem~4's adjoint covariance~\eqref{eq:adjoint-noise} be extended to the full $3\times 3$ pixelwise heliographic Stokes error covariance matrix (with off-diagonal Milne--Eddington terms) and non-rectangular active-region support masks for $\psi$, yielding calibrated guards near the solar limb?
+
+\setcounter{conjecture}{3}
+\begin{conjecture}[Tightness of the 3D force-free Shor SDP relaxation on stable coronal equilibria]\label{conj:shor-tight}
+For every smooth, linearly MHD-stable 3D nonlinear force-free magnetic field in $\R^3_+$ uniquely determined by its photospheric trace $\bB|_{\Gamma_0}$ (with no detached coronal cavities), the continuum limit of the boundary-pinned force-free Shor SDP~\eqref{eq:shor-sdp} with $\cK_{\FF}$ achieves exact zero relaxation gap ($E_{\LB}^{\Shor}(\cK_{\FF}) = E_{\free}$) with a rank-$1$ optimal augmented moment matrix $\bigl(\begin{smallmatrix}\bQ^* & \bB^* \\ (\bB^*)^\top & 1\end{smallmatrix}\bigr)$ almost everywhere, whereas higher-rank Shor slack emerges precisely at photospheric non-force-free boundary layers (Corollary~3A) or bifurcation thresholds approaching coronal loss of equilibrium.
+\end{conjecture}
+
+\appendix
+\section{Elementary Derivation of the Analytical Rectangular-Pixel Green's Kernels (Lemma 0(3))}\label{app:green}
+
+Let $R_{jk} := [x_j - \Delta x/2, x_j + \Delta x/2] \times [y_k - \Delta y/2, y_k + \Delta y/2]$ be a rectangular photospheric pixel carrying uniform vertical field $B_{z, jk}$. Setting $u := x - x'$ and $v := y - y'$ transforms the cutout potential integral~\eqref{eq:pot-green} over $R_{jk}$ into
+\[
+  \bigl(G_x, G_y, G_z\bigr) \;=\; \frac{1}{2\pi}\int_{v_1}^{v_2}\int_{u_1}^{u_2} \frac{(u, v, z)}{(u^2 + v^2 + z^2)^{3/2}}\dd u\dd v,
+\]
+with limits $u_{1, 2} = (x - x_j) \mp \Delta x/2$ and $v_{1, 2} = (y - y_k) \mp \Delta y/2$. For $G_x$, integrate first in $u$ using $\partial_u(-(u^2 + v^2 + z^2)^{-1/2}) = u(u^2 + v^2 + z^2)^{-3/2}$, and then in $v$ using $\int (a^2 + v^2)^{-1/2}\dd v = \operatorname{arcsinh}(v/|a|)$:
+\begin{align*}
+  G_x(u_1, u_2; v_1, v_2; z) &\;=\; \frac{1}{2\pi}\int_{v_1}^{v_2}\left(\frac{1}{\sqrt{u_1^2 + v^2 + z^2}} - \frac{1}{\sqrt{u_2^2 + v^2 + z^2}}\right)\dd v \\
+  &\;=\; \frac{1}{2\pi}\left[\operatorname{arcsinh}\!\frac{v}{\sqrt{u_1^2 + z^2}} - \operatorname{arcsinh}\!\frac{v}{\sqrt{u_2^2 + z^2}}\right]_{v_1}^{v_2}.
+\end{align*}
+Swapping $(u, v)$ yields $G_y$. For $G_z$, let $r := \sqrt{u^2 + v^2 + z^2}$ and differentiate $\arctan(uv/(zr))$:
+\[
+  \partial_u\partial_v \arctan\!\frac{uv}{zr} \;=\; \partial_u\!\left(\frac{uz(u^2 + z^2)}{r\bigl(z^2(u^2 + v^2 + z^2) + u^2 v^2\bigr)}\right)
+  \;=\; \partial_u\!\left(\frac{uz}{r(v^2 + z^2)}\right) \;=\; \frac{z}{r^3},
+\]
+using the identity $z^2(u^2 + v^2 + z^2) + u^2 v^2 = (u^2 + z^2)(v^2 + z^2)$. This gives~\eqref{eq:rect-green}. On the self-pixel at $(x, y, z) = (x_j, y_k, 0^+)$, we have $u_1 = -\Delta x/2 = -u_2$ and $v_1 = -\Delta y/2 = -v_2$; symmetry gives $G_x = G_y = 0$, while each corner contributes $\frac{\pi}{2}$ to the $\arctan$ bracket, yielding $G_z = \frac{1}{2\pi}(4 \cdot \frac{\pi}{2}) = 1$.
+
+To obtain the analytical Calder\'on--Zygmund self-cell slope correction at $z = 0^+$, expand $B_z(x', y', 0) = B_{z, jk} + (x' - x_j)\partial_x B_z + (y' - y_k)\partial_y B_z$ across the self-pixel $R_{jk}$. Since $u = x_j - x'$, the linear $x$-gradient contributes to $B_{\pot, x}(x_j, y_k, 0^+)$ the principal-value integral
+\[
+  \delta B_{\pot, x}^{\mathrm{self}} \;=\; -\frac{\partial_x B_z}{2\pi}\int_{-\Delta y/2}^{\Delta y/2}\int_{-\Delta x/2}^{\Delta x/2} \frac{u^2}{(u^2 + v^2)^{3/2}}\dd u\dd v.
+\]
+Put $a = \Delta x / 2$ and $b = \Delta y / 2$. First integrate in $u$: $\int_{-a}^{a} u^2 (u^2 + v^2)^{-3/2}\dd u = 2\operatorname{arcsinh}(a/|v|) - \frac{2a}{\sqrt{a^2 + v^2}}$. Next integrate in $v$ over $[-b, b]$. By parts, $\int_0^b \operatorname{arcsinh}(a/v)\dd v = b\operatorname{arcsinh}(a/b) + a\operatorname{arcsinh}(b/a)$, which cancels $\int_0^b \frac{a}{\sqrt{a^2 + v^2}}\dd v = a\operatorname{arcsinh}(b/a)$ identically. That leaves
+\[
+  \delta B_{\pot, x}^{\mathrm{self}} \;=\; -\frac{2b}{\pi}\operatorname{arcsinh}\!\left(\frac{a}{b}\right)\partial_x B_z \;=\; -\frac{\Delta y}{\pi}\operatorname{arcsinh}\!\left(\frac{\Delta x}{\Delta y}\right)\partial_x B_z,
+\]
+and by symmetry $\delta B_{\pot, y}^{\mathrm{self}} = -\frac{\Delta x}{\pi}\operatorname{arcsinh}(\Delta y / \Delta x)\,\partial_y B_z$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\medskip
+{\footnotesize
+\begin{thebibliography}{50}
+\raggedright
+
+\bibitem{Aly84}
+J.~J.~Aly,
+\emph{On some properties of force-free magnetic fields in infinite regions of space},
+Astrophys.\ J.\ \textbf{283} (1984), 349--362,
+\mbox{\url{https://doi.org/10.1086/162313}}
+
+\bibitem{Aly89}
+J.~J.~Aly,
+\emph{On the reconstruction of the nonlinear force-free coronal magnetic field from boundary data},
+Solar Phys.\ \textbf{120} (1989), 19--48,
+\mbox{\url{https://doi.org/10.1007/bf00148533}}
+
+\bibitem{Aly91}
+J.~J.~Aly,
+\emph{How much energy can be stored in a three-dimensional force-free magnetic field?},
+Astrophys.\ J.\ \textbf{375} (1991), L61--L64,
+\mbox{\url{https://doi.org/10.1086/186088}}
+
+\bibitem{AA12}
+J.-J.~Aly and T.~Amari,
+\emph{Magnetic bubbles and magnetic towers -- I. General properties and simple analytical models},
+Mon.\ Not.\ R.\ Astron.\ Soc.\ \textbf{420} (2012), 237--254,
+\mbox{\url{https://doi.org/10.1111/j.1365-2966.2011.20027.x}}
+
+\bibitem{ASL14}
+M.~J.~Aschwanden, X.~Sun, and Y.~Liu,
+\emph{The magnetic field of active region 11158 during the 2011 February 12--17 flares: Differences between photospheric extrapolation and coronal forward-fitting methods},
+Astrophys.\ J.\ \textbf{785} (2014), 34,
+\mbox{\url{https://doi.org/10.1088/0004-637x/785/1/34}}
+
+\bibitem{Ber88}
+M.~A.~Berger,
+\emph{An energy formula for nonlinear force-free magnetic fields},
+Astron.\ Astrophys.\ \textbf{201} (1988), 355--361.
+
+\bibitem{Bob14}
+M.~G.~Bobra, X.~Sun, J.~T.~Hoeksema, M.~Turmon, Y.~Liu, K.~Hayashi, G.~Barnes, and K.~D.~Leka,
+\emph{The Helioseismic and Magnetic Imager (HMI) vector magnetic field pipeline: SHARPs -- Space-Weather HMI Active Region Patches},
+Solar Phys.\ \textbf{289} (2014), 3549--3578,
+\mbox{\url{https://doi.org/10.1007/s11207-014-0529-3}}
+
+\bibitem{Cha61}
+S.~Chandrasekhar,
+\emph{Hydrodynamic and Hydromagnetic Stability},
+Clarendon Press, Oxford (1961).
+
+\bibitem{DeR09}
+M.~L.~DeRosa, C.~J.~Schrijver, G.~Barnes, et al.,
+\emph{A critical assessment of nonlinear force-free field modeling of the solar corona for Active Region 10953},
+Astrophys.\ J.\ \textbf{696} (2009), 1780--1791,
+\mbox{\url{https://doi.org/10.1088/0004-637x/696/2/1780}}
+
+\bibitem{DeR15}
+M.~L.~DeRosa, M.~S.~Wheatland, K.~D.~Leka, et al.,
+\emph{The influence of spatial resolution on nonlinear force-free modeling},
+Astrophys.\ J.\ \textbf{811} (2015), 107,
+\mbox{\url{https://doi.org/10.1088/0004-637x/811/2/107}}
+
+\bibitem{Gar01}
+G.~A.~Gary,
+\emph{Plasma beta above a solar active region: Rethinking the paradigm},
+Solar Phys.\ \textbf{203} (2001), 71--86,
+\mbox{\url{https://doi.org/10.1023/a:1012722021820}}
+
+\bibitem{GF19}
+D.~Goluskin and G.~Fantuzzi,
+\emph{Bounds on mean energy in the Kuramoto--Sivashinsky equation computed using semidefinite programming},
+Nonlinearity \textbf{32} (2019), 1705--1730,
+\mbox{\url{https://doi.org/10.1088/1361-6544/ab018b}}
+
+\bibitem{Guo08}
+Y.~Guo, M.~D.~Ding, T.~Wiegelmann, and H.~Li,
+\emph{3D magnetic field configuration of the 2006 December 13 flare extrapolated with the optimization method},
+Astrophys.\ J.\ \textbf{679} (2008), 1629--1635,
+\mbox{\url{https://doi.org/10.1086/587684}}
+
+\bibitem{Hoe14}
+J.~T.~Hoeksema, Y.~Liu, K.~Hayashi, et al.,
+\emph{The Helioseismic and Magnetic Imager (HMI) vector magnetic field pipeline: Overview and performance},
+Solar Phys.\ \textbf{289} (2014), 3483--3530,
+\mbox{\url{https://doi.org/10.1007/s11207-014-0516-8}}
+
+\bibitem{Jar23}
+R.~Jarolim, J.~K.~Thalmann, A.~M.~Veronig, and T.~Podladchikova,
+\emph{Probing the solar coronal magnetic field with physics-informed neural networks},
+Nature Astron.\ \textbf{7} (2023), 1171--1179,
+\mbox{\url{https://doi.org/10.1038/s41550-023-02030-9}}
+
+\bibitem{Jar24a}
+R.~Jarolim, B.~Tremblay, M.~Rempel, et al.,
+\emph{Advancing solar magnetic field extrapolations through multiheight magnetic field measurements},
+Astrophys.\ J.\ Lett.\ \textbf{963} (2024), L21,
+\mbox{\url{https://doi.org/10.3847/2041-8213/ad2450}}
+
+\bibitem{Jar24b}
+R.~Jarolim, A.~Veronig, S.~Purkhart, P.~Zhang, and M.~Rempel,
+\emph{Magnetic field evolution of the solar Active Region 13664},
+Astrophys.\ J.\ Lett.\ \textbf{976} (2024), L12,
+\mbox{\url{https://doi.org/10.3847/2041-8213/ad8914}}
+
+\bibitem{Jin10}
+J.~Jing, C.~Tan, Y.~Yuan, B.~Wang, T.~Wiegelmann, Y.~Xu, and H.~Wang,
+\emph{Free magnetic energy and flare productivity of active regions},
+Astrophys.\ J.\ \textbf{713} (2010), 440--449,
+\mbox{\url{https://doi.org/10.1088/0004-637x/713/1/440}}
+
+\bibitem{Kaz15}
+M.~D.~Kazachenko, G.~H.~Fisher, B.~T.~Welsch, Y.~Liu, and X.~Sun,
+\emph{Photospheric electric fields and energy fluxes in the eruptive Active Region NOAA 11158},
+Astrophys.\ J.\ \textbf{811} (2015), 16,
+\mbox{\url{https://doi.org/10.1088/0004-637x/811/1/16}}
+
+\bibitem{LM00}
+B.~Laurent and P.~Massart,
+\emph{Adaptive estimation of a quadratic functional by model selection},
+Ann.\ Statist.\ \textbf{28} (2000), 1302--1338,
+\mbox{\url{https://doi.org/10.1214/aos/1015957395}}
+
+\bibitem{Low85}
+B.~C.~Low,
+\emph{Three-dimensional structures of magnetostatic atmospheres. I -- Theory},
+Astrophys.\ J.\ \textbf{293} (1985), 31--43,
+\mbox{\url{https://doi.org/10.1086/163211}}
+
+\bibitem{LL90}
+B.~C.~Low and Y.~Q.~Lou,
+\emph{Modeling solar force-free magnetic fields},
+Astrophys.\ J.\ \textbf{352} (1990), 343--352,
+\mbox{\url{https://doi.org/10.1086/168541}}
+
+\bibitem{Low91}
+B.~C.~Low,
+\emph{Three-dimensional structures of magnetostatic atmospheres. III -- A general formulation},
+Astrophys.\ J.\ \textbf{370} (1991), 427--434,
+\mbox{\url{https://doi.org/10.1086/169829}}
+
+\bibitem{Mal14}
+A.~Malanushenko, C.~J.~Schrijver, M.~L.~DeRosa, and M.~S.~Wheatland,
+\emph{Using coronal loops to reconstruct the magnetic field of an active region before and after a major flare},
+Astrophys.\ J.\ \textbf{783} (2014), 102,
+\mbox{\url{https://doi.org/10.1088/0004-637x/783/2/102}}
+
+\bibitem{Met95}
+T.~R.~Metcalf, L.~Jiao, A.~N.~McClymont, R.~C.~Canfield, and H.~Uitenbroek,
+\emph{Is the solar chromospheric magnetic field force-free?},
+Astrophys.\ J.\ \textbf{439} (1995), 474--481,
+\mbox{\url{https://doi.org/10.1086/175188}}
+
+\bibitem{Met08}
+T.~R.~Metcalf, M.~L.~DeRosa, C.~J.~Schrijver, et al.,
+\emph{Nonlinear force-free modeling of coronal magnetic fields. II. Modeling a filament arcade and simulated chromospheric and photospheric vector fields},
+Solar Phys.\ \textbf{247} (2008), 269--299,
+\mbox{\url{https://doi.org/10.1007/s11207-007-9110-7}}
+
+\bibitem{Pre56}
+K.~H.~Prendergast,
+\emph{The equilibrium of a self-gravitating incompressible fluid sphere with a magnetic field. I},
+Astrophys.\ J.\ \textbf{123} (1956), 498--507,
+\mbox{\url{https://doi.org/10.1086/146186}}
+
+\bibitem{RH10}
+B.~Ravindra and T.~A.~Howard,
+\emph{Comparison of energies between eruptive phenomena and magnetic field in AR 10930},
+arXiv:1010.5849 (2010),
+\mbox{\url{https://doi.org/10.48550/arxiv.1010.5849}}
+
+\bibitem{Sch06}
+C.~J.~Schrijver, M.~L.~DeRosa, T.~R.~Metcalf, et al.,
+\emph{Nonlinear force-free modeling of coronal magnetic fields Part I: A quantitative comparison of methods},
+Solar Phys.\ \textbf{235} (2006), 161--190,
+\mbox{\url{https://doi.org/10.1007/s11207-006-0068-7}}
+
+\bibitem{Sch08}
+C.~J.~Schrijver, M.~L.~DeRosa, T.~Metcalf, et al.,
+\emph{Nonlinear force-free field modeling of a solar active region around the time of a major flare and coronal mass ejection},
+Astrophys.\ J.\ \textbf{675} (2008), 1637--1644,
+\mbox{\url{https://doi.org/10.1086/527413}}
+
+\bibitem{Sch26}
+C.~J.~Schrijver, M.~L.~DeRosa, T.~Metcalf, and G.~Barnes,
+\emph{Vector magnetograms of NOAA AR 10930, 12--13 Dec.\ 2006, from Hinode/Solar Optical Telescope/SpectroPolarimeter} [Dataset],
+Zenodo (2026),
+\mbox{\url{https://doi.org/10.5281/zenodo.20819321}}
+
+\bibitem{Sch22}
+P.~W.~Schuck, M.~G.~Linton, K.~Knizhnik, and J.~E.~Leake,
+\emph{On the origin of the photospheric magnetic field},
+Astrophys.\ J.\ \textbf{936} (2022), 94,
+\mbox{\url{https://doi.org/10.3847/1538-4357/ac739a}}
+
+\bibitem{Stu91}
+P.~A.~Sturrock,
+\emph{Maximum energy of semi-infinite magnetic field configurations},
+Astrophys.\ J.\ \textbf{380} (1991), 655--659,
+\mbox{\url{https://doi.org/10.1086/170620}}
+
+\bibitem{Sun12}
+X.~Sun, J.~T.~Hoeksema, Y.~Liu, T.~Wiegelmann, K.~Hayashi, Q.~Chen, and J.~K.~Thalmann,
+\emph{Evolution of magnetic field and energy in a major eruptive active region based on SDO/HMI observation},
+Astrophys.\ J.\ \textbf{748} (2012), 77,
+\mbox{\url{https://doi.org/10.1088/0004-637x/748/2/77}}
+
+\bibitem{TW08}
+J.~K.~Thalmann and T.~Wiegelmann,
+\emph{Evolution of the flaring active region NOAA 10540 as a sequence of nonlinear force-free field extrapolations},
+Astron.\ Astrophys.\ \textbf{484} (2008), 495--502,
+\mbox{\url{https://doi.org/10.1051/0004-6361:200809508}}
+
+\bibitem{Tha19}
+J.~K.~Thalmann, L.~Linan, \'E.~Pariat, and G.~Valori,
+\emph{On the reliability of magnetic energy and helicity computations based on nonlinear force-free coronal magnetic field models},
+Astrophys.\ J.\ Lett.\ \textbf{880} (2019), L6,
+\mbox{\url{https://doi.org/10.3847/2041-8213/ab2e73}}
+
+\bibitem{Tha22}
+J.~K.~Thalmann, M.~Gupta, and A.~M.~Veronig,
+\emph{The effect of spatial sampling on magnetic field modeling and helicity computation},
+Astron.\ Astrophys.\ \textbf{662} (2022), A3,
+\mbox{\url{https://doi.org/10.1051/0004-6361/202243222}}
+
+\bibitem{Tsu08}
+S.~Tsuneta, K.~Ichimoto, Y.~Katsukawa, et al.,
+\emph{The Solar Optical Telescope for the Hinode mission: An overview},
+Solar Phys.\ \textbf{249} (2008), 167--196,
+\mbox{\url{https://doi.org/10.1007/s11207-008-9174-z}}
+
+\bibitem{TGL13}
+K.~Tziotziou, M.~K.~Georgoulis, and Y.~Liu,
+\emph{Interpreting eruptive behavior in NOAA AR 11158 via the region's magnetic energy and relative-helicity budgets},
+Astrophys.\ J.\ \textbf{772} (2013), 115,
+\mbox{\url{https://doi.org/10.1088/0004-637x/772/2/115}}
+
+\bibitem{Val16}
+G.~Valori, E.~Pariat, S.~Anfinogentov, et al.,
+\emph{Magnetic helicity estimations in models and observations of the solar magnetic field. Part I: Finite volume methods},
+Space Sci.\ Rev.\ \textbf{201} (2016), 147--200,
+\mbox{\url{https://doi.org/10.1007/s11214-016-0299-3}}
+
+\bibitem{Vas22}
+N.~Vasantharaju, P.~Vemareddy, B.~Ravindra, and V.~H.~Doddamani,
+\emph{Magnetic imprints of eruptive and noneruptive solar flares as observed by Solar Dynamics Observatory},
+Astrophys.\ J.\ \textbf{927} (2022), 86,
+\mbox{\url{https://doi.org/10.3847/1538-4357/ac4d8c}}
+
+\bibitem{Wan22}
+X.~Wang, C.~Jiang, X.~Feng, A.~Duan, and X.~Bian,
+\emph{MHD simulation of homologous eruptions from solar Active Region 10930 caused by sunspot rotation},
+Astrophys.\ J.\ \textbf{938} (2022), 61,
+\mbox{\url{https://doi.org/10.3847/1538-4357/ac8d0e}}
+
+\bibitem{WM06}
+M.~S.~Wheatland and T.~R.~Metcalf,
+\emph{An improved virial estimate of solar active region energy},
+Astrophys.\ J.\ \textbf{636} (2006), 1151--1158,
+\mbox{\url{https://doi.org/10.1086/498211}}
+
+\bibitem{WIS06}
+T.~Wiegelmann, B.~Inhester, and T.~Sakurai,
+\emph{Preprocessing of vector magnetograph data for a nonlinear force-free magnetic field reconstruction},
+Solar Phys.\ \textbf{233} (2006), 215--232,
+\mbox{\url{https://doi.org/10.1007/s11207-006-2092-z}}
+
+\bibitem{Wie12}
+T.~Wiegelmann, J.~K.~Thalmann, B.~Inhester, T.~Tadesse, X.~Sun, and J.~T.~Hoeksema,
+\emph{How should one optimize nonlinear force-free coronal magnetic field extrapolations from SDO/HMI vector magnetograms?},
+Solar Phys.\ \textbf{281} (2012), 37--51,
+\mbox{\url{https://doi.org/10.1007/s11207-012-9966-z}}
+
+\bibitem{WS21}
+T.~Wiegelmann and T.~Sakurai,
+\emph{Solar force-free magnetic fields},
+Living Rev.\ Solar Phys.\ \textbf{18} (2021), 1,
+\mbox{\url{https://doi.org/10.1007/s41116-020-00027-4}}
+
+\bibitem{Yea20}
+A.~R.~Yeates,
+\emph{The minimal helicity of solar coronal magnetic fields},
+Astrophys.\ J.\ Lett.\ \textbf{898} (2020), L49,
+\mbox{\url{https://doi.org/10.3847/2041-8213/aba762}}
+
+\bibitem{YH26}
+A.~R.~Yeates and G.~Hornig,
+\emph{Energy bounds from relative magnetic helicity in spherical shells},
+Astrophys.\ J.\ \textbf{999} (2026), 46,
+\mbox{\url{https://doi.org/10.3847/1538-4357/ae30dd}}
+
+\bibitem{ZWI20}
+X.~Zhu, T.~Wiegelmann, and B.~Inhester,
+\emph{Preprocessing of vector magnetograms for magnetohydrostatic extrapolations},
+Astron.\ Astrophys.\ \textbf{644} (2020), A57,
+\mbox{\url{https://doi.org/10.1051/0004-6361/202039079}}
+
+\bibitem{ZNW22}
+X.~Zhu, T.~Neukirch, and T.~Wiegelmann,
+\emph{Magnetohydrostatic modeling of the solar atmosphere},
+Sci.\ China Technol.\ Sci.\ \textbf{65} (2022), 1710--1726,
+\mbox{\url{https://doi.org/10.1007/s11431-022-2047-8}}
+
+\end{thebibliography}}
+
+\end{document}
