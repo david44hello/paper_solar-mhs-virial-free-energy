@@ -1,0 +1,548 @@
+version: v0.4
+project:
+  name: >-
+    Horizontal shear breaks the force-free barrier in solar coronal free energy
+  description: >-
+    Fifty-one compared theorems on what the photospheric magnetic field says about the free magnetic
+    energy of the solar corona, and about the energy in a box above a rectangle on the photosphere.
+    The magnetic field in the half-space above the photosphere is in balance with gas pressure and
+    gravity, in the weak sense, and its photospheric values are given. (1) For the potential field
+    of the flux in the rectangle: boundary values, an at most logarithmic growth at the edge if the
+    vertical field is Hoelder continuous, the influence of the flux outside, and closed formulas for
+    rectangular pixels. (2) To an equilibrium whose field vanishes in a ball strictly above the
+    photosphere, and whose pressure is large enough there, one can add an explicit magnetic cavity
+    in this ball without a change of the photospheric values. If a uniform pressure may be added,
+    the free energy has no upper bound. (3) A horizontal test field that vanishes with its stream
+    function on the side walls and the top of the box gives an identity between a boundary integral
+    and volume integrals, in which pressure and gravity do not occur. It gives lower bounds for the
+    energy in the box of the field minus this potential field: one in closed form, one by a
+    pointwise Schur complement with an equivalent semidefinite program, and one for steady flows.
+    For an equilibrium that does not depend on one horizontal direction there is a bound for the
+    free energy per unit length by a transport distance. (4) For exact boundary values the value of
+    the convex relaxation of the equations lies between the energy in the box and the first two of
+    these bounds. An isotropic slack acts as a gas pressure. Without pinned boundary stress the
+    relaxation of a periodic arcade has the value zero if the pressure is not restricted, or if its
+    upper bound is large enough. (5) For noise in the data: the first-order error of the boundary
+    functional with its exact remainder and its covariance, for independent Gaussian noise a
+    threshold for the linear part of the error for all combinations of finitely many test fields at
+    once, and, if the vertical component has no error, the law of the statistic on held-out pixels.
+    No outside result is a hypothesis.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, astro-ph.SR, physics.plasm-ph]
+  msc2020: [85A30, 76W05, 90C22, 35Q35]
+sources:
+- title: "Horizontal Shear Breaks the Force-Free Barrier in Solar Coronal Free Energy"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25325912"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25325912
+  relationship: formalizes
+  note: >-
+    Preprint; this DOI stands for all versions. Section, theorem and equation numbers are those of
+    version 1 of December 17, 2026 (doi:10.5281/zenodo.25325913). The formalization covers Lemma 0,
+    Theorems 1, 2A, 2B, 2C, 3 and 4 and Corollary 3A; status.scope names what is left out.
+related_formalizations:
+- id: https://github.com/david44hello/paper_solar-mhs-virial-free-energy/tree/5cc8d7cb1a3a180f5dc7489c8882eeef66dbf62b/lean
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 1 of the same paper. They prove selected parts of the
+    results: the identity and the bounds for classical fields on a box, inequalities for the
+    relaxation, the pixel kernels, the profile of the cavity and the expansion of the noise. The
+    present library reuses parts of them. It states the results in the weak sense and with boundary
+    values, except for the parts that status.scope names as not formalized.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Horizontal shear breaks the force-free barrier in solar coronal free energy
+  abstract: >-
+    Machine-checked proofs of lower bounds for the energy, in a box above a photospheric rectangle,
+    of a magnetic field minus the potential field of the flux in this rectangle, for an equilibrium
+    with unknown gas pressure and gravity. A proof that the photospheric field gives no upper bound
+    for the free energy if the corona has a field-free ball and a uniform pressure may be added. A
+    convex relaxation whose value lies between the energy in the box and these bounds, for exact
+    boundary values. The statistics of the boundary functional under noise.
+status:
+  completeness: complete
+  scope: >-
+    The fifty-one compared theorems state Lemma 0, Theorems 1, 2A, 2B, 2C, 3 and 4 and Corollary
+    3A. No cited result is a hypothesis. RegistryChallenge.lean has fifty-one open proofs, one for
+    each compared theorem. No other file has open proofs. Not formalized: the grid criterion (11'),
+    Conjecture 7.4, the numbers inside the statements of Theorem 4, the sentence on discretized
+    problems in Corollary 3A (2), the remark in Corollary 3A (1) that the collapse contradicts the
+    chain (14), the convergence in law for sigma_z/sigma_H to 0 in Theorem 4 (3) (the limit case is
+    proved), and all tables, benchmarks, figures and observations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The equations hold in the weak sense, with test functions of compact support in the open region.
+    Boundary values on the photosphere are limits from above, in L2 for fields and in L1 for
+    stresses. The pressure is integrable and the product of density and gravity locally integrable,
+    which is weaker than the H1 and L2 of the paper. The integrand of (10) is integrable but need
+    not be bounded, and the block condition of (11) is asked for in the open box. Theorem 2C asks
+    for a nonnegative density, finite kinetic energy, a locally integrable mass flux and no
+    horizontal momentum flux through the footprint. In Theorem 3 the reference field belongs to the
+    observed data for every noise level. In Theorem 4 (3) the residual of the horizontal field is
+    itself the noise, as for a field equal to the potential field of the cutout with no error in the
+    vertical component. The scaling of the linear force-free arcades is stated per period. The field
+    status.scope names what is not formalized. WHAT_TO_READ.md lists all places where a statement or
+    a proof differs from the paper.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  statements:
+  - source: "Lemma 0 (1) (exact properties)"
+    lean: SolarMHSVirial.cutoutField_exact
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The potential field of any measurable part of the photosphere with an integrable vertical
+      field is differentiable above the photosphere, free of divergence and curl, and the divergence
+      of its Maxwell stress is zero.
+  - source: "Lemma 0 (1) (limit from above)"
+    lean: SolarMHSVirial.cutoutField_normal
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The vertical field is integrable on the footprint. At every Lebesgue point in the interior,
+      and almost everywhere on the footprint, the vertical component of the potential field tends to
+      the vertical field.
+  - source: "Lemma 0 (1) (pixel data)"
+    lean: SolarMHSVirial.pixel_jump
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      At an inner point of the common side of two neighbouring pixels with constant values, along x
+      or along y, the vertical component of the potential field of both tends to the average of the
+      values.
+  - source: "Lemma 0 (1) (boundary values)"
+    lean: SolarMHSVirial.cutout_trace
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every square-integrable vertical field on the footprint the potential field has boundary
+      values in the sense of L2 on the footprint. Their vertical component is the given one almost
+      everywhere, and the field has finite energy in the box.
+  - source: "Lemma 0 (1) (remainder)"
+    lean: SolarMHSVirial.cutout_remainder_trace
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If the measurable field B has square-integrable boundary values on the footprint, so has B
+      minus the potential field, and the vertical component of the difference is zero almost
+      everywhere. Nothing is asked of the net flux.
+  - source: "Lemma 0 (1) (edge)"
+    lean: SolarMHSVirial.edge_singularity
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a vertical field that is Hoelder continuous on the closed rectangle: the horizontal
+      potential field is at most M (1 + |ln d|) at the distance d from the edge, it is
+      square-integrable in the box, and every test field is at most M' d with a constant M' of its
+      own, so its product with the potential field tends to zero at the edge.
+  - source: "Lemma 0 (2) (equation (4))"
+    lean: SolarMHSVirial.exterior_triangle
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      A measurable field with finite free energy in the half-space, and any volume above the
+      photosphere, the box over the footprint or another one, if the exterior potential field has
+      finite energy there: the potential field is the sum of the cutout field and the exterior
+      field, the field minus the cutout field has finite energy in this volume, and both
+      inequalities of (4) hold.
+  - source: "Lemma 0 (2) (distant flux)"
+    lean: SolarMHSVirial.exterior_far
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Flux from a set at the distance D > 0 or more from the box, with an integrable vertical field
+      B_z and Phi the integral of |B_z| over this set: |B_ext| <= Phi/(2 pi D^2) in the box, and
+      E_ext <= Phi^2 |Omega_B|/(32 pi^3 D^4).
+  - source: "Lemma 0 (2) (quiet surrounding)"
+    lean: SolarMHSVirial.exterior_quiet
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      An integrable vertical field of size at most B_qs on a set whose points have distances between
+      D > 0 and 2R >= D from all points of the box: E_ext <= B_qs^2 |Omega_B| ln^2(2R/D)/(8 pi).
+  - source: "Lemma 0 (2) (shear from outside flux)"
+    lean: SolarMHSVirial.exterior_shear
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      A field that is potential in the whole half-space, with boundary values on the footprint in
+      the sense of L2, has the free energy zero. If at an inner point of the footprint, near which
+      the vertical field is continuously differentiable, its gradient is not collinear with the
+      horizontal exterior field, the bound (8) is positive for some test field.
+  - source: "Lemma 0 (3) (equation (5))"
+    lean: SolarMHSVirial.pixel_field
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The potential field above a rectangular pixel with constant vertical field is given by the
+      kernels G_x, G_y, G_z, at every point with z > 0.
+  - source: "Lemma 0 (3) (pixel data)"
+    lean: SolarMHSVirial.pixel_array
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a vertical field that is constant on every pixel of a finite part of a grid, the potential
+      field is the sum of the kernels with these constants as weights.
+  - source: "Lemma 0 (3) (limits at the centres)"
+    lean: SolarMHSVirial.pixel_limits
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      At the centre of every pixel, any numbers of columns and rows away, the kernels have finite
+      limits for z to 0 from above. On the pixel itself they are 0, 0, 1.
+  - source: "Lemma 0 (3) (slope term)"
+    lean: SolarMHSVirial.pixel_slope
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a linear vertical field on a pixel the potential field over the centre tends to the values
+      with the two slope terms of the paper.
+  - source: "Theorem 1 (first root)"
+    lean: SolarMHSVirial.firstRoot_spec
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The first positive root u_1 of j_2 lies between 5.763459 and 5.76346, j_1 is negative there,
+      and j_2 is positive between 0 and u_1.
+  - source: "Theorem 1"
+    lean: SolarMHSVirial.cavity_equilibrium
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      An equilibrium in the half-space with continuous field, continuous positive pressure, finite
+      energy and finite free energy, whose field vanishes in a ball strictly above the photosphere
+      and whose pressure is at least p_amb there. For every amplitude c_0 that is not zero, as long
+      as the added pressure stays above -p_amb, adding the field and the pressure of equation (6)
+      gives an equilibrium of the same kind with the same photospheric values. The added field is
+      Lipschitz continuous and vanishes outside the ball. The free energy grows by E_cav > 0, with
+      E_cav = -3 times the integral of the added pressure, and E_cav <= 4 pi p_amb R^3.
+  - source: "Theorem 1 (scaling)"
+    lean: SolarMHSVirial.cavityEnergy_scaling
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      E_cav is a fixed positive number times c_0^2 R^7.
+  - source: "Theorem 1 (no upper bound)"
+    lean: SolarMHSVirial.freeEnergy_unbounded
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For an equilibrium with finite free energy, whose field vanishes in a ball strictly above the
+      photosphere, and for every number M, there is an equilibrium of the same kind with the same
+      photospheric values and free energy above M. Outside the ball it differs from the first one
+      only by a uniform pressure.
+  - source: "Theorem 2A (1)"
+    lean: SolarMHSVirial.weak_identity
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Identity (7) for every equilibrium in the box with finite energy, integrable pressure and
+      boundary values on the footprint in the sense of L2, and for every test field. Density and
+      gravity stand in the balance of forces of the equilibrium, as the locally integrable vertical
+      force rho g. This force cancels from the identity.
+  - source: "Theorem 2A (2)"
+    lean: SolarMHSVirial.quadraticBound_le
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every equilibrium in the box with the observed boundary values and every test field: the
+      bound (8), its positivity if the boundary functional is not zero, and the case C_2 = 0, in
+      which the strain, the functional and the bound are zero.
+  - source: "Theorem 2A (3) (equation (9))"
+    lean: SolarMHSVirial.arcade_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      An equilibrium that does not depend on y, with finite energy per unit length and no net
+      torque. The distance W_sh is defined with couplings; it is finite and at most 2 sqrt(E_tor
+      E_pol), and (9) holds if E_pot > 0. The potential field is any gradient field with finite
+      energy, free of divergence, with the same vertical field.
+  - source: "Theorem 2A (3) (scaling)"
+    lean: SolarMHSVirial.linearArcade_scaling
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The linear force-free arcade with wave number k and |alpha| < k, per period: exact free
+      energy, exact shear distance (as a supremum over periodic functions with Lipschitz constant 1)
+      and exact value of the bound (9). For alpha^2 <= k^2/2 the free energy lies between alpha^2/(2
+      k^2) and alpha^2/k^2 times E_pot, and the bound is alpha^2/(pi^2 k^2) times E_pot.
+  - source: "Theorem 2B (equation (10))"
+    lean: SolarMHSVirial.schurBound_le
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every equilibrium in the box with the observed boundary values and every w in C_Schur: the
+      integrand of (10) is integrable, and the energy in the box is at least J(w).
+  - source: "Theorem 2B (uniform margin)"
+    lean: SolarMHSVirial.schur_margin
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For w in C_Schur there is one delta > 0 such that I + 2S - delta I is positive semidefinite on
+      the closed box.
+  - source: "Theorem 2B (concavity)"
+    lean: SolarMHSVirial.schurBound_concave
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For square-integrable observed values C_Schur is convex and J is concave on it. Along a
+      variation for which S_delta (I + 2S)^(-1) B_pot is not zero at some point of the box, J is
+      strictly concave on the part of the line that lies in C_Schur.
+  - source: "Theorem 2B (equation (11))"
+    lean: SolarMHSVirial.schur_program
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For square-integrable observed values the feasible set of (11) is convex, and the objective is
+      affine. Over any set of stream functions, for example a finite-dimensional space, the supremum
+      of (11) equals the supremum of J. The block condition is asked for in the open box, and t is
+      integrable.
+  - source: "Theorem 2C"
+    lean: SolarMHSVirial.flow_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      A steady flow with nonnegative density, finite kinetic energy, a locally integrable mass flux
+      and no horizontal momentum flux through the footprint, and any w in C_Schur: the bound (12),
+      and the norm of the strain is less than 1.
+  - source: "Theorem 3 (1) (bound)"
+    lean: SolarMHSVirial.shorBound_le
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For every noise level tau >= 0, positive definite covariances, every class of points and
+      square-integrable observed values: the value of (13) is not negative, and it is at most the energy of B minus the fixed reference
+      field of the observed values, for every equilibrium of the class whose boundary values are
+      within the noise.
+  - source: "Theorem 3 (1) (slack)"
+    lean: SolarMHSVirial.slack_zero_iff
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The slack is zero almost everywhere if and only if the 4 x 4 moment matrix has rank 1 almost
+      everywhere, with the example of the paper.
+  - source: "Theorem 3 (convexity)"
+    lean: SolarMHSVirial.shor_convex
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The program (13) for a cutout with positive definite covariances and a square-integrable
+      observed vertical component, with noise of any size in the boundary condition: convex combinations of feasible points are feasible,
+      and the objective is affine on them. Two points of the force-free class, or of the class with
+      bounded pressure and density, have their convex combinations in the same class.
+  - source: "Theorem 3 (2) (weak duality)"
+    lean: SolarMHSVirial.schurBound_le_shorBound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For exact boundary values (tau = 0, positive definite covariances) that are square-integrable,
+      J(w) is at most the value of (13) without conditions on pressure and density, for every w in
+      C_Schur. No equilibrium is needed.
+  - source: "Theorem 3 (2) (equation (14))"
+    lean: SolarMHSVirial.shor_hierarchy
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The chain (14) for exact boundary values (tau = 0, positive definite covariances), any two
+      classes, the first contained in the second, and every equilibrium of the first class. The free
+      energy in it is the energy in the box. The infimum over no points is infinity.
+  - source: "Corollary 3A (equation (15))"
+    lean: SolarMHSVirial.slack_as_pressure
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The effective pressure tensor of a slack; it is positive semidefinite if and only if the
+      largest eigenvalue of the slack is at most half its trace, and it never is for a slack of rank
+      1. For an isotropic slack equation (15).
+  - source: "Corollary 3A (1) (i)"
+    lean: SolarMHSVirial.pressure_as_slack
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      An equilibrium without gravity and with positive pressure p that has boundary values: the
+      point with the slack 8 pi p I_3 is feasible for the force-free class without pinning, and its
+      objective is larger by 3 times the integral of p.
+  - source: "Corollary 3A (1) (ii) (boundary layer)"
+    lean: SolarMHSVirial.unpinned_layer
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The explicit family of the paper on a periodic arcade with a continuous sheared component: for
+      every thickness epsilon > 0 it satisfies all constraints of (13) with the unpinned boundary
+      condition, and its objective is at most a constant times epsilon.
+  - source: "Corollary 3A (1) (ii)"
+    lean: SolarMHSVirial.unpinned_collapse
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      A periodic arcade with a continuous sheared component b and a periodic potential field P as
+      reference: without pinning the value of the relaxation is 0 for the class without conditions
+      on pressure and density. It is also 0 for the class with bounds, if the bound for the density
+      is not negative and the bound for the pressure is at every height at least a constant p_0 with
+      p_0 >= (b^2 + |P||b|)/(8 pi) near the photosphere.
+  - source: "Corollary 3A (2) (pinning)"
+    lean: SolarMHSVirial.pinned_no_collapse
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Exact pinning (tau = 0, positive definite covariances) makes the slack zero on the footprint.
+      For square-integrable observed values a test field with J(w) > 0 keeps the value of the
+      relaxation positive.
+  - source: "Corollary 3A (2) (example)"
+    lean: SolarMHSVirial.pinned_layer
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For the boundary values (0, b(x), 0) with continuous b there are equilibria without gravity
+      and without slack whose energy is of order epsilon. So the value of the relaxation without
+      conditions on pressure and density is 0 for every positive definite covariance, although the
+      boundary is pinned.
+  - source: "Corollary 3A (2) (noise)"
+    lean: SolarMHSVirial.noisy_slack
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a positive definite covariance every boundary value within the noise is allowed. If B_obs
+      + a e and B_obs - a e are within the noise, their average keeps the field B_obs and has the
+      slack a^2 e e^T. The slack of every allowed pair is positive semidefinite, and its trace is at
+      most tau^2 times the trace of the covariance.
+  - source: "Theorem 4 (1) (equation (16))"
+    lean: SolarMHSVirial.noise_expansion
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The linear part of the error of the boundary functional and its exact remainder, for any
+      linear operator in the place of the Green's operator.
+  - source: "Theorem 4 (1) (covariance)"
+    lean: SolarMHSVirial.noise_covariance
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The covariance matrix of the linear part, for noise with mean zero whose horizontal errors are
+      all uncorrelated with each other, also those of the two components in one pixel, and whose
+      vertical errors are uncorrelated with each other, with the additional terms for a
+      cross-covariance.
+  - source: "Theorem 4 (1) (i)"
+    lean: SolarMHSVirial.uniform_covariance_cancels
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The integral of a horizontal test field over the footprint is zero. So if the products of the
+      horizontal and the vertical error are integrable and their mean values are the same at almost
+      all points, the product term in the error has the mean zero. The term that is quadratic in the
+      vertical error is not treated.
+  - source: "Theorem 4 (1) (ii)"
+    lean: SolarMHSVirial.cross_covariance_bound
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For second moments, which are variances and covariances if the errors have mean zero, and
+      directions in which both projected moments are positive: the relative change of the second
+      moment in a direction, its bound by the normalized mixed moment of the projected errors, and a
+      bound rho >= 0 for the absolute value of this normalized moment, if only the x component and
+      the vertical one in the same pixel have a mixed moment, of absolute value at most rho |sigma_x
+      sigma_z|. If one of the two moments is zero, the cross term vanishes. The matrices of the
+      second moments of the horizontal and of the vertical errors are diagonal.
+  - source: "Theorem 4 (1) (ii) (operator norm)"
+    lean: SolarMHSVirial.correlation_le_opNorm
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For positive deviations of all errors, a bound on the operator norm of the whitened
+      cross-covariance bounds the absolute value of the correlation of the projected errors in every
+      direction in which both projected variances are positive.
+  - source: "Theorem 4 (1) (ii) (example)"
+    lean: SolarMHSVirial.correlation_components_not_enough
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      There are covariance matrices for one pixel in which each horizontal component has a
+      correlation of at most 1/sqrt(2) with the vertical one, but the projected errors have the
+      correlation 1 in some direction.
+  - source: "Theorem 4 (2) (rank)"
+    lean: SolarMHSVirial.noiseCov_rank
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      If every test field is the product of a horizontal and a vertical basis function, and the
+      vertical ones have the value 1 on the photosphere, the rank of the covariance is at most the
+      number of horizontal basis functions.
+  - source: "Theorem 4 (2) (whitened statistic)"
+    lean: SolarMHSVirial.zRaw_eq
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For a covariance that is not zero and a vector in its range, the supremum over all directions
+      outside the kernel is the length of the whitened vector.
+  - source: "Theorem 4 (2) (Gaussian model)"
+    lean: SolarMHSVirial.linear_noise_law
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For independent Gaussian errors with mean zero in all pixels the linear part of the error is
+      Gaussian with mean zero and the covariance of the paper.
+  - source: "Theorem 4 (2) (threshold)"
+    lean: SolarMHSVirial.gaussian_guard
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      A Gaussian vector with mean zero and a covariance of rank r that is not zero: it lies in the
+      range almost surely, Z_raw has the law chi_r, and for every z >= 0 the tail bounds hold with
+      sqrt(r) + z and with sqrt(K) + z. The probability that the guarded value is positive for at
+      least one direction is bounded in the same way.
+  - source: "Theorem 4 (2) (with a signal)"
+    lean: SolarMHSVirial.chi_deviation_le
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The length of a Gaussian vector with identity covariance and any mean has a standard deviation
+      of at most 1.
+  - source: "Theorem 4 (3)"
+    lean: SolarMHSVirial.split_standard_gaussian
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      The residual of the horizontal field is noise: independent Gaussian errors with mean zero in
+      all pixels, for any given vertical field. A field equal to the potential field of the cutout,
+      with no error in the vertical component, is such a case. If the coefficients are a measurable
+      function of the errors on one set of pixels, and the deviation on the other pixels is almost
+      surely positive, the statistic on the other pixels is a standard Gaussian. Any partition of
+      the pixels is allowed.
+acknowledgements: >-
+  Uses Mathlib v4.35.0, in particular integration in several variables, the calculus of derivatives, matrices and the functional
+  calculus of symmetric matrices, and Gaussian measures.
