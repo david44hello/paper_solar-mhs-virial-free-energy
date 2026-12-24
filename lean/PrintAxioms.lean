@@ -1,181 +1,157 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
-import SolarMHSVirial
 
-#check @SolarMHSVirial.sec2_divStress
-#print axioms SolarMHSVirial.sec2_divStress
+public import SolarMHSVirial
 
-#check @SolarMHSVirial.lem0_1_cutout_potential
-#print axioms SolarMHSVirial.lem0_1_cutout_potential
+#check @SolarMHSVirial.cutoutField_exact
+#print axioms SolarMHSVirial.cutoutField_exact
 
-#check @SolarMHSVirial.lem0_1_jump
-#print axioms SolarMHSVirial.lem0_1_jump
+#check @SolarMHSVirial.cutoutField_normal
+#print axioms SolarMHSVirial.cutoutField_normal
 
-#check @SolarMHSVirial.lem0_2_triangle
-#print axioms SolarMHSVirial.lem0_2_triangle
+#check @SolarMHSVirial.pixel_jump
+#print axioms SolarMHSVirial.pixel_jump
 
-#check @SolarMHSVirial.lem0_2_dipole_tail
-#print axioms SolarMHSVirial.lem0_2_dipole_tail
+#check @SolarMHSVirial.cutout_trace
+#print axioms SolarMHSVirial.cutout_trace
 
-#check @SolarMHSVirial.lem0_2_ext_energy
-#print axioms SolarMHSVirial.lem0_2_ext_energy
+#check @SolarMHSVirial.cutout_remainder_trace
+#print axioms SolarMHSVirial.cutout_remainder_trace
 
-#check @SolarMHSVirial.lem0_2_quietSun
-#print axioms SolarMHSVirial.lem0_2_quietSun
+#check @SolarMHSVirial.edge_singularity
+#print axioms SolarMHSVirial.edge_singularity
 
-#check @SolarMHSVirial.lem0_3_Gx
-#print axioms SolarMHSVirial.lem0_3_Gx
+#check @SolarMHSVirial.exterior_triangle
+#print axioms SolarMHSVirial.exterior_triangle
 
-#check @SolarMHSVirial.lem0_3_Gy
-#print axioms SolarMHSVirial.lem0_3_Gy
+#check @SolarMHSVirial.exterior_far
+#print axioms SolarMHSVirial.exterior_far
 
-#check @SolarMHSVirial.lem0_3_Gz
-#print axioms SolarMHSVirial.lem0_3_Gz
+#check @SolarMHSVirial.exterior_quiet
+#print axioms SolarMHSVirial.exterior_quiet
 
-#check @SolarMHSVirial.lem0_3_self_pixel
-#print axioms SolarMHSVirial.lem0_3_self_pixel
+#check @SolarMHSVirial.exterior_shear
+#print axioms SolarMHSVirial.exterior_shear
 
-#check @SolarMHSVirial.lem0_3_self_slope
-#print axioms SolarMHSVirial.lem0_3_self_slope
+#check @SolarMHSVirial.pixel_field
+#print axioms SolarMHSVirial.pixel_field
 
-#check @SolarMHSVirial.thm1_bessel_identity
-#print axioms SolarMHSVirial.thm1_bessel_identity
+#check @SolarMHSVirial.pixel_array
+#print axioms SolarMHSVirial.pixel_array
 
-#check @SolarMHSVirial.thm1_ode
-#print axioms SolarMHSVirial.thm1_ode
+#check @SolarMHSVirial.pixel_limits
+#print axioms SolarMHSVirial.pixel_limits
 
-#check @SolarMHSVirial.thm1_boundary
-#print axioms SolarMHSVirial.thm1_boundary
+#check @SolarMHSVirial.pixel_slope
+#print axioms SolarMHSVirial.pixel_slope
 
-#check @SolarMHSVirial.thm1_eq6
-#print axioms SolarMHSVirial.thm1_eq6
+#check @SolarMHSVirial.firstRoot_spec
+#print axioms SolarMHSVirial.firstRoot_spec
 
-#check @SolarMHSVirial.thm1_first_root
-#print axioms SolarMHSVirial.thm1_first_root
+#check @SolarMHSVirial.cavity_equilibrium
+#print axioms SolarMHSVirial.cavity_equilibrium
 
-#check @SolarMHSVirial.sec32_strain
-#print axioms SolarMHSVirial.sec32_strain
+#check @SolarMHSVirial.cavityEnergy_scaling
+#print axioms SolarMHSVirial.cavityEnergy_scaling
 
-#check @SolarMHSVirial.thm2A_stress_split
-#print axioms SolarMHSVirial.thm2A_stress_split
+#check @SolarMHSVirial.freeEnergy_unbounded
+#print axioms SolarMHSVirial.freeEnergy_unbounded
 
-#check @SolarMHSVirial.thm2A_contractions
-#print axioms SolarMHSVirial.thm2A_contractions
+#check @SolarMHSVirial.weak_identity
+#print axioms SolarMHSVirial.weak_identity
 
-#check @SolarMHSVirial.thm2A_boundary_terms
-#print axioms SolarMHSVirial.thm2A_boundary_terms
+#check @SolarMHSVirial.quadraticBound_le
+#print axioms SolarMHSVirial.quadraticBound_le
 
-#check @SolarMHSVirial.thm2A_weak_identity
-#print axioms SolarMHSVirial.thm2A_weak_identity
+#check @SolarMHSVirial.arcade_bound
+#print axioms SolarMHSVirial.arcade_bound
 
-#check @SolarMHSVirial.thm2A_root_bound
-#print axioms SolarMHSVirial.thm2A_root_bound
+#check @SolarMHSVirial.linearArcade_scaling
+#print axioms SolarMHSVirial.linearArcade_scaling
 
-#check @SolarMHSVirial.thm2A_closed_form
-#print axioms SolarMHSVirial.thm2A_closed_form
+#check @SolarMHSVirial.schurBound_le
+#print axioms SolarMHSVirial.schurBound_le
 
-#check @SolarMHSVirial.thm2A_arcade
-#print axioms SolarMHSVirial.thm2A_arcade
+#check @SolarMHSVirial.schur_margin
+#print axioms SolarMHSVirial.schur_margin
 
-#check @SolarMHSVirial.thm2A_arcade_cs
-#print axioms SolarMHSVirial.thm2A_arcade_cs
+#check @SolarMHSVirial.schurBound_concave
+#print axioms SolarMHSVirial.schurBound_concave
 
-#check @SolarMHSVirial.thm2B_complete_square
-#print axioms SolarMHSVirial.thm2B_complete_square
+#check @SolarMHSVirial.schur_program
+#print axioms SolarMHSVirial.schur_program
 
-#check @SolarMHSVirial.thm2B_pointwise
-#print axioms SolarMHSVirial.thm2B_pointwise
+#check @SolarMHSVirial.flow_bound
+#print axioms SolarMHSVirial.flow_bound
 
-#check @SolarMHSVirial.thm2B_bound
-#print axioms SolarMHSVirial.thm2B_bound
+#check @SolarMHSVirial.shorBound_le
+#print axioms SolarMHSVirial.shorBound_le
 
-#check @SolarMHSVirial.thm2B_schur_lmi
-#print axioms SolarMHSVirial.thm2B_schur_lmi
+#check @SolarMHSVirial.slack_zero_iff
+#print axioms SolarMHSVirial.slack_zero_iff
 
-#check @SolarMHSVirial.thm2B_concave
-#print axioms SolarMHSVirial.thm2B_concave
+#check @SolarMHSVirial.shor_convex
+#print axioms SolarMHSVirial.shor_convex
 
-#check @SolarMHSVirial.eq11p_weyl_taylor
-#print axioms SolarMHSVirial.eq11p_weyl_taylor
+#check @SolarMHSVirial.schurBound_le_shorBound
+#print axioms SolarMHSVirial.schurBound_le_shorBound
 
-#check @SolarMHSVirial.thm2C_opnorm
-#print axioms SolarMHSVirial.thm2C_opnorm
+#check @SolarMHSVirial.shor_hierarchy
+#print axioms SolarMHSVirial.shor_hierarchy
 
-#check @SolarMHSVirial.thm2C_weak_identity
-#print axioms SolarMHSVirial.thm2C_weak_identity
+#check @SolarMHSVirial.slack_as_pressure
+#print axioms SolarMHSVirial.slack_as_pressure
 
-#check @SolarMHSVirial.thm2C_flow_bound
-#print axioms SolarMHSVirial.thm2C_flow_bound
+#check @SolarMHSVirial.pressure_as_slack
+#print axioms SolarMHSVirial.pressure_as_slack
 
-#check @SolarMHSVirial.thm3_objective_nonneg
-#print axioms SolarMHSVirial.thm3_objective_nonneg
+#check @SolarMHSVirial.unpinned_layer
+#print axioms SolarMHSVirial.unpinned_layer
 
-#check @SolarMHSVirial.thm3_physical
-#print axioms SolarMHSVirial.thm3_physical
+#check @SolarMHSVirial.unpinned_collapse
+#print axioms SolarMHSVirial.unpinned_collapse
 
-#check @SolarMHSVirial.thm3_rank_one
-#print axioms SolarMHSVirial.thm3_rank_one
+#check @SolarMHSVirial.pinned_no_collapse
+#print axioms SolarMHSVirial.pinned_no_collapse
 
-#check @SolarMHSVirial.thm3_counterexample
-#print axioms SolarMHSVirial.thm3_counterexample
+#check @SolarMHSVirial.pinned_layer
+#print axioms SolarMHSVirial.pinned_layer
 
-#check @SolarMHSVirial.thm3_pinned_identity
-#print axioms SolarMHSVirial.thm3_pinned_identity
+#check @SolarMHSVirial.noisy_slack
+#print axioms SolarMHSVirial.noisy_slack
 
-#check @SolarMHSVirial.thm3_dual_pointwise
-#print axioms SolarMHSVirial.thm3_dual_pointwise
+#check @SolarMHSVirial.noise_expansion
+#print axioms SolarMHSVirial.noise_expansion
 
-#check @SolarMHSVirial.thm3_weak_duality
-#print axioms SolarMHSVirial.thm3_weak_duality
+#check @SolarMHSVirial.noise_covariance
+#print axioms SolarMHSVirial.noise_covariance
 
-#check @SolarMHSVirial.thm3_J_ge_closedForm
-#print axioms SolarMHSVirial.thm3_J_ge_closedForm
+#check @SolarMHSVirial.uniform_covariance_cancels
+#print axioms SolarMHSVirial.uniform_covariance_cancels
 
-#check @SolarMHSVirial.cor3A_split
-#print axioms SolarMHSVirial.cor3A_split
+#check @SolarMHSVirial.cross_covariance_bound
+#print axioms SolarMHSVirial.cross_covariance_bound
 
-#check @SolarMHSVirial.cor3A_peff_psd
-#print axioms SolarMHSVirial.cor3A_peff_psd
+#check @SolarMHSVirial.correlation_le_opNorm
+#print axioms SolarMHSVirial.correlation_le_opNorm
 
-#check @SolarMHSVirial.cor3A_peff_rank1
-#print axioms SolarMHSVirial.cor3A_peff_rank1
+#check @SolarMHSVirial.correlation_components_not_enough
+#print axioms SolarMHSVirial.correlation_components_not_enough
 
-#check @SolarMHSVirial.cor3A_isotropic
-#print axioms SolarMHSVirial.cor3A_isotropic
+#check @SolarMHSVirial.noiseCov_rank
+#print axioms SolarMHSVirial.noiseCov_rank
 
-#check @SolarMHSVirial.cor3A_1i
-#print axioms SolarMHSVirial.cor3A_1i
+#check @SolarMHSVirial.zRaw_eq
+#print axioms SolarMHSVirial.zRaw_eq
 
-#check @SolarMHSVirial.cor3A_1ii_slack
-#print axioms SolarMHSVirial.cor3A_1ii_slack
+#check @SolarMHSVirial.linear_noise_law
+#print axioms SolarMHSVirial.linear_noise_law
 
-#check @SolarMHSVirial.cor3A_1ii_stress
-#print axioms SolarMHSVirial.cor3A_1ii_stress
+#check @SolarMHSVirial.gaussian_guard
+#print axioms SolarMHSVirial.gaussian_guard
 
-#check @SolarMHSVirial.cor3A_1ii_collapse
-#print axioms SolarMHSVirial.cor3A_1ii_collapse
+#check @SolarMHSVirial.chi_deviation_le
+#print axioms SolarMHSVirial.chi_deviation_le
 
-#check @SolarMHSVirial.cor3A_2_pinning
-#print axioms SolarMHSVirial.cor3A_2_pinning
-
-#check @SolarMHSVirial.cor3A_2_noisy
-#print axioms SolarMHSVirial.cor3A_2_noisy
-
-#check @SolarMHSVirial.thm4_expansion
-#print axioms SolarMHSVirial.thm4_expansion
-
-#check @SolarMHSVirial.thm4_zero_mean
-#print axioms SolarMHSVirial.thm4_zero_mean
-
-#check @SolarMHSVirial.thm4_cross_cov
-#print axioms SolarMHSVirial.thm4_cross_cov
-
-#check @SolarMHSVirial.thm4_guard
-#print axioms SolarMHSVirial.thm4_guard
-
-#check @SolarMHSVirial.thm4_guard_gaussian
-#print axioms SolarMHSVirial.thm4_guard_gaussian
-
-#check @SolarMHSVirial.thm4_numerics
-#print axioms SolarMHSVirial.thm4_numerics
-
+#check @SolarMHSVirial.split_standard_gaussian
+#print axioms SolarMHSVirial.split_standard_gaussian

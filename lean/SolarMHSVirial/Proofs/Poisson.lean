@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import SolarMHSVirial.Proofs.Kernel
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
@@ -11,13 +11,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
+/-!
+# The mass of the Poisson kernel in the plane
+-/
+
 @[expose] public section
 noncomputable section
 
 namespace SolarMHSVirial
 open MeasureTheory Matrix Real Filter Topology
 
-namespace Cutout
+namespace PotentialField
 open Set
 
 /-- Unnormalized planar Poisson kernel of a source at height z. -/
@@ -75,5 +79,5 @@ theorem poissonIntegrable {z : ℝ} (hz : 0 < z) (a : Plane) :
     Integrable (fun s => poisson z (s - a)) :=
   Integrable.of_integral_ne_zero (by rw [massAt hz]; positivity)
 
-end Cutout
+end PotentialField
 end SolarMHSVirial

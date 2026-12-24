@@ -1,5 +1,42 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
-public import SolarMHSVirial.Paper.Statements
+public import SolarMHSVirial.Defs
+public import SolarMHSVirial.Proofs.Auxiliary
+public import SolarMHSVirial.Main.ArcadeBound
+public import SolarMHSVirial.Main.BoxIdentity
+public import SolarMHSVirial.Main.Cavity
+public import SolarMHSVirial.Main.CavityField
+public import SolarMHSVirial.Main.Decomposition
+public import SolarMHSVirial.Main.Edge
+public import SolarMHSVirial.Main.Examples
+public import SolarMHSVirial.Main.ExteriorShear
+public import SolarMHSVirial.Main.Flow
+public import SolarMHSVirial.Main.Hierarchy
+public import SolarMHSVirial.Main.LinearArcade
+public import SolarMHSVirial.Main.NoiseExpansion
+public import SolarMHSVirial.Main.NoiseGuard
+public import SolarMHSVirial.Main.NoiseLaw
+public import SolarMHSVirial.Main.Pinning
+public import SolarMHSVirial.Main.PixelArray
+public import SolarMHSVirial.Main.Pixels
+public import SolarMHSVirial.Main.PlaneBound
+public import SolarMHSVirial.Main.QuadraticBound
+public import SolarMHSVirial.Main.Schur
+public import SolarMHSVirial.Main.Trace
+public import SolarMHSVirial.Main.WeakIdentity
+public import SolarMHSVirial.Proofs.GaussianGuard
+public import SolarMHSVirial.Proofs.Harmonic
+public import SolarMHSVirial.Proofs.Jump
+public import SolarMHSVirial.Proofs.Kernel
+public import SolarMHSVirial.Proofs.Kernels
+public import SolarMHSVirial.Proofs.Lemma0Sec2
+public import SolarMHSVirial.Proofs.Poisson
+public import SolarMHSVirial.Proofs.ShearBox
+public import SolarMHSVirial.Proofs.ShearFlow
+public import SolarMHSVirial.Proofs.ShearLayer
+public import SolarMHSVirial.Proofs.ShearMatrix
+public import SolarMHSVirial.Proofs.ShearScalar
+public import SolarMHSVirial.Proofs.ShearWitness
+public import SolarMHSVirial.Proofs.Thm1
+public import SolarMHSVirial.Proofs.Thm4

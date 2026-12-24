@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.Analysis.Calculus.Deriv.Prod
@@ -10,10 +10,7 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
 /-!
-# Theorem 4: the discrete boundary observable under noise
-
-Proofs of the Theorem 4 rows: the exact noise expansion of `gHat`, the zero mean of the
-horizontal test field, the cross-covariance bound, the chi-square guard and the printed numbers.
+# The boundary functional under noise: expansion and mean value
 -/
 
 @[expose] public section
@@ -125,142 +122,5 @@ theorem thm4_zero_mean_proof (x0 x1 y0 y1 : ℝ) (hx : x0 ≤ x1) (hy : y0 ≤ y
         (hbx y hyI).2, (hbx y hyI).1, sub_self]
     rw [intervalIntegral.integral_congr hin]
     simp
-
-/-! ## Theorem 4(1)(ii): cross-covariance bound -/
-
-theorem thm4_cross_cov_proof {ι : Type*} [Fintype ι] (a b σH σz ρj : ι → ℝ) (ρ : ℝ)
-    (hρ : ∀ j, |ρj j| ≤ ρ) (hVH : 0 < ∑ j, (a j * σH j) ^ 2) :
-    |2 * ∑ j, a j * ρj j * σH j * σz j * b j| / (∑ j, (a j * σH j) ^ 2 + ∑ j, (b j * σz j) ^ 2) ≤
-      2 * ρ * Real.sqrt ((∑ j, (b j * σz j) ^ 2) / ∑ j, (a j * σH j) ^ 2) /
-        (1 + (∑ j, (b j * σz j) ^ 2) / ∑ j, (a j * σH j) ^ 2) := by
-  have hne : Nonempty ι := by
-    by_contra h
-    rw [not_nonempty_iff] at h
-    simp at hVH
-  obtain ⟨j0⟩ := hne
-  have hρ0 : 0 ≤ ρ := (abs_nonneg _).trans (hρ j0)
-  set VH := ∑ j, (a j * σH j) ^ 2 with hVHdef
-  set Vz := ∑ j, (b j * σz j) ^ 2 with hVzdef
-  have hVz : 0 ≤ Vz := Finset.sum_nonneg (fun j _ => sq_nonneg _)
-  set S := ∑ j, |a j * σH j| * |b j * σz j| with hSdef
-  have hS0 : 0 ≤ S := Finset.sum_nonneg (fun j _ => mul_nonneg (abs_nonneg _) (abs_nonneg _))
-  have hCS : S ^ 2 ≤ VH * Vz := by
-    have h := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun j => |a j * σH j|)
-      (fun j => |b j * σz j|)
-    simpa only [sq_abs] using h
-  have hT : |2 * ∑ j, a j * ρj j * σH j * σz j * b j| ≤ 2 * ρ * S := by
-    rw [abs_mul, abs_two, mul_assoc]
-    gcongr
-    calc |∑ j, a j * ρj j * σH j * σz j * b j|
-        ≤ ∑ j, |a j * ρj j * σH j * σz j * b j| := Finset.abs_sum_le_sum_abs _ _
-      _ = ∑ j, |ρj j| * (|a j * σH j| * |b j * σz j|) := by
-          refine Finset.sum_congr rfl (fun j _ => ?_)
-          rw [show a j * ρj j * σH j * σz j * b j = ρj j * ((a j * σH j) * (b j * σz j)) by ring,
-            abs_mul, abs_mul]
-      _ ≤ ∑ j, ρ * (|a j * σH j| * |b j * σz j|) := by
-          gcongr with j
-          exact hρ j
-      _ = ρ * S := by rw [Finset.mul_sum]
-  have hq0 : 0 ≤ Vz / VH := div_nonneg hVz hVH.le
-  have hSq : S ≤ Real.sqrt (Vz / VH) * VH := by
-    have h1 : Real.sqrt (Vz / VH) * VH = Real.sqrt (VH * Vz) := by
-      rw [show VH * Vz = (Vz / VH) * VH ^ 2 by field_simp, Real.sqrt_mul hq0,
-        Real.sqrt_sq hVH.le]
-    rw [h1]
-    exact Real.le_sqrt_of_sq_le hCS
-  have hden : 0 < VH + Vz := by linarith
-  have hden' : 0 < 1 + Vz / VH := by linarith
-  have hR : 2 * ρ * Real.sqrt (Vz / VH) / (1 + Vz / VH) =
-      2 * ρ * (Real.sqrt (Vz / VH) * VH) / (VH + Vz) := by
-    rw [div_eq_div_iff hden'.ne' hden.ne']
-    field_simp
-  rw [hR]
-  apply div_le_div_of_nonneg_right _ hden.le
-  calc _ ≤ 2 * ρ * S := hT
-    _ ≤ 2 * ρ * (Real.sqrt (Vz / VH) * VH) := by gcongr
-
-/-! ## Theorem 4(2): the chi-square guard -/
-
-theorem thm4_guard_proof {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
-    (X : Ω → ℝ) (r K : ℕ) (hrK : r ≤ K)
-    (hLM : ∀ x : ℝ, 0 < x →
-      P {ω | (r : ℝ) + 2 * Real.sqrt (r * x) + 2 * x ≤ X ω ^ 2} ≤ ENNReal.ofReal (Real.exp (-x)))
-    (z : ℝ) (hz : 0 ≤ z) :
-    P {ω | Real.sqrt K + z ≤ X ω} ≤ ENNReal.ofReal (Real.exp (-z ^ 2 / 2)) := by
-  rcases hz.lt_or_eq with hzpos | hz0
-  · have hx : 0 < z ^ 2 / 2 := by positivity
-    have hsub : {ω | Real.sqrt K + z ≤ X ω} ⊆
-        {ω | (r : ℝ) + 2 * Real.sqrt (r * (z ^ 2 / 2)) + 2 * (z ^ 2 / 2) ≤ X ω ^ 2} := by
-      intro ω hω
-      simp only [Set.mem_ofPred_eq] at hω ⊢
-      have hK0 : (0 : ℝ) ≤ K := Nat.cast_nonneg K
-      have hsK : Real.sqrt K ^ 2 = K := Real.sq_sqrt hK0
-      have hsK0 : 0 ≤ Real.sqrt K := Real.sqrt_nonneg _
-      have hrK' : (r : ℝ) ≤ K := by exact_mod_cast hrK
-      have hr0 : (0 : ℝ) ≤ r := Nat.cast_nonneg r
-      have h1 : Real.sqrt (r * (z ^ 2 / 2)) ≤ z * Real.sqrt K := by
-        rw [Real.sqrt_le_left (by positivity), mul_pow, hsK]
-        nlinarith [sq_nonneg z]
-      have h2 : (Real.sqrt K + z) ^ 2 ≤ X ω ^ 2 := pow_le_pow_left₀ (by positivity) hω 2
-      nlinarith
-    calc P {ω | Real.sqrt K + z ≤ X ω}
-        ≤ P {ω | (r : ℝ) + 2 * Real.sqrt (r * (z ^ 2 / 2)) + 2 * (z ^ 2 / 2) ≤ X ω ^ 2} :=
-          measure_mono hsub
-      _ ≤ ENNReal.ofReal (Real.exp (-(z ^ 2 / 2))) := hLM _ hx
-      _ = ENNReal.ofReal (Real.exp (-z ^ 2 / 2)) := by rw [neg_div]
-  · subst hz0
-    have h1 : Real.exp (-(0 : ℝ) ^ 2 / 2) = 1 := by norm_num
-    rw [h1, ENNReal.ofReal_one]
-    exact prob_le_one
-
-/-! ## Theorem 4: printed numbers -/
-
-/-- `e^{−25/2}` squared times `e^{25}` is `1`. -/
-lemma thm4_exp_sq_mul :
-    Real.exp (-(5 : ℝ) ^ 2 / 2) ^ 2 * Real.exp 1 ^ 25 = 1 := by
-  rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_add]
-  norm_num
-
-theorem thm4_numerics_proof :
-    (0.00516 : ℝ) < 1.00258 ^ 2 - 1 ∧ (1.00258 : ℝ) ^ 2 - 1 < 0.00517 ∧
-      (0.115 : ℝ) < 2 * 0.833 * Real.sqrt (1.00258 ^ 2 - 1) / (1 + (1.00258 ^ 2 - 1)) ∧
-      2 * 0.833 * Real.sqrt (1.00258 ^ 2 - 1) / (1 + (1.00258 ^ 2 - 1)) < (0.125 : ℝ) ∧
-      (3.65e-6 : ℝ) < Real.exp (-(5 : ℝ) ^ 2 / 2) ∧ Real.exp (-(5 : ℝ) ^ 2 / 2) < 3.75e-6 ∧
-      (2.925 : ℝ) < Real.sqrt 48 - 4 ∧ Real.sqrt 48 - 4 < 2.935 := by
-  have hs1 : (0.0718 : ℝ) < Real.sqrt (1.00258 ^ 2 - 1) := by
-    rw [Real.lt_sqrt (by norm_num)]; norm_num
-  have hs2 : Real.sqrt (1.00258 ^ 2 - 1) < (0.072 : ℝ) := by
-    rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  have hpos : (0 : ℝ) < 1 + (1.00258 ^ 2 - 1) := by norm_num
-  generalize Real.sqrt (1.00258 ^ 2 - 1) = s at hs1 hs2 ⊢
-  have ht : 0 < Real.exp (-(5 : ℝ) ^ 2 / 2) := Real.exp_pos _
-  have hE := thm4_exp_sq_mul
-  have hlo : (2.7182818283 : ℝ) ^ 25 < Real.exp 1 ^ 25 :=
-    pow_lt_pow_left₀ Real.exp_one_gt_d9 (by norm_num) (by norm_num)
-  have hhi : Real.exp 1 ^ 25 < (2.7182818286 : ℝ) ^ 25 :=
-    pow_lt_pow_left₀ Real.exp_one_lt_d9 (by positivity) (by norm_num)
-  generalize Real.exp (-(5 : ℝ) ^ 2 / 2) = t at ht hE ⊢
-  generalize Real.exp 1 ^ 25 = F at hE hlo hhi
-  have hF : 0 < F := lt_trans (by norm_num) hlo
-  have ht2 : t ^ 2 = 1 / F := by rw [eq_div_iff hF.ne']; exact hE
-  have h48a : (6.925 : ℝ) < Real.sqrt 48 := by
-    rw [Real.lt_sqrt (by norm_num)]; norm_num
-  have h48b : Real.sqrt 48 < (6.935 : ℝ) := by
-    rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  refine ⟨by norm_num, by norm_num, ?_, ?_, ?_, ?_, by linarith, by linarith⟩
-  · rw [lt_div_iff₀ hpos]
-    norm_num at hs1 ⊢
-    linarith
-  · rw [div_lt_iff₀ hpos]
-    norm_num at hs2 ⊢
-    linarith
-  · refine lt_of_pow_lt_pow_left₀ 2 ht.le ?_
-    rw [ht2, lt_div_iff₀ hF]
-    calc (3.65e-6 : ℝ) ^ 2 * F < (3.65e-6 : ℝ) ^ 2 * (2.7182818286 : ℝ) ^ 25 := by gcongr
-      _ ≤ 1 := by norm_num
-  · refine lt_of_pow_lt_pow_left₀ 2 (by norm_num) ?_
-    rw [ht2, div_lt_iff₀ hF]
-    calc (1 : ℝ) ≤ (3.75e-6 : ℝ) ^ 2 * (2.7182818283 : ℝ) ^ 25 := by norm_num
-      _ < (3.75e-6 : ℝ) ^ 2 * F := by gcongr
 
 end SolarMHSVirial

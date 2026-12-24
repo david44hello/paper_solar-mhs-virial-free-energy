@@ -1,12 +1,16 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 import Mathlib.Probability.Moments.Basic
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# The tail of the length of a standard Gaussian vector
+-/
 
 @[expose] public section
 noncomputable section

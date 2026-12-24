@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
@@ -284,20 +284,6 @@ theorem kern_gzCorner_tendsto (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     simpa only [div_eq_mul_inv] using this
   exact (tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp h3
 
-theorem lem0_3_self_pixel_proof (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
-    (∀ z, 0 < z → Gx (-a) a (-b) b z = 0 ∧ Gy (-a) a (-b) b z = 0) ∧
-      Tendsto (fun z => Gz (-a) a (-b) b z) (𝓝[>] 0) (𝓝 1) := by
-  refine ⟨fun z _ => ⟨?_, ?_⟩, ?_⟩
-  · simp only [Gx, neg_sq, sub_self, mul_zero]
-  · simp only [Gy, neg_sq, sub_self, mul_zero]
-  · have hfun : (fun z => Gz (-a) a (-b) b z) = fun z => (2 / π) * gzCorner a b z := by
-      funext z
-      simp only [Gz, kern_gzCorner_neg_left, kern_gzCorner_neg_right, neg_neg]
-      ring
-    rw [hfun]
-    have h := (kern_gzCorner_tendsto a b ha hb).const_mul (2 / π)
-    rwa [show 2 / π * (π / 2) = (1 : ℝ) by field_simp] at h
-
 /-! ### Self-cell slope integral -/
 
 theorem kern_slope_cont (u : ℝ) (hu : u ≠ 0) :
@@ -371,15 +357,6 @@ theorem kern_slope_integral (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
       ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun u _ => hd u)
     ((kern_slope_outer_cont b hb).intervalIntegrable _ _), neg_div, arsinh_neg]
-  ring
-
-theorem lem0_3_self_slope_proof (dx dy dBz : ℝ) (hx : 0 < dx) (hy : 0 < dy) :
-    -(dBz / (2 * π)) *
-        ∫ q in Set.Icc (-(dx / 2)) (dx / 2) ×ˢ Set.Icc (-(dy / 2)) (dy / 2),
-          q.1 ^ 2 / (q.1 ^ 2 + q.2 ^ 2) ^ (3 / 2 : ℝ) =
-      -(dy / π) * arsinh (dx / dy) * dBz := by
-  rw [kern_slope_integral (dx / 2) (dy / 2) (by positivity) (by positivity),
-    show dx / 2 / (dy / 2) = dx / dy by field_simp]
   ring
 
 end SolarMHSVirial

@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Tactic.Linarith
@@ -10,6 +10,10 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
+
+/-!
+# Schur complements and the moment matrix
+-/
 
 @[expose] public section
 noncomputable section
@@ -237,28 +241,5 @@ theorem frobTrace (T S : Mat3) (hs : S.IsSymm) :
   apply Finset.sum_congr rfl
   intro j _
   rw [mul_comm, show S j i = S i j from congrFun (congrFun hs.eq i) j]
-
-/-- Contracting with a horizontal, trace-free test removes the unknown
-gas pressure, the isotropic terms in both stresses and vertical gravity. -/
-theorem pressureFreeVolume (Q S : Mat3) (P w : Vec3) (p ρ g : ℝ)
-    (hs : S.IsSymm) (ht : S.trace = 0) (hz : w 2 = 0) :
-    frob (liftedStress Q - maxwellStress P - p • (1 : Mat3)) S +
-      ρ * g * (w ⬝ᵥ zhat) = (1 / (4 * π)) * SolarMHSVirial.Shear.contraction P S Q := by
-  have hw : w ⬝ᵥ zhat = 0 := by simp [dotProduct, zhat, Fin.sum_univ_three, hz]
-  rw [frobTrace _ _ hs, hw]
-  simp only [liftedStress, maxwellStress, Matrix.mul_sub, Matrix.mul_smul,
-    Matrix.mul_one, trace_sub, trace_smul, smul_eq_mul, ht, mul_vecMulVec,
-    trace_vecMulVec, dotProduct_comm (S *ᵥ P) P, SolarMHSVirial.Shear.contraction]
-  ring
-
-/-- Exact pinning of the horizontal traction recovers the boundary shear. -/
-theorem pressureFreeBoundary (Q : Mat3) (P B w : Vec3) (p : ℝ)
-    (h0 : Q 0 2 = B 0 * B 2) (h1 : Q 1 2 = B 1 * B 2)
-    (hb : P 2 = B 2) (hw : w 2 = 0) :
-    w ⬝ᵥ (liftedStress Q - maxwellStress P - p • (1 : Mat3)) *ᵥ zhat =
-    1 / (4 * π) * (w ⬝ᵥ (B - P)) * B 2 := by
-  simp [dotProduct, mulVec, zhat, Fin.sum_univ_three, liftedStress,
-    maxwellStress, vecMulVec_apply, Matrix.one_apply, h0, h1, hb, hw]
-  ring
 
 end SolarMHSVirial

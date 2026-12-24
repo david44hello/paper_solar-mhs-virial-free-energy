@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
-"""Check the axiom dependencies of declarations in CLAIM_MAP.tsv."""
+"""Check the kernel dependencies of declarations in CLAIM_MAP.tsv."""
 
 import argparse
 import csv
+import json
 import os
 from pathlib import Path
 import re
@@ -12,13 +13,10 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
+LIBRARIES = ("SolarMHSVirial",)
 PERMITTED = {"propext", "Classical.choice", "Quot.sound"}
 FORBIDDEN = re.compile(
     r"\b(?:sorry|admit|sorryAx|axiom|native_decide|unsafe|extern|implemented_by|csimp|"
-    r"debug\.skipKernelTC|Lean\.ofReduceBool|Lean\.trustCompiler)\b|\bdecide\s+\+native\b"
-)
-FORBIDDEN_CHALLENGE = re.compile(
-    r"\b(?:admit|sorryAx|axiom|native_decide|unsafe|extern|implemented_by|csimp|"
     r"debug\.skipKernelTC|Lean\.ofReduceBool|Lean\.trustCompiler)\b|\bdecide\s+\+native\b"
 )
 IDENT = r"[^\W\d][\w']*"
@@ -33,8 +31,32 @@ def fail_walk(error):
     raise error
 
 
+def check_openings(source, targets):
+    """Verify RegistryChallenge.lean has exactly one intentional sorry per compared theorem."""
+    marks = re.finditer(r"^(?:namespace (?P<space>\S+)|end (?P<end>\S+)|(?:theorem|lemma) (?P<name>[\w.']+))", source, re.MULTILINE)
+    spaces, matches = [], []
+    for mark in marks:
+        if mark["space"]:
+            spaces.append(mark["space"])
+        elif mark["end"]:
+            if spaces and spaces[-1] == mark["end"]:
+                spaces.pop()
+        else:
+            matches.append((mark, ".".join([*spaces, mark["name"]])))
+    ends = [match.start() for match, _ in matches[1:]] + [len(source)]
+    names = []
+    for (match, name), end in zip(matches, ends):
+        body = source[match.start():end]
+        if re.search(r"\bsorry\b", body):
+            if len(re.findall(r":=\s*by\s+sorry\b", body)) != 1:
+                raise ValueError(f"Unexpected proof opening in {name}")
+            names.append(name)
+    if names != targets or len(re.findall(r"\bsorry\b", source)) != len(targets):
+        raise ValueError("Challenge openings differ from the ordered comparison targets")
+
+
 def scan_sources():
-    """Scan local Lean files, including comments, strings and hidden files."""
+    """Scan local Lean files, allowing intentional sorry openings ONLY in RegistryChallenge.lean."""
     violations = []
     for folder, dirs, files in os.walk(ROOT, onerror=fail_walk):
         dirs[:] = sorted(d for d in dirs if d not in {".git", ".lake"})
@@ -43,9 +65,17 @@ def scan_sources():
                 continue
             path = Path(folder) / filename
             rel = path.relative_to(ROOT).as_posix()
-            pattern = FORBIDDEN_CHALLENGE if rel == "RegistryChallenge.lean" else FORBIDDEN
             source = path.read_text(encoding="utf-8")
-            for match in pattern.finditer(source):
+            challenge = rel == "RegistryChallenge.lean"
+            if challenge:
+                config = json.loads((ROOT / "comparator.json").read_text(encoding="utf-8"))
+                names = config["theorem_names"]
+                if names != list(read_claims()[0]) or config.get("definition_names"):
+                    raise ValueError("Unexpected comparison names or open definitions")
+                check_openings(source, names)
+            for match in FORBIDDEN.finditer(source):
+                if challenge and match.group() == "sorry":
+                    continue
                 line = source.count("\n", 0, match.start()) + 1
                 violations.append(f"{rel}:{line}: {match.group()}")
     if violations:
@@ -82,14 +112,11 @@ def read_claims():
 
 
 def library_modules():
-    sources = sorted((ROOT / "SolarMHSVirial").rglob("*.lean"))
-    if not sources or not (ROOT / "SolarMHSVirial.lean").is_file():
-        raise ValueError("Missing SolarMHSVirial library sources")
-    modules = ["SolarMHSVirial"]
-    if (ROOT / "RegistrySolution.lean").is_file():
-        modules.append("RegistrySolution")
-    base = ROOT / "SolarMHSVirial"
-    for path in sorted(base.rglob("*.lean")):
+    sources = [path for library in LIBRARIES for path in sorted((ROOT / library).rglob("*.lean"))]
+    if not sources or not all((ROOT / f"{root}.lean").is_file() for root in LIBRARIES):
+        raise ValueError("Missing library sources")
+    modules = [*LIBRARIES]
+    for path in sources:
         module = ".".join(path.relative_to(ROOT).with_suffix("").parts)
         if not NAME.fullmatch(module):
             raise ValueError(f"Invalid module name for {path.relative_to(ROOT)}")
@@ -109,8 +136,12 @@ def probe(names):
     if run.returncode:
         sys.stderr.write(run.stdout)
         run.check_returncode()
+    return parse_reports(names, run.stdout)
+
+
+def parse_reports(names, output):
     reports = {}
-    for match in REPORT.finditer(run.stdout):
+    for match in REPORT.finditer(output):
         name, listing = match.groups()
         if name in reports:
             raise ValueError(f"Duplicate axiom report for {name}")
@@ -140,12 +171,40 @@ def markdown(reports, locations, mapped, unmapped):
     return "\n".join(lines) + "\n"
 
 
+def self_test():
+    names = ["Demo.demo"]
+    probe_text = "'Demo.demo' depends on axioms: [propext,\n Quot.sound]"
+    if parse_reports(names, probe_text) != {names[0]: ["Quot.sound", "propext"]}:
+        raise ValueError("Wrapped axiom report failed")
+    for broken in ("", probe_text.replace("propext", "sorryAx"), probe_text + "\n" + probe_text):
+        try:
+            parse_reports(names, broken)
+        except ValueError:
+            continue
+        raise ValueError("Accepted an invalid report")
+    good_challenge = "namespace Demo\ntheorem demo : True := by sorry\n"
+    check_openings(good_challenge, names)
+    check_openings("namespace Demo\nnamespace Inner\nend Inner\ntheorem demo : True := by sorry\nend Demo\n", names)
+    for bad in ("namespace Demo\ntheorem demo : True := by sorry\ntheorem extra : True := by sorry\n",
+                "namespace Demo\ndef oops : True := by sorry\ntheorem demo : True := by sorry\n"):
+        try:
+            check_openings(bad, names)
+        except ValueError:
+            continue
+        raise ValueError("Accepted an invalid challenge opening")
+    print("PASS Axiom report and challenge-opening controls.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--scan", action="store_true", help="check sources and claim-map format before building")
     modes.add_argument("--markdown", action="store_true", help="print the verified audit as Markdown")
+    modes.add_argument("--test", action="store_true", help="check the report parser")
     args = parser.parse_args()
+    if args.test:
+        self_test()
+        return
     locations, mapped, unmapped = read_claims()
     if args.scan:
         scan_sources()
@@ -158,7 +217,7 @@ def main():
     if (ROOT / "AUDIT.md").read_bytes() != report.encode("utf-8"):
         raise ValueError("AUDIT.md differs from Lean's reports. Inspect python3 scripts/audit.py --markdown")
     print(f"Audited {len(locations)} distinct declarations across {mapped} mapped rows ({unmapped} unmapped).")
-    print("PASS Published AUDIT.md matches the permitted axiom reports.")
+    print("PASS AUDIT.md matches the permitted axiom reports.")
 
 
 if __name__ == "__main__":

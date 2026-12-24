@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
@@ -9,6 +9,10 @@ import Mathlib.Tactic.Ring
 import Mathlib.Algebra.QuadraticDiscriminant
 public import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Tactic.FinCases
+
+/-!
+# Scalar inequalities behind the bounds (8) and (9)
+-/
 
 @[expose] public section
 noncomputable section

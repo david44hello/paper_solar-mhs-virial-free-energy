@@ -1,2 +1,4 @@
 .lake/
-.internal/
+Audit.lean
+*.log
+__pycache__/

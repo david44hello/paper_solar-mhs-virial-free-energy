@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.Analysis.SpecificLimits.Normed
@@ -12,199 +12,20 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import Mathlib.Topology.Order.IntermediateValue
 
 /-!
-# Theorem 1 (radial cavity profile)
+# The first positive root of `j₂`
 
-* `thm1_bessel_identity_proof`: `u j₀(u) − 3 j₁(u) = −u j₂(u)`.
-* `thm1_ode_proof`: the regular radial solution solves the radial ODE and vanishes at `0⁺`.
-* `thm1_boundary_proof`: the two boundary conditions at `r = R`.
-* `thm1_eq6_proof`: the profile (6) is the regular solution with the fitted constant.
-* `thm1_first_root_proof`: the first positive root `u₁ ≈ 5.763459` of `j₂`.
-
-The first-root proof uses `f(u) = u³ j₂(u) = (3 − u²) sin u − 3u cos u`, with
-`f' = u g`, `g(u) = sin u − u cos u`, `g' = u sin u`: `f > 0` on `(0, π]` (monotonicity),
-`f > 0` on `[π, 3π/2]` (signs), `f` strictly decreasing on `[3π/2, 2π]`; the sign change of
-`f` across `[5.763459, 5.76346]` is certified by alternating Taylor partial sums of
-`sin`/`cos` at rational points after reduction by `2π` with Mathlib's bounds on `π`.
+The proof uses `f(u) = u³ j₂(u) = (3 - u²) sin u - 3u cos u`, with `f' = u g`, `g(u) = sin u - u cos u`, `g' = u sin u`. So `f > 0` on
+`(0, π]` (monotone) and on `[π, 3π/2]` (signs), and `f` decreases strictly on `[3π/2, 2π]`. The change of sign between `5.763459` and
+`5.76346` follows from alternating Taylor sums of `sin` and `cos` at rational points, after a shift by `2π` and with the bounds of
+Mathlib on `π`.
 -/
 
 @[expose] public section
 namespace SolarMHSVirial
 open Matrix Real MeasureTheory Filter Topology
 
-/-! ## Bessel identity -/
-
-theorem thm1_bessel_identity_proof (u : ℝ) (hu : u ≠ 0) :
-    u * sj0 u - 3 * sj1 u = -(u * sj2 u) := by
-  unfold sj0 sj1 sj2
-  field_simp
-  ring
-
-/-! ## The radial ODE -/
-
-/-- Closed form of `r j₁(α r)` for `r ≠ 0`. -/
-noncomputable def thm1Psi (α r : ℝ) : ℝ :=
-  Real.sin (α * r) / (α ^ 2 * r) - Real.cos (α * r) / α
-
-/-- First derivative of `thm1Psi α` (for `r ≠ 0`). -/
-noncomputable def thm1Psi1 (α r : ℝ) : ℝ :=
-  Real.cos (α * r) / (α * r) - Real.sin (α * r) / (α ^ 2 * r ^ 2) + Real.sin (α * r)
-
-/-- Second derivative of `thm1Psi α` (for `r ≠ 0`). -/
-noncomputable def thm1Psi2 (α r : ℝ) : ℝ :=
-  -Real.sin (α * r) / r - 2 * Real.cos (α * r) / (α * r ^ 2) +
-    2 * Real.sin (α * r) / (α ^ 2 * r ^ 3) + α * Real.cos (α * r)
-
-theorem thm1_r_sj1 (α r : ℝ) (hα : α ≠ 0) (hr : r ≠ 0) : r * sj1 (α * r) = thm1Psi α r := by
-  unfold sj1 thm1Psi
-  field_simp
-
 theorem thm1_hasDerivAt_lin (α r : ℝ) : HasDerivAt (fun y : ℝ => α * y) α r := by
   simpa using (hasDerivAt_id' r).const_mul α
-
-theorem thm1_hasDerivAt_psi (α r : ℝ) (hα : α ≠ 0) (hr : r ≠ 0) :
-    HasDerivAt (thm1Psi α) (thm1Psi1 α r) r := by
-  have hl := thm1_hasDerivAt_lin α r
-  have hd : HasDerivAt (fun y : ℝ => α ^ 2 * y) (α ^ 2) r := thm1_hasDerivAt_lin (α ^ 2) r
-  have h := (hl.sin.div hd (mul_ne_zero (pow_ne_zero 2 hα) hr)).sub (hl.cos.div_const α)
-  unfold thm1Psi
-  convert h using 1
-  unfold thm1Psi1
-  field_simp
-  ring
-
-theorem thm1_hasDerivAt_psi1 (α r : ℝ) (hα : α ≠ 0) (hr : r ≠ 0) :
-    HasDerivAt (thm1Psi1 α) (thm1Psi2 α r) r := by
-  have hl := thm1_hasDerivAt_lin α r
-  have hsq : HasDerivAt (fun y : ℝ => α ^ 2 * y ^ 2) (α ^ 2 * ((2 : ℕ) * r ^ (2 - 1))) r :=
-    (hasDerivAt_pow 2 r).const_mul (α ^ 2)
-  have h := ((hl.cos.div hl (mul_ne_zero hα hr)).sub
-    (hl.sin.div hsq (mul_ne_zero (pow_ne_zero 2 hα) (pow_ne_zero 2 hr)))).add hl.sin
-  unfold thm1Psi1
-  convert h using 1
-  unfold thm1Psi2
-  field_simp
-  ring
-
-theorem thm1_cavityPhi_eq (c0 α C r : ℝ) (hα : α ≠ 0) (hr : r ≠ 0) :
-    cavityPhi c0 α C r = -(4 * π * c0 / α ^ 2) * r ^ 2 + C * thm1Psi α r := by
-  unfold cavityPhi
-  rw [thm1_r_sj1 α r hα hr]
-
-theorem thm1_deriv_cavityPhi (c0 α C r : ℝ) (hα : α ≠ 0) (hr : r ≠ 0) :
-    deriv (cavityPhi c0 α C) r = -(4 * π * c0 / α ^ 2) * (2 * r) + C * thm1Psi1 α r := by
-  have heq : cavityPhi c0 α C =ᶠ[𝓝 r]
-      fun y => -(4 * π * c0 / α ^ 2) * y ^ 2 + C * thm1Psi α y :=
-    (eventually_ne_nhds hr).mono fun y hy => thm1_cavityPhi_eq c0 α C y hα hy
-  rw [heq.deriv_eq]
-  have h : HasDerivAt (fun y => -(4 * π * c0 / α ^ 2) * y ^ 2 + C * thm1Psi α y)
-      (-(4 * π * c0 / α ^ 2) * ((2 : ℕ) * r ^ (2 - 1)) + C * thm1Psi1 α r) r :=
-    ((hasDerivAt_pow 2 r).const_mul (-(4 * π * c0 / α ^ 2))).add
-      ((thm1_hasDerivAt_psi α r hα hr).const_mul C)
-  rw [h.deriv]
-  push_cast
-  ring
-
-theorem thm1_deriv2_cavityPhi (c0 α C r : ℝ) (hα : α ≠ 0) (hr : r ≠ 0) :
-    deriv (deriv (cavityPhi c0 α C)) r = -(4 * π * c0 / α ^ 2) * 2 + C * thm1Psi2 α r := by
-  have heq : deriv (cavityPhi c0 α C) =ᶠ[𝓝 r]
-      fun y => -(4 * π * c0 / α ^ 2) * (2 * y) + C * thm1Psi1 α y :=
-    (eventually_ne_nhds hr).mono fun y hy => thm1_deriv_cavityPhi c0 α C y hα hy
-  rw [heq.deriv_eq]
-  have h : HasDerivAt (fun y => -(4 * π * c0 / α ^ 2) * (2 * y) + C * thm1Psi1 α y)
-      (-(4 * π * c0 / α ^ 2) * (2 * 1) + C * thm1Psi2 α r) r :=
-    (((hasDerivAt_id' r).const_mul 2).const_mul (-(4 * π * c0 / α ^ 2))).add
-      ((thm1_hasDerivAt_psi1 α r hα hr).const_mul C)
-  rw [h.deriv]
-  ring
-
-theorem thm1_tendsto (c0 α C : ℝ) (hα : α ≠ 0) :
-    Tendsto (cavityPhi c0 α C) (𝓝[>] 0) (𝓝 0) := by
-  set H : ℝ → ℝ := fun r => Real.sin (α * r) - α * r * Real.cos (α * r) with hH
-  have hHd : HasDerivAt H 0 0 := by
-    have hl := thm1_hasDerivAt_lin α 0
-    have h := hl.sin.sub (hl.mul hl.cos)
-    convert h using 1
-    simp
-  have hs : Tendsto (slope H 0) (𝓝[>] 0) (𝓝 0) :=
-    (hasDerivAt_iff_tendsto_slope.mp hHd).mono_left
-      (nhdsWithin_mono _ fun r (hr : 0 < r) => ne_of_gt hr)
-  have hsq : Tendsto (fun r : ℝ => r ^ 2) (𝓝[>] 0) (𝓝 0) := by
-    have h : Tendsto (fun r : ℝ => r ^ 2) (𝓝 0) (𝓝 ((0 : ℝ) ^ 2)) :=
-      (continuous_pow 2).tendsto 0
-    simpa using h.mono_left nhdsWithin_le_nhds
-  have hlim := (hsq.const_mul (-(4 * π * c0 / α ^ 2))).add
-    ((hs.div_const (α ^ 2)).const_mul C)
-  simp only [mul_zero, zero_div, add_zero] at hlim
-  refine hlim.congr' ?_
-  filter_upwards [self_mem_nhdsWithin] with r (hr : 0 < r)
-  rw [slope_def_field, thm1_cavityPhi_eq c0 α C r hα hr.ne']
-  simp only [hH, mul_zero, Real.sin_zero, zero_mul, sub_zero]
-  unfold thm1Psi
-  field_simp
-
-theorem thm1_ode_proof (c0 α C : ℝ) (hα : α ≠ 0) :
-    (∀ r, 0 < r →
-      deriv (deriv (cavityPhi c0 α C)) r - 2 / r ^ 2 * cavityPhi c0 α C r +
-          α ^ 2 * cavityPhi c0 α C r = -4 * π * c0 * r ^ 2) ∧
-      Tendsto (cavityPhi c0 α C) (𝓝[>] 0) (𝓝 0) := by
-  refine ⟨fun r hr => ?_, thm1_tendsto c0 α C hα⟩
-  rw [thm1_deriv2_cavityPhi c0 α C r hα hr.ne', thm1_cavityPhi_eq c0 α C r hα hr.ne']
-  unfold thm1Psi thm1Psi2
-  have hr0 : r ≠ 0 := hr.ne'
-  field_simp
-  ring
-
-/-! ## Boundary conditions -/
-
-theorem thm1_psi1_eq (α R : ℝ) (hα : α ≠ 0) (hR : R ≠ 0) :
-    thm1Psi1 α R = 2 * sj1 (α * R) - α * R * sj2 (α * R) := by
-  have hb := thm1_bessel_identity_proof (α * R) (mul_ne_zero hα hR)
-  have h : thm1Psi1 α R = α * R * sj0 (α * R) - sj1 (α * R) := by
-    unfold thm1Psi1 sj0 sj1
-    field_simp
-    ring
-  rw [h]
-  linarith
-
-theorem thm1_boundary_proof (c0 α R C : ℝ) (hc0 : c0 ≠ 0) (hα : 0 < α) (hR : 0 < R)
-    (h1 : sj1 (α * R) ≠ 0) :
-    (cavityPhi c0 α C R = 0 ↔ C = 4 * π * c0 * R / (α ^ 2 * sj1 (α * R))) ∧
-      (C = 4 * π * c0 * R / (α ^ 2 * sj1 (α * R)) →
-        (deriv (cavityPhi c0 α C) R = 0 ↔ sj2 (α * R) = 0)) := by
-  have hα0 : α ≠ 0 := hα.ne'
-  have hR0 : R ≠ 0 := hR.ne'
-  constructor
-  · have key : cavityPhi c0 α C R =
-        R / α ^ 2 * (C * (α ^ 2 * sj1 (α * R)) - 4 * π * c0 * R) := by
-      unfold cavityPhi
-      field_simp
-      ring
-    have hne : R / α ^ 2 ≠ 0 := div_ne_zero hR0 (pow_ne_zero 2 hα0)
-    rw [key, mul_eq_zero, or_iff_right hne, sub_eq_zero,
-      eq_div_iff (mul_ne_zero (pow_ne_zero 2 hα0) h1)]
-  · intro hC
-    rw [thm1_deriv_cavityPhi c0 α C R hα0 hR0, thm1_psi1_eq α R hα0 hR0, hC]
-    have key : -(4 * π * c0 / α ^ 2) * (2 * R) +
-          4 * π * c0 * R / (α ^ 2 * sj1 (α * R)) * (2 * sj1 (α * R) - α * R * sj2 (α * R)) =
-        -(4 * π * c0 * R * (α * R) / (α ^ 2 * sj1 (α * R))) * sj2 (α * R) := by
-      field_simp
-      ring
-    have hne : -(4 * π * c0 * R * (α * R) / (α ^ 2 * sj1 (α * R))) ≠ 0 := by
-      have : 4 * π * c0 * R * (α * R) ≠ 0 := by positivity
-      exact neg_ne_zero.mpr (div_ne_zero this (mul_ne_zero (pow_ne_zero 2 hα0) h1))
-    rw [key, mul_eq_zero, or_iff_right hne]
-
-/-! ## Eq. (6) -/
-
-theorem thm1_eq6_proof (c0 R u : ℝ) (hR : 0 < R) (hu : 0 < u) (h1 : sj1 u ≠ 0) :
-    cavityProfile c0 R u = cavityPhi c0 (u / R) (4 * π * c0 * R / ((u / R) ^ 2 * sj1 u)) := by
-  funext r
-  have hR0 : R ≠ 0 := hR.ne'
-  have hu0 : u ≠ 0 := hu.ne'
-  unfold cavityProfile cavityPhi
-  rw [show u / R * r = u * r / R by ring]
-  field_simp
-  ring
 
 /-! ## The first positive root of `j₂` -/
 

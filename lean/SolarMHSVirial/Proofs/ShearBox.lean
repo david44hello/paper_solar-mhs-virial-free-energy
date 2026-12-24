@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Tactic.Ring
@@ -11,6 +11,10 @@ public import SolarMHSVirial.Proofs.ShearMatrix
 public import SolarMHSVirial.Proofs.ShearScalar
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
+
+/-!
+# Integration by parts in a box, and the strain of the test field
+-/
 
 @[expose] public section
 noncomputable section
@@ -238,19 +242,5 @@ theorem thm2A_boundary_terms_proof (Bp b w : Vec3) (p : ℝ) (hw : w 2 = 0) (hb 
   simp [maxwellStress, linStress, dotProduct, mulVec, zhat, Fin.sum_univ_three,
     vecMulVec_apply, Matrix.one_apply, hw, hb]
   ring
-
-theorem thm2A_root_bound_proof (C1 C2 I E : ℝ) (hC1 : 0 ≤ C1) (hC2 : 0 < C2) (hE : 0 ≤ E)
-    (h : |I| ≤ C1 * Real.sqrt E + C2 * E) :
-    closedFormLB C1 C2 I ≤ E ∧ (I ≠ 0 → 0 < closedFormLB C1 C2 I) := by
-  exact SolarMHSVirial.Shear.shearQuadratic hC1 hC2 hE h
-
-theorem thm2A_arcade_proof (W Epot Epol Etor Efree : ℝ) (hEpot : 0 < Epot) (hpol : Epot ≤ Epol)
-    (htor : 0 ≤ Etor) (hW : 0 ≤ W) (hWb : W ≤ 2 * Real.sqrt (Etor * Epol))
-    (hfree : Efree = Epol + Etor - Epot) : arcadeLB W Epot ≤ Efree := by
-  obtain ⟨hlo, hhi⟩ := SolarMHSVirial.Shear.arcadeEnvelope hEpot.le hpol htor hW hWb
-  rw [hfree, add_comm Epol Etor, arcadeLB]
-  split
-  · exact hlo ‹_›
-  · exact hhi (le_of_not_ge ‹_›)
 
 end SolarMHSVirial

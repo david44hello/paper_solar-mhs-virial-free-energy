@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import SolarMHSVirial.Proofs.Kernel
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.FinCases
@@ -9,13 +9,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
+/-!
+# The potential field is free of curl and divergence above the photosphere
+-/
+
 @[expose] public section
 noncomputable section
 
 namespace SolarMHSVirial
 open MeasureTheory Matrix Real Filter Topology
 
-namespace Cutout
+namespace PotentialField
 
 abbrev Differential := Vec3 →L[ℝ] Vec3
 
@@ -110,19 +114,19 @@ theorem stressOfSymmetric {F : Vec3 → Vec3} {x : Vec3}
     ← Finset.mul_sum, show ∑ j, pd F x j j = 0 from ht]
   simp [Matrix.one_apply, hs i]
 
-end Cutout
+end PotentialField
 
 theorem lem0_1_cutout_potential_proof (U : Set (Fin 2 → ℝ)) (_hU : MeasurableSet U)
     (Bz : (Fin 2 → ℝ) → ℝ) (hBz : IntegrableOn Bz U) (r : Vec3) (hr : 0 < r 2) :
     DifferentiableAt ℝ (potFieldOn U Bz) r ∧ div (potFieldOn U Bz) r = 0 ∧
       curl (potFieldOn U Bz) r = 0 ∧
       divMat (fun y => maxwellStress (potFieldOn U Bz y)) r = 0 := by
-  obtain ⟨hd, ht, hc⟩ := Cutout.harmonicField hBz hr
-  refine ⟨hd, ht, hc, Cutout.stressOfSymmetric hd ht ?_⟩
+  obtain ⟨hd, ht, hc⟩ := PotentialField.harmonicField hBz hr
+  refine ⟨hd, ht, hc, PotentialField.stressOfSymmetric hd ht ?_⟩
   intro i j
-  exact sub_eq_zero.mp (Cutout.zeroDerivativeFunctional hBz hr
-    (Cutout.entry i j - Cutout.entry j i) (by
+  exact sub_eq_zero.mp (PotentialField.zeroDerivativeFunctional hBz hr
+    (PotentialField.entry i j - PotentialField.entry j i) (by
       intro v _
-      rw [_root_.sub_apply, Cutout.symmJac v i j, sub_self]))
+      rw [_root_.sub_apply, PotentialField.symmJac v i j, sub_self]))
 
 end SolarMHSVirial

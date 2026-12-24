@@ -1,13 +1,17 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import SolarMHSVirial.Proofs.ShearScalar
 public import SolarMHSVirial.Proofs.ShearMatrix
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.FinCases
+
+/-!
+# Pointwise and integrated bounds from Schur complements
+-/
 
 @[expose] public section
 noncomputable section
@@ -173,12 +177,6 @@ end SolarMHSVirial
 namespace SolarMHSVirial
 open Matrix Real MeasureTheory Filter Topology
 
-theorem thm2B_complete_square_proof (A : Mat3) (hA : A.PosDef) (b q : Vec3) :
-    -(q ⬝ᵥ (A⁻¹ *ᵥ q)) ≤ b ⬝ᵥ (A *ᵥ b) + 2 * (q ⬝ᵥ b) := by
-  have h := SolarMHSVirial.Shear.schurVariation hA q (-b)
-  simp only [mulVec_neg, neg_dotProduct, dotProduct_neg, neg_neg, dotProduct_comm b q] at h
-  linarith
-
 theorem thm2B_pointwise_proof (S : Mat3) (_hS : S.IsSymm) (hA : (1 + (2 : ℝ) • S).PosDef)
     (b Bp : Vec3) :
     -(1 / (2 * π)) * ((S *ᵥ Bp) ⬝ᵥ ((1 + (2 : ℝ) • S)⁻¹ *ᵥ (S *ᵥ Bp))) ≤
@@ -191,26 +189,6 @@ theorem thm2B_pointwise_proof (S : Mat3) (_hS : S.IsSymm) (hA : (1 + (2 : ℝ) �
   field_simp
   linarith
 
-theorem thm2B_bound_proof {α : Type*} [MeasurableSpace α] (μ : Measure α) (bt Bp : α → Vec3)
-    (S : α → Mat3) (hS : ∀ x, (S x).IsSymm) (hA : ∀ x, (1 + (2 : ℝ) • S x).PosDef)
-    (hbb : Integrable (fun x => bt x ⬝ᵥ bt x) μ)
-    (h1 : Integrable (fun x => bt x ⬝ᵥ (S x *ᵥ Bp x)) μ)
-    (h2 : Integrable (fun x => bt x ⬝ᵥ (S x *ᵥ bt x)) μ)
-    (hpen : Integrable (fun x => (S x *ᵥ Bp x) ⬝ᵥ ((1 + (2 : ℝ) • S x)⁻¹ *ᵥ (S x *ᵥ Bp x))) μ)
-    (I : ℝ) (hI : I = -∫ x, ((1 / (2 * π)) * (bt x ⬝ᵥ (S x *ᵥ Bp x)) +
-      (1 / (4 * π)) * (bt x ⬝ᵥ (S x *ᵥ bt x))) ∂μ) :
-    I - (1 / (2 * π)) *
-        ∫ x, (S x *ᵥ Bp x) ⬝ᵥ ((1 + (2 : ℝ) • S x)⁻¹ *ᵥ (S x *ᵥ Bp x)) ∂μ ≤ energy μ bt := by
-  have h := integral_mono (hpen.const_mul (-(1 / (2 * π))))
-    (((hbb.const_mul (1 / (8 * π))).add (h1.const_mul (1 / (2 * π)))).add
-      (h2.const_mul (1 / (4 * π))))
-    (fun x => thm2B_pointwise_proof (S x) (hS x) (hA x) (bt x) (Bp x))
-  rw [integral_add' ((hbb.const_mul _).add (h1.const_mul _)) (h2.const_mul _),
-    integral_add' (hbb.const_mul _) (h1.const_mul _)] at h
-  rw [hI, integral_add (h1.const_mul _) (h2.const_mul _), energy]
-  simp only [integral_const_mul] at h ⊢
-  linarith
-
 theorem thm2B_schur_lmi_proof (A : Mat3) (hA : A.PosDef) (q : Vec3) (t : ℝ) :
     (schurBlock A q t).PosSemidef ↔ q ⬝ᵥ (A⁻¹ *ᵥ q) ≤ t := by
   have hd : (fun _ _ : Fin 1 => t) = diagonal (fun _ : Fin 1 => t) := by
@@ -218,53 +196,6 @@ theorem thm2B_schur_lmi_proof (A : Mat3) (hA : A.PosDef) (q : Vec3) (t : ℝ) :
     rw [Subsingleton.elim i j, diagonal_apply_eq]
   rw [schurBlock, hd]
   exact SolarMHSVirial.Shear.schurIff hA q t
-
-theorem thm2B_concave_proof (v : Vec3) (S1 S2 : Mat3) (_h1 : S1.IsSymm) (_h2 : S2.IsSymm)
-    (hp1 : (1 + (2 : ℝ) • S1).PosDef) (hp2 : (1 + (2 : ℝ) • S2).PosDef) (θ : ℝ) (hθ0 : 0 ≤ θ)
-    (hθ1 : θ ≤ 1) :
-    (1 + (2 : ℝ) • (θ • S1 + (1 - θ) • S2)).PosDef ∧
-      θ * (-((S1 *ᵥ v) ⬝ᵥ ((1 + (2 : ℝ) • S1)⁻¹ *ᵥ (S1 *ᵥ v)))) +
-          (1 - θ) * (-((S2 *ᵥ v) ⬝ᵥ ((1 + (2 : ℝ) • S2)⁻¹ *ᵥ (S2 *ᵥ v)))) ≤
-        -(((θ • S1 + (1 - θ) • S2) *ᵥ v) ⬝ᵥ
-          ((1 + (2 : ℝ) • (θ • S1 + (1 - θ) • S2))⁻¹ *ᵥ ((θ • S1 + (1 - θ) • S2) *ᵥ v))) := by
-  have hm : θ • (1 + (2 : ℝ) • S1) + (1 - θ) • (1 + (2 : ℝ) • S2) =
-      1 + (2 : ℝ) • (θ • S1 + (1 - θ) • S2) := by
-    ext i j
-    simp only [Matrix.smul_apply, Matrix.add_apply, smul_eq_mul]
-    ring
-  obtain ⟨hc, hv⟩ := SolarMHSVirial.Shear.schurConvex hp1 hp2 (S1 *ᵥ v) (S2 *ᵥ v)
-    hθ0 (sub_nonneg.mpr hθ1) (by ring)
-  rw [hm] at hc hv
-  refine ⟨hc, ?_⟩
-  rw [add_mulVec, smul_mulVec, smul_mulVec]
-  linarith
-
-theorem thm2C_flow_bound_proof {α : Type*} [MeasurableSpace α] (μ : Measure α)
-    (bt Bp vel : α → Vec3) (rho : α → ℝ) (hrho : ∀ x, 0 ≤ rho x) (S : α → Mat3)
-    (hS : ∀ x, (S x).IsSymm) (hA : ∀ x, (1 + (2 : ℝ) • S x).PosDef) (s : ℝ)
-    (hs : ∀ x v, |v ⬝ᵥ (S x *ᵥ v)| ≤ s * (v ⬝ᵥ v))
-    (hbb : Integrable (fun x => bt x ⬝ᵥ bt x) μ)
-    (h1 : Integrable (fun x => bt x ⬝ᵥ (S x *ᵥ Bp x)) μ)
-    (h2 : Integrable (fun x => bt x ⬝ᵥ (S x *ᵥ bt x)) μ)
-    (hpen : Integrable (fun x => (S x *ᵥ Bp x) ⬝ᵥ ((1 + (2 : ℝ) • S x)⁻¹ *ᵥ (S x *ᵥ Bp x))) μ)
-    (hkin : Integrable (fun x => rho x * (vel x ⬝ᵥ vel x)) μ)
-    (hflow : Integrable (fun x => rho x * (vel x ⬝ᵥ (S x *ᵥ vel x))) μ)
-    (I : ℝ) (hI : I = -(∫ x, ((1 / (2 * π)) * (bt x ⬝ᵥ (S x *ᵥ Bp x)) +
-      (1 / (4 * π)) * (bt x ⬝ᵥ (S x *ᵥ bt x))) ∂μ) +
-        ∫ x, rho x * (vel x ⬝ᵥ (S x *ᵥ vel x)) ∂μ) :
-    I - (1 / (2 * π)) *
-        ∫ x, (S x *ᵥ Bp x) ⬝ᵥ ((1 + (2 : ℝ) • S x)⁻¹ *ᵥ (S x *ᵥ Bp x)) ∂μ ≤
-      energy μ bt + 2 * s * ((1 / 2) * ∫ x, rho x * (vel x ⬝ᵥ vel x) ∂μ) := by
-  let J := -∫ x, ((1 / (2 * π)) * (bt x ⬝ᵥ (S x *ᵥ Bp x)) +
-      (1 / (4 * π)) * (bt x ⬝ᵥ (S x *ᵥ bt x))) ∂μ
-  have hj := thm2B_bound_proof μ bt Bp S hS hA hbb h1 h2 hpen J rfl
-  have hf := integral_mono hflow (hkin.const_mul s) (fun x => calc
-    _ ≤ rho x * (s * (vel x ⬝ᵥ vel x)) :=
-      mul_le_mul_of_nonneg_left ((le_abs_self _).trans (hs x (vel x))) (hrho x)
-    _ = _ := mul_left_comm _ _ _)
-  rw [integral_const_mul] at hf
-  unfold J at hj
-  linarith
 
 end SolarMHSVirial
 
@@ -334,24 +265,6 @@ theorem thm3_dual_pointwise_proof (Q S : Mat3) (B Bp : Vec3) (hQ : (momentMatrix
   unfold SolarMHSVirial.Shear.energyTerm SolarMHSVirial.Shear.contraction SolarMHSVirial.Shear.penalty at h
   have := Real.pi_pos
   field_simp
-  linarith
-
-theorem thm3_weak_duality_proof {α : Type*} [MeasurableSpace α] (μ : Measure α) (Q S : α → Mat3)
-    (B Bp : α → Vec3) (hQ : ∀ x, (momentMatrix (Q x) (B x)).PosSemidef) (hS : ∀ x, (S x).IsSymm)
-    (hA : ∀ x, (1 + (2 : ℝ) • S x).PosDef)
-    (hobj : Integrable (fun x => (Q x).trace - 2 * (Bp x ⬝ᵥ B x) + Bp x ⬝ᵥ Bp x) μ)
-    (hfrob : Integrable (fun x => frob (Q x - vecMulVec (Bp x) (Bp x)) (S x)) μ)
-    (hpen : Integrable (fun x => (S x *ᵥ Bp x) ⬝ᵥ ((1 + (2 : ℝ) • S x)⁻¹ *ᵥ (S x *ᵥ Bp x))) μ)
-    (I : ℝ) (hI : I = -(1 / (4 * π)) * ∫ x, frob (Q x - vecMulVec (Bp x) (Bp x)) (S x) ∂μ) :
-    I - (1 / (2 * π)) *
-        ∫ x, (S x *ᵥ Bp x) ⬝ᵥ ((1 + (2 : ℝ) • S x)⁻¹ *ᵥ (S x *ᵥ Bp x)) ∂μ ≤
-      (1 / (8 * π)) * ∫ x, ((Q x).trace - 2 * (Bp x ⬝ᵥ B x) + Bp x ⬝ᵥ Bp x) ∂μ := by
-  have h := integral_mono (hpen.const_mul (-(1 / (2 * π))))
-    ((hobj.const_mul (1 / (8 * π))).add (hfrob.const_mul (1 / (4 * π))))
-    (fun x => thm3_dual_pointwise_proof (Q x) (S x) (B x) (Bp x) (hQ x) (hS x) (hA x))
-  rw [integral_add' (hobj.const_mul _) (hfrob.const_mul _)] at h
-  simp only [integral_const_mul] at h
-  rw [hI]
   linarith
 
 end SolarMHSVirial

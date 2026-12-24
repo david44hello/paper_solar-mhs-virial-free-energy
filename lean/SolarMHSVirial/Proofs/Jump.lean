@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import SolarMHSVirial.Proofs.Poisson
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.FinCases
@@ -9,13 +9,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
+/-!
+# The vertical component as a Poisson integral, and its limit at the photosphere
+-/
+
 @[expose] public section
 noncomputable section
 
 namespace SolarMHSVirial
 open MeasureTheory Matrix Real Filter Topology
 
-namespace Cutout
+namespace PotentialField
 
 def radius (v : Plane) (z : ℝ) := Real.sqrt (v 0 ^ 2 + v 1 ^ 2 + z ^ 2)
 
@@ -179,7 +183,7 @@ theorem poissonLimit {f : Plane → ℝ} (hf : Integrable f) {a : Plane}
   · rw [sub_lt_iff_lt_add, div_lt_iff₀ (by positivity)]
     linarith [(abs_le.mp h).2]
 
-end Cutout
+end PotentialField
 
 theorem lem0_1_jump_proof (U : Set (Fin 2 → ℝ)) (hU : MeasurableSet U) (Bz : (Fin 2 → ℝ) → ℝ)
     (hBz : IntegrableOn Bz U) (s0 : Fin 2 → ℝ) (hs0 : s0 ∈ interior U) (hc : ContinuousAt Bz s0) :
@@ -190,10 +194,10 @@ theorem lem0_1_jump_proof (U : Set (Fin 2 → ℝ)) (hU : MeasurableSet U) (Bz :
     filter_upwards [mem_interior_iff_mem_nhds.mp hs0] with s hs
     exact Set.indicator_of_mem hs Bz
   have hc' : ContinuousAt f s0 := hc.congr he.symm
-  have h := Cutout.poissonLimit hf hc'
+  have h := PotentialField.poissonLimit hf hc'
   rw [he.eq_of_nhds] at h
   exact h.congr' (by
     filter_upwards [self_mem_nhdsWithin] with z hz
-    exact (Cutout.verticalFormula hU hBz s0 (show 0 < z from hz)).symm)
+    exact (PotentialField.verticalFormula hU hBz s0 (show 0 < z from hz)).symm)
 
 end SolarMHSVirial

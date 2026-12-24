@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import SolarMHSVirial.Defs.Basic
+public import SolarMHSVirial.Proofs.Auxiliary
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -12,13 +12,17 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 
+/-!
+# The kernel `v / |v|³` and its derivative
+-/
+
 @[expose] public section
 noncomputable section
 
 namespace SolarMHSVirial
 open MeasureTheory Matrix Real Filter Topology
 
-namespace Cutout
+namespace PotentialField
 
 abbrev Plane := Fin 2 → ℝ
 
@@ -199,5 +203,5 @@ theorem potentialDerivative {U : Set Plane} {Bz : Plane → ℝ} (hB : Integrabl
       (div_le_div_of_nonneg_left (by norm_num) (by positivity)
         (pow_le_pow_left₀ (half_pos hr).le hlow _))
 
-end Cutout
+end PotentialField
 end SolarMHSVirial
